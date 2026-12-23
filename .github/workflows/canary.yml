@@ -17,7 +17,9 @@ permissions:
 
 jobs:
   canary:
-    runs-on: ubuntu-latest
+    # The deployed Playwright version supports Chromium on 24.04. Its
+    # installer rejects 26.04 before the smoke tests can start.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       deployments: read
