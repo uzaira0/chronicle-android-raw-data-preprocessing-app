@@ -159,7 +159,11 @@ export async function gotoApp(page: Page): Promise<void> {
  */
 async function expectLazySettingsCardsLoaded(page: Page): Promise<void> {
   for (const anchor of ["research-method-profile"]) {
-    await expect(page.locator(`[data-settings-anchor="${anchor}"]`)).not.toHaveAttribute("aria-busy", "true");
+    // The registry loads after first paint. Wait for the actual input, so
+    // neither an absent card nor an idle placeholder can satisfy this setup.
+    const card = page.locator(`[data-settings-anchor="${anchor}"]`);
+    await expect(card.getByTestId("method-profile-file-input")).toBeAttached({ timeout: 20_000 });
+    await expect(card).not.toHaveAttribute("aria-busy", "true");
   }
 }
 

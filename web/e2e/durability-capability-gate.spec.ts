@@ -530,6 +530,23 @@ test("@smoke a denied durable workspace still produces a complete run in ephemer
   await expect(page.locator(".toast")).toContainText(
     /not saved for reload|Download them before closing/,
   );
+  // Observe from the start of the next document. A success toast dismisses
+  // itself after five seconds, possibly before the IndexedDB read finishes.
+  // An empty toast area is valid, but even a transient restore notice is not.
+  await page.addInitScript(() => {
+    const state = { restored: false };
+    Reflect.set(document, "reloadToastState", state);
+    const observer = new MutationObserver(() => {
+      for (const toast of document.querySelectorAll(".toast")) {
+        if (toast.textContent?.includes("Last processed results restored")) {
+          state.restored = true;
+          observer.disconnect();
+          break;
+        }
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true, characterData: true });
+  });
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Chronicle Android Raw Data Preprocessor" }),
@@ -564,7 +581,5 @@ test("@smoke a denied durable workspace still produces a complete run in ephemer
   });
   expect(lastRunRecord).toBeNull();
   await expect(page.getByTestId("result-panel")).toHaveCount(0);
-  await expect(page.locator(".toast")).not.toContainText(
-    /Last processed results restored/,
-  );
+  expect(await page.evaluate(() => Reflect.get(document, "reloadToastState"))).toEqual({ restored: false });
 });
