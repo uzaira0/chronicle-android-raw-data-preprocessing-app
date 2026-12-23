@@ -8,7 +8,10 @@ targets = []
 all-features = true
 
 [advisories]
-ignore = []
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono 0.4 is marked unmaintained (no patched release; the advisory names jiff and time as alternatives). The kernel uses it without default features for calendar arithmetic and offset formatting on timestamps the phone captured; no known vulnerability is open against 0.4.45. Remove this exception when the kernel's date and time code moves to jiff or time." },
+  { id = "RUSTSEC-2026-0555", reason = "chrono-tz 0.10 is marked unmaintained together with chrono (no patched release). The kernel uses its compiled IANA zone table to resolve the zone names Chronicle records; no known vulnerability is open against 0.10.4. Remove this exception with RUSTSEC-2026-0543." },
+]
 
 [licenses]
 allow = [
