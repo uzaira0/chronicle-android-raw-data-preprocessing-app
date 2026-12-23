@@ -261,17 +261,18 @@ fn fixture_commitment<'a>(inventory: &'a OracleInventory, fixture_id: &str) -> &
         .unwrap_or_else(|| panic!("missing detached fixture commitment {fixture_id}"))
 }
 
-fn aggregate_manifest(result: &PipelineV2Result) -> Vec<u8> {
+fn aggregate_manifest(result: &PipelineV2Result, view: &dyn Fn(&[u8]) -> Vec<u8>) -> Vec<u8> {
     result
         .aggregate_csv_outputs
         .iter()
         .map(|output| {
+            let bytes = view(&output.bytes.to_vec());
             format!(
                 "{}|{}|{}|sha256:{}\n",
                 output.kind,
                 output.row_count,
-                output.bytes.len(),
-                hex::encode(Sha256::digest(output.bytes.to_vec())),
+                bytes.len(),
+                hex::encode(Sha256::digest(&bytes)),
             )
         })
         .collect::<String>()
@@ -282,18 +283,27 @@ fn scientific_members(
     result: &PipelineV2Result,
     primary: PrimaryMember,
 ) -> Vec<(&'static str, Vec<u8>)> {
+    scientific_members_viewed(result, primary, &|bytes| bytes.to_vec())
+}
+
+/// The members with every CSV passed through `view` first.
+fn scientific_members_viewed(
+    result: &PipelineV2Result,
+    primary: PrimaryMember,
+    view: &dyn Fn(&[u8]) -> Vec<u8>,
+) -> Vec<(&'static str, Vec<u8>)> {
     let primary_bytes = match primary {
         PrimaryMember::App => result.app_csv_bytes.to_vec(),
         PrimaryMember::Screen => result.screen_csv_bytes.to_vec(),
     };
     vec![
-        (primary.name(), primary_bytes),
+        (primary.name(), view(&primary_bytes)),
         ("review_json", result.review_summary_json_bytes.to_vec()),
         (
             "visualization_json",
             result.visualization_data_json_bytes.to_vec(),
         ),
-        ("aggregate_manifest", aggregate_manifest(result)),
+        ("aggregate_manifest", aggregate_manifest(result, view)),
         (
             "lineage_json",
             serde_json::to_vec(&*result.row_lineage).expect("row lineage serializes"),
@@ -321,9 +331,31 @@ fn assert_detached_members_first(
     let ExpectedOutcome::Success { members: expected } = &case.expect else {
         panic!("{}: success result has a refusal oracle", case.id);
     };
-    let actual = scientific_members(result, primary);
+    // 080801a printed whole seconds. Since B3 the writers print the captured
+    // fraction, and the B04 boundary fixture is the one case whose stops have
+    // one (10:00:59.999999999 and 10:05:00.000000001); every other byte of
+    // its members must still equal the capture.
+    let historical_view = |bytes: &[u8]| -> Vec<u8> {
+        if case.id != "app/b04-boundary" {
+            return bytes.to_vec();
+        }
+        let text = String::from_utf8(bytes.to_vec()).expect("B04 boundary members are UTF-8");
+        let mut printed = 0;
+        let mut text = text;
+        for (fractional, whole) in [("10:00:59.999999999", "10:00:59"), ("10:05:00.000000001", "10:05:00")] {
+            printed += text.matches(fractional).count();
+            text = text.replace(fractional, whole);
+        }
+        assert!(
+            printed > 0 || !bytes.windows(8).any(|window| window == b"10:00:59" || window == b"10:05:00"),
+            "{}: a member prints a captured stop without its fraction",
+            case.id,
+        );
+        text.into_bytes()
+    };
+    let historical = scientific_members_viewed(result, primary, &historical_view);
     assert_eq!(
-        actual.iter().map(|(name, _)| *name).collect::<Vec<_>>(),
+        historical.iter().map(|(name, _)| *name).collect::<Vec<_>>(),
         expected
             .iter()
             .map(|member| member.name.as_str())
@@ -331,11 +363,11 @@ fn assert_detached_members_first(
         "{}: exact scientific member closure drift",
         case.id,
     );
-    for ((name, bytes), commitment) in actual.iter().zip(expected) {
+    for ((name, bytes), commitment) in historical.iter().zip(expected) {
         assert_eq!(*name, commitment.name, "{}: member order drift", case.id);
         assert_member_commitment(bytes, commitment, &format!("{}:{name}", case.id));
     }
-    actual
+    scientific_members(result, primary)
 }
 
 fn parse_options(request: &Value) -> PipelineV2Options {

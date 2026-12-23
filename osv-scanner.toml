@@ -2,7 +2,11 @@
 # .semantic-federation/quality/deny.toml, the cargo-deny half of the same
 # decision. An npm ID needs its reason here: no fixed version exists and the
 # vulnerable call is unreachable.
-#
-# No exception is open. GHSA-hp3w-g68c-fv3c (sprintf-js) was removed on
-# 2026-11-10: @lhci/cli 0.16 reads YAML with js-yaml 5 -> argparse 3, so
-# sprintf-js is no longer in either web lockfile.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+reason = "chrono 0.4 is marked unmaintained (no patched release; the advisory names jiff and time as alternatives). The kernel uses it without default features for calendar arithmetic and offset formatting on timestamps the phone captured; no known vulnerability is open against 0.4.45. Remove this exception when the kernel's date and time code moves to jiff or time."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0555"
+reason = "chrono-tz 0.10 is marked unmaintained together with chrono (no patched release). The kernel uses its compiled IANA zone table to resolve the zone names Chronicle records; no known vulnerability is open against 0.10.4. Remove this exception with RUSTSEC-2026-0543."

@@ -1,7 +1,7 @@
 {
   "protocol_version": "0.1",
-  "profile_lock_digest": "sha256:ccc8af03f73f22f0a42ed9bb894a3822d6fc987d0fb5e612b94ed5c312191658",
-  "subject_digest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
+  "profile_lock_digest": "sha256:a6c10df4640601bb0ef1605c9fc5c165415ed28f7eafd3a90d307fc71663c099",
+  "subject_digest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
   "conforms": true,
   "checks": [
     {
@@ -14,5 +14,5 @@
       "source": "semantic/semantic-profile.json"
     }
   ],
-  "report_digest": "sha256:e90dcda16d6c4908e427c2c35d212906f3458475214d38d4e0d8b8f3d739239d"
+  "report_digest": "sha256:09cad5649b1bed54f1d4a4509ee5850adc07477c17fea75f002da3c6b53fd3ab"
 }

@@ -14,7 +14,7 @@ pub struct StageFunctions {
     pub canonicalize_source_rows: fn(&[RawRow], &str, &BTreeMap<String, String>, &BTreeMap<String, String>) -> Result<Vec<Row>, String>,
     pub match_app_episodes_with_strategy: fn(&MatcherInput, &[Row], EpisodeReconstructionStrategy, OpenerSet, bool, bool, bool, i64, i64) -> Result<MatcherOutput, String>,
     pub classify_episode_durations: fn(Vec<Row>, &BTreeSet<String>, MicroUseClassificationPolicy, f64, MinimumDurationComparator, MinimumDurationDisposition, &[usize], &b06::MaximumDurationRowStage) -> Result<Vec<Row>, String>,
-    pub classify_screen_sessions: fn(&[Row], &[ScreenSessionClose], &BTreeMap<String, Vec<i64>>, &HashMap<String, String>, ScreenClassificationSettings) -> Vec<Row>,
+    pub classify_screen_sessions: fn(&[Row], &[ScreenSessionClose], &screen::KeyguardIndex, &HashMap<String, String>, ScreenClassificationSettings) -> Vec<Row>,
 }
 
 impl StageFunctions {

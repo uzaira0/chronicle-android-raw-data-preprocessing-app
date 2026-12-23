@@ -1,8 +1,8 @@
 use chrono::Timelike;
 use crate::pipeline_v2::{
-    ACTIVITY_PAUSED, ACTIVITY_RESUMED, AHashMap, AHashSet, AMAZON_APPS, Arc, BTreeMap, BTreeSet,
+    ACTIVITY_PAUSED, ACTIVITY_RESUMED, AHashMap, attribution, AHashSet, AMAZON_APPS, Arc, BTreeMap, BTreeSet,
     CsvReader, Datelike, HashMap, LocalDateMemo, RawRow, ReadFieldResult, Row, RowCountReport,
-    EpisodeTiming, RowData, RowEpisodeTiming, SharedString, SharedStringPool, SourceDataRows, TimezoneSelection, Tz, b06,
+    EpisodeTiming, RowData, RowEpisodeTiming, SharedString, SharedStringPool, SourceDataRows, TimelineKey, TimezoneSelection, phone_timeline, phone_timeline_key, Tz,
     ecma_round_fixed_f64, empty_codebook_fields, empty_lineage_searches,
     parse_chronicle_timestamp_ns, parse_csv_to_records_with_physical_rows, source, ts_to_local,
     weekday_chronicle,
@@ -198,34 +198,331 @@ pub(crate) fn normalize_interaction_type_local(s: &str) -> &str {
     crate::normalize_interaction_type(s)
 }
 
-pub(crate) fn dedupe_exact_rows(rows: Vec<Row>) -> Vec<Row> {
-    let mut seen =
-        AHashMap::<(SharedString, i64, SharedString, SharedString), usize>::with_capacity(
-            rows.len(),
-        );
-    let mut out: Vec<Row> = Vec::with_capacity(rows.len());
-    for row in rows {
-        let key = (
-            row.participant_id.clone(),
-            row.event_timestamp_ns,
-            row.interaction_type.clone(),
-            row.app_package_name.clone(),
-        );
-        if let Some(index) = seen.get(&key).copied() {
-            out[index].source_data_rows.merge(&row.source_data_rows);
-        } else {
-            seen.insert(key, out.len());
-            out.push(row);
-        }
-    }
-    out
+/// A Chronicle producer identity for one raw data row.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ProducerIdentity {
+    /// The phone-assigned receipt (`client_event_id`); empty when absent.
+    pub(crate) client_event_id: SharedString,
+    /// `uncertain_reread` as exported: `Some(false)` when the phone proved the
+    /// row was read after its cursor, `Some(true)` when it could not, `None`
+    /// for legacy rows and exports without the column.
+    pub(crate) uncertain_reread: Option<bool>,
+    /// The captured Android component (`activity_class`); empty when absent.
+    pub(crate) activity_class: SharedString,
+    /// The captured event's exported cells, untouched (see `RawRow::captured`).
+    pub(crate) captured: SharedString,
 }
 
+/// Producer identities by one-based raw data row, for rows that carry a
+/// receipt or an activity class. Empty for exports without those columns.
+pub(crate) type ProducerIdentities = AHashMap<u32, ProducerIdentity>;
+
+pub(crate) fn producer_identities(raw_rows: &[RawRow]) -> ProducerIdentities {
+    raw_rows
+        .iter()
+        .filter(|raw| !raw.client_event_id.is_empty() || !raw.activity_class.is_empty())
+        .map(|raw| {
+            (
+                raw.source_data_row,
+                ProducerIdentity {
+                    client_event_id: raw.client_event_id.clone(),
+                    uncertain_reread: raw.uncertain_reread,
+                    activity_class: raw.activity_class.clone(),
+                    captured: raw.captured.clone(),
+                },
+            )
+        })
+        .collect()
+}
+
+fn parse_csv_boolean(value: &str) -> Option<bool> {
+    match value.trim() {
+        "true" | "t" | "TRUE" | "True" | "1" => Some(true),
+        "false" | "f" | "FALSE" | "False" | "0" => Some(false),
+        _ => None,
+    }
+}
+
+/// What exact-row deduplication found about Chronicle's producer identity.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ProducerIdentityReport {
+    /// Pairs of one-based data rows that share study, participant, device and
+    /// receipt but record different captured events; both rows are kept.
+    pub(crate) receipt_conflicts: Vec<(u32, u32)>,
+    /// Kept rows that share study, participant, device and receipt with a kept
+    /// row recording a different captured event (every row of each pair above,
+    /// counted once).
+    pub(crate) receipt_conflict_rows: u32,
+    /// Kept rows every copy of which the phone marked as possibly re-read
+    /// (`uncertain_reread = true`): no certain or legacy row is known to record
+    /// the same occurrence.
+    pub(crate) uncertain_rows_kept: u32,
+}
+
+/// Rows kept by exact-row deduplication, with its producer-identity report.
+pub(crate) struct ExactRowDeduplication {
+    pub(crate) rows: Vec<Row>,
+    pub(crate) report: ProducerIdentityReport,
+}
+
+/// The captured event of one row: what two copies of one receipt must agree
+/// on, and what an uncertain row must match to join another receipt. The
+/// instant is compared as an instant; every other captured cell exactly as
+/// exported (`RawRow::captured`).
+type CapturedEvent = (SharedString, SharedString, SharedString, i64, SharedString);
+
+/// How the copies of one captured event under one receipt describe it.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ReceiptCertainty {
+    /// Some copy says `uncertain_reread = false`: never merged into another.
+    Certain,
+    /// Every copy says `true`: it may repeat an earlier poll's event.
+    Uncertain,
+    /// The flag is missing (legacy rows): kept, and a possible original for
+    /// an uncertain reread.
+    Unmarked,
+}
+
+/// Coalesce rows that record the same occurrence, merging their lineage into
+/// the kept row. Chronicle's server keeps one usage row per (study,
+/// participant, enrolled device, receipt), so, for rows that carry a device
+/// and a receipt:
+/// - copies of one (study, participant, device, receipt) that record the same
+///   captured event (the instant, and event type, recorded zone, interaction
+///   type, package, label, username and activity class exactly as exported)
+///   are one occurrence, a retransmission or an overlapping download; copies
+///   that disagree on any of those are all kept and reported;
+/// - an occurrence with any copy marked `uncertain_reread = false` is certain
+///   and always kept, represented by its first certain copy; certainty belongs
+///   to the captured event, not to the receipt;
+/// - an occurrence whose copies are all marked `true` may repeat an event an
+///   earlier poll stored. It joins a certain or unmarked occurrence of the same
+///   study, participant and device with an identical captured event only when
+///   that pairing is the only one possible: exactly one such original and one
+///   such uncertain occurrence, and the uncertain receipt itself has no
+///   conflict. Otherwise every uncertain occurrence is kept.
+///
+/// Rows without a device or a receipt keep the event-key rule among
+/// themselves: the rows of one study, participant, device, timestamp,
+/// interaction type and package are one, represented by the row with the
+/// smallest receipt, then the smallest captured cells, then the earliest row.
+/// The result does not depend on the order of the rows.
+pub(crate) fn deduplicate_exact_rows_with_report(
+    rows: Vec<Row>,
+    identities: &ProducerIdentities,
+) -> ExactRowDeduplication {
+    let (representative, report) = plan_exact_row_deduplication(&rows, identities);
+    let mut slot = vec![usize::MAX; rows.len()];
+    let mut out: Vec<Row> = Vec::with_capacity(rows.len());
+    let mut merges = Vec::new();
+    for (index, row) in rows.into_iter().enumerate() {
+        if representative[index] == index {
+            slot[index] = out.len();
+            out.push(row);
+        } else {
+            merges.push((representative[index], row));
+        }
+    }
+    for (target, row) in merges {
+        out[slot[target]].source_data_rows.merge(&row.source_data_rows);
+    }
+    ExactRowDeduplication { rows: out, report }
+}
+
+/// The producer-identity report of exact-row deduplication over `rows`,
+/// without building the kept rows; empty when deduplication is off.
+pub(crate) fn producer_identity_report(
+    rows: &[Row],
+    enabled: bool,
+    identities: &ProducerIdentities,
+) -> ProducerIdentityReport {
+    if enabled {
+        plan_exact_row_deduplication(rows, identities).1
+    } else {
+        ProducerIdentityReport::default()
+    }
+}
+
+/// Each row's representative (an input index; a kept row represents itself)
+/// under the rule of [`deduplicate_exact_rows_with_report`], and the report.
+fn plan_exact_row_deduplication(
+    rows: &[Row],
+    identities: &ProducerIdentities,
+) -> (Vec<usize>, ProducerIdentityReport) {
+    type ReceiptKey = (SharedString, SharedString, SharedString, SharedString);
+    type EventKey = (SharedString, SharedString, SharedString, i64, SharedString, SharedString);
+    let unknown = ProducerIdentity::default();
+    let identity_of = |row: &Row| {
+        row.source_data_rows
+            .iter()
+            .next()
+            .and_then(|source_row| identities.get(&source_row))
+            .unwrap_or(&unknown)
+    };
+    let captured_event = |row: &Row| -> CapturedEvent {
+        (
+            row.study_id.clone(),
+            row.participant_id.clone(),
+            row.random_device_id.clone(),
+            row.event_timestamp_ns,
+            identity_of(row).captured.clone(),
+        )
+    };
+    let first_source_row = |row: &Row| row.source_data_rows.iter().next().unwrap_or_default();
+
+    // Each row's representative, an input index. Receipt copies are grouped
+    // first, whole, so no copy is matched before its receipt is resolved.
+    let mut representative: Vec<usize> = (0..rows.len()).collect();
+    let mut receipt_groups = AHashMap::<ReceiptKey, usize>::new();
+    let mut receipt_members: Vec<Vec<usize>> = Vec::new();
+    let mut event_key_groups = AHashMap::<EventKey, Vec<usize>>::new();
+    for (index, row) in rows.iter().enumerate() {
+        let identity = identity_of(row);
+        if row.random_device_id.is_empty() || identity.client_event_id.is_empty() {
+            let key = (
+                row.study_id.clone(),
+                row.participant_id.clone(),
+                row.random_device_id.clone(),
+                row.event_timestamp_ns,
+                row.interaction_type.clone(),
+                row.app_package_name.clone(),
+            );
+            event_key_groups.entry(key).or_default().push(index);
+            continue;
+        }
+        let key = (
+            row.study_id.clone(),
+            row.participant_id.clone(),
+            row.random_device_id.clone(),
+            identity.client_event_id.clone(),
+        );
+        let group = *receipt_groups.entry(key).or_insert_with(|| {
+            receipt_members.push(Vec::new());
+            receipt_members.len() - 1
+        });
+        receipt_members[group].push(index);
+    }
+    // Device-less rows: one row per event key, chosen by content, not order.
+    for members in event_key_groups.values() {
+        let kept = *members
+            .iter()
+            .min_by(|&&left, &&right| {
+                let (left_identity, right_identity) = (identity_of(&rows[left]), identity_of(&rows[right]));
+                left_identity
+                    .client_event_id
+                    .as_str()
+                    .cmp(right_identity.client_event_id.as_str())
+                    .then_with(|| left_identity.captured.as_str().cmp(right_identity.captured.as_str()))
+                    .then_with(|| rows[left].application_label.as_str().cmp(rows[right].application_label.as_str()))
+                    .then_with(|| rows[left].username.as_str().cmp(rows[right].username.as_str()))
+                    .then(left.cmp(&right))
+            })
+            .expect("an event-key group has a row");
+        for &index in members {
+            representative[index] = kept;
+        }
+    }
+
+    // Split each receipt into its captured events; each event is one
+    // occurrence whose certainty comes from its own copies.
+    let mut occurrences: Vec<(usize, ReceiptCertainty, CapturedEvent)> = Vec::new();
+    let mut conflicting_receipts: Vec<Vec<usize>> = Vec::new();
+    for members in &receipt_members {
+        let mut events: Vec<(CapturedEvent, Vec<usize>)> = Vec::new();
+        for &index in members {
+            let event = captured_event(&rows[index]);
+            match events.iter_mut().find(|(known, _)| *known == event) {
+                Some((_, copies)) => copies.push(index),
+                None => events.push((event, vec![index])),
+            }
+        }
+        let mut kept_events = Vec::with_capacity(events.len());
+        for (event, copies) in events {
+            let flags = || copies.iter().map(|&index| identity_of(&rows[index]).uncertain_reread);
+            let certainty = if flags().any(|flag| flag == Some(false)) {
+                ReceiptCertainty::Certain
+            } else if flags().all(|flag| flag == Some(true)) {
+                ReceiptCertainty::Uncertain
+            } else {
+                ReceiptCertainty::Unmarked
+            };
+            let kept = copies
+                .iter()
+                .copied()
+                .find(|&index| identity_of(&rows[index]).uncertain_reread == Some(false))
+                .unwrap_or(copies[0]);
+            for &index in &copies {
+                representative[index] = kept;
+            }
+            kept_events.push(kept);
+            occurrences.push((kept, certainty, event));
+        }
+        if kept_events.len() > 1 {
+            conflicting_receipts.push(kept_events);
+        }
+    }
+
+    // An uncertain occurrence joins an original (a certain or unmarked
+    // occurrence with an identical captured event) only when the pairing is
+    // the only one: one original and one uncertain occurrence of that event.
+    let mut by_event = AHashMap::<&CapturedEvent, (Vec<usize>, Vec<usize>)>::new();
+    for (kept, certainty, event) in &occurrences {
+        let (originals, uncertain) = by_event.entry(event).or_default();
+        if *certainty == ReceiptCertainty::Uncertain {
+            uncertain.push(*kept);
+        } else {
+            originals.push(*kept);
+        }
+    }
+    // A conflicting receipt must keep its own evidence. Count every
+    // occurrence when checking uniqueness, even one we cannot merge.
+    let conflict_rows: AHashSet<usize> = conflicting_receipts.iter().flatten().copied().collect();
+    let mut joined = AHashMap::<usize, usize>::new();
+    for (originals, uncertain) in by_event.values() {
+        if let ([original], [single]) = (originals.as_slice(), uncertain.as_slice()) {
+            if conflict_rows.contains(single) {
+                continue;
+            }
+            joined.insert(*single, *original);
+        }
+    }
+    if !joined.is_empty() {
+        for target in &mut representative {
+            if let Some(&original) = joined.get(target) {
+                *target = original;
+            }
+        }
+    }
+
+    // The report reads the result: kept rows and the flags of what they hold.
+    let mut report = ProducerIdentityReport::default();
+    for mut kept in conflicting_receipts {
+        kept.sort_unstable();
+        for &other in kept.iter().skip(1) {
+            report
+                .receipt_conflicts
+                .push((first_source_row(&rows[kept[0]]), first_source_row(&rows[other])));
+        }
+    }
+    report.receipt_conflicts.sort_unstable();
+    report.receipt_conflict_rows = conflict_rows.len() as u32;
+    let mut all_uncertain = AHashMap::<usize, bool>::new();
+    for (index, &target) in representative.iter().enumerate() {
+        let uncertain = identity_of(&rows[index]).uncertain_reread == Some(true);
+        let entry = all_uncertain.entry(target).or_insert(true);
+        *entry &= uncertain;
+    }
+    report.uncertain_rows_kept = all_uncertain.values().filter(|&&uncertain| uncertain).count() as u32;
+    (representative, report)
+}
+
+/// Rows sharing one instant on one phone, counted as the rows beyond the
+/// first of each (phone timeline, instant); see [`phone_timeline`].
 pub(crate) fn count_duplicate_groups(rows: &[Row]) -> u32 {
-    let mut counts = BTreeMap::<(&str, i64), u32>::new();
+    let mut counts = BTreeMap::<((&str, &str, &str), i64), u32>::new();
     for row in rows {
         *counts
-            .entry((row.participant_id.as_str(), row.event_timestamp_ns))
+            .entry((phone_timeline(row), row.event_timestamp_ns))
             .or_default() += 1;
     }
     counts.values().map(|count| count.saturating_sub(1)).sum()
@@ -246,18 +543,21 @@ pub(crate) fn duplicate_priority(it: &str, stop_types: &AHashSet<&str>) -> u8 {
     1
 }
 
-/// Nudge equal-timestamp events apart by 1 µs steps. The subtraction is
-/// checked unconditionally: an event within a few microseconds of `i64::MIN`
-/// refuses with the typed B06 token instead of wrapping (release) or
-/// panicking (debug). No B06 option is read here — the arithmetic class is
-/// the same whether or not a maximum-duration policy was selected.
-pub(crate) fn unalign_duplicate_timestamps(
+/// Order rows that share an instant on one phone by event precedence: a
+/// resume first, then other events, then the configured stops, keeping the
+/// incoming order among equals. Timestamps stay as captured; the order is
+/// carried by `Row::index`, which every later stage sorts on after the
+/// timestamp, so the indices of each same-instant run are reassigned in the
+/// new order. Only rows of one study, participant and device are reordered
+/// against each other: another phone's row keeps its place in the run.
+pub(crate) fn order_duplicate_timestamps(
     mut rows: Vec<Row>,
     same_app_stop_types: &[String],
     other_stop_types: &[String],
-) -> Result<Vec<Row>, String> {
+    identities: &ProducerIdentities,
+) -> Vec<Row> {
     if rows.len() <= 1 {
-        return Ok(rows);
+        return rows;
     }
     let mut stop_types: AHashSet<&str> = AHashSet::new();
     for v in same_app_stop_types {
@@ -266,62 +566,81 @@ pub(crate) fn unalign_duplicate_timestamps(
     for v in other_stop_types {
         stop_types.insert(v.as_str());
     }
-    let mut groups = BTreeMap::<(SharedString, i64), Vec<usize>>::new();
-    for (index, row) in rows.iter().enumerate() {
-        groups
-            .entry((row.participant_id.clone(), row.event_timestamp_ns))
-            .or_default()
-            .push(index);
-    }
-    if groups.values().all(|indices| indices.len() == 1) {
-        return Ok(rows);
-    }
-    for indices in groups.into_values() {
-        let count = indices.len();
-        if count > 1 {
-            let mut order: Vec<(u8, usize)> = indices
+    // Equal instants of one phone with equal precedence are ordered by the
+    // phone's receipt and then the captured cells, so the order does not
+    // depend on how the rows arrived. Rows with neither keep the incoming
+    // order (stable sorts throughout).
+    let receipt = |row: &Row| -> (&str, &str) {
+        row.source_data_rows
+            .iter()
+            .filter_map(|source_row| identities.get(&source_row))
+            // Merged provenance is ordered by file position. The original
+            // receipt orders the event even if its reread arrived first.
+            // Device-less events retain the smallest-receipt rule.
+            .min_by_key(|identity| (
+                !row.random_device_id.is_empty() && identity.uncertain_reread == Some(true),
+                identity.client_event_id.as_str(),
+                identity.captured.as_str(),
+            ))
+            .map_or(("", ""), |identity| (identity.client_event_id.as_str(), identity.captured.as_str()))
+    };
+    rows.sort_by_key(|row| row.event_timestamp_ns);
+    let mut start = 0;
+    while start < rows.len() {
+        let instant = rows[start].event_timestamp_ns;
+        let end = start
+            + rows[start..]
                 .iter()
-                .copied()
-                .enumerate()
-                .map(|(local, index)| {
-                    (
-                        duplicate_priority(&rows[index].interaction_type, &stop_types),
-                        local,
-                    )
-                })
-                .collect();
-            order.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)));
-            let block: Vec<Row> = indices.iter().map(|index| rows[*index].clone()).collect();
-            for (ordered_index, (_, local)) in order.iter().enumerate() {
-                let mut updated = block[*local].clone();
-                let offset = (count - ordered_index) as i64 * 1_000;
-                let adjusted = updated
-                    .event_timestamp_ns
-                    .checked_sub(offset)
-                    .ok_or_else(|| {
-                        b06::MaximumDurationRefusalReason::DuplicateTimestampAdjustmentUnrepresentable
-                            .execution_error()
-                    })?;
-                *updated.edit_temporal().event_timestamp_ns = adjusted;
-                rows[indices[ordered_index]] = updated;
+                .take_while(|row| row.event_timestamp_ns == instant)
+                .count();
+        if end - start > 1 {
+            let run = &mut rows[start..end];
+            let mut phones = AHashMap::<(&str, &str, &str), usize>::new();
+            let mut positions_by_phone: Vec<Vec<usize>> = Vec::new();
+            for (position, row) in run.iter().enumerate() {
+                let phone = phone_timeline(row);
+                let slot = *phones.entry(phone).or_insert_with(|| {
+                    positions_by_phone.push(Vec::new());
+                    positions_by_phone.len() - 1
+                });
+                positions_by_phone[slot].push(position);
+            }
+            let mut placement: Vec<usize> = (0..run.len()).collect();
+            for positions in &positions_by_phone {
+                let mut ordered = positions.clone();
+                ordered.sort_by(|&left, &right| {
+                    duplicate_priority(&run[left].interaction_type, &stop_types)
+                        .cmp(&duplicate_priority(&run[right].interaction_type, &stop_types))
+                        .then_with(|| receipt(&run[left]).cmp(&receipt(&run[right])))
+                });
+                for (slot, position) in positions.iter().zip(ordered) {
+                    placement[*slot] = position;
+                }
+            }
+            let mut indices: Vec<usize> = run.iter().map(|row| row.index).collect();
+            indices.sort_unstable();
+            let ordered: Vec<Row> = placement.iter().map(|&position| run[position].clone()).collect();
+            for ((target, mut row), index) in run.iter_mut().zip(ordered).zip(indices) {
+                if row.index != index {
+                    *row.edit_identity().index = index;
+                }
+                *target = row;
             }
         }
+        start = end;
     }
-    rows.sort_by(|a, b| {
-        a.event_timestamp_ns
-            .cmp(&b.event_timestamp_ns)
-            .then(a.index.cmp(&b.index))
-    });
-    Ok(rows)
+    rows
 }
 
+/// Hours since the previous event of the same phone timeline (study,
+/// participant, device): a gap is a phone's silence, so another phone's events
+/// do not shorten it.
 pub(crate) fn derive_time_gap_evidence(mut rows: Vec<Row>) -> Vec<Row> {
-    let mut previous_by_participant = AHashMap::<SharedString, i64>::new();
+    let mut previous_by_timeline = AHashMap::<TimelineKey, i64>::new();
     for row in &mut rows {
-        let participant_id = row.participant_id.clone();
         let event_timestamp_ns = row.event_timestamp_ns;
         let final_v = if let Some(previous_timestamp_ns) =
-            previous_by_participant.insert(participant_id, event_timestamp_ns)
+            previous_by_timeline.insert(phone_timeline_key(row), event_timestamp_ns)
         {
             // i128: 1700 to 2026 is past i64 nanoseconds, and a wrapped delta
             // wrote a negative gap and suppressed the long-gap flag.
@@ -431,6 +750,13 @@ pub(crate) fn decode_source_records(csv_bytes: &[u8]) -> Vec<RawRow> {
     // Registered input adapters preserve original one-based source-row lineage
     // when a source interval expands into multiple canonical events.
     let literature_source_row = column_indices.get("literature_source_data_row").copied();
+    // Chronicle producer identity: optional, so exports from other sources and
+    // older Chronicle downloads decode as before.
+    let client_event = column_indices.get("client_event_id").copied();
+    let random_device = column_indices.get("random_device_id").copied();
+    let uncertain = column_indices.get("uncertain_reread").copied();
+    let activity_class = column_indices.get("activity_class").copied();
+    let event_type = column_indices.get("event_type").copied();
 
     let mut row_values = vec![String::new(); headers.len()];
     let mut column_index = 0;
@@ -469,6 +795,20 @@ pub(crate) fn decode_source_records(csv_bytes: &[u8]) -> Vec<RawRow> {
                         .ok()
                         .filter(|row| *row > 0)
                         .unwrap_or(data_row_number);
+                    let client_event_id = get(client_event).trim();
+                    let captured = if client_event_id.is_empty() {
+                        strings.intern("")
+                    } else {
+                        strings.intern_owned(captured_cells(&[
+                            get(event_type),
+                            get(timezone),
+                            get(interaction),
+                            get(package),
+                            get(label),
+                            get(username),
+                            get(activity_class),
+                        ]))
+                    };
                     raw_rows.push(RawRow {
                         source_data_row,
                         event_timestamp: get(event).trim().to_string(),
@@ -479,6 +819,11 @@ pub(crate) fn decode_source_records(csv_bytes: &[u8]) -> Vec<RawRow> {
                         study_id: strings.intern(get(study).trim()),
                         participant_id: strings.intern(get(participant).trim()),
                         username: strings.intern(get(username).trim()),
+                        client_event_id: strings.intern(client_event_id),
+                        random_device_id: strings.intern(get(random_device).trim()),
+                        uncertain_reread: parse_csv_boolean(get(uncertain)),
+                        activity_class: strings.intern(get(activity_class).trim()),
+                        captured,
                     });
                     for value in &mut row_values {
                         value.clear();
@@ -490,6 +835,21 @@ pub(crate) fn decode_source_records(csv_bytes: &[u8]) -> Vec<RawRow> {
         }
     }
     raw_rows
+}
+
+/// The exported cells of a captured event, length-prefixed so no cell value
+/// can be mistaken for a separator: `len:cell` for each, joined by `|`.
+fn captured_cells(cells: &[&str]) -> String {
+    let mut out = String::with_capacity(cells.iter().map(|cell| cell.len() + 4).sum());
+    for (position, cell) in cells.iter().enumerate() {
+        if position > 0 {
+            out.push('|');
+        }
+        out.push_str(&cell.len().to_string());
+        out.push(':');
+        out.push_str(cell);
+    }
+    out
 }
 
 pub(crate) fn remove_missing_timestamps(raw_rows: Vec<RawRow>) -> Vec<RawRow> {
@@ -520,6 +880,44 @@ pub(crate) fn bind_processing_timestamp(value: &str) -> String {
     value.to_string()
 }
 
+/// The one device each (study, participant) has in the input, for those with
+/// exactly one: a row of theirs stored without a device (before the server
+/// recorded devices) belongs to that phone's timeline. A participant with two
+/// or more devices has no entry; their device-less rows stay apart.
+pub(crate) fn sole_devices(raw_rows: &[RawRow]) -> AHashMap<(&str, &str), &SharedString> {
+    let mut devices = AHashMap::<(&str, &str), Option<&SharedString>>::new();
+    for raw in raw_rows.iter().filter(|raw| !raw.random_device_id.is_empty()) {
+        devices
+            .entry((raw.study_id.as_str(), raw.participant_id.as_str()))
+            .and_modify(|sole| {
+                if sole.is_some_and(|device| *device != raw.random_device_id) {
+                    *sole = None;
+                }
+            })
+            .or_insert(Some(&raw.random_device_id));
+    }
+    devices
+        .into_iter()
+        .filter_map(|(key, sole)| Some((key, sole?)))
+        .collect()
+}
+
+/// Rows without a device whose participant has several devices in the study:
+/// they cannot be put on one phone's timeline and form their own.
+pub(crate) fn count_device_less_rows_apart(rows: &[Row]) -> u32 {
+    let with_device: AHashSet<(&str, &str)> = rows
+        .iter()
+        .filter(|row| !row.random_device_id.is_empty())
+        .map(|row| (row.study_id.as_str(), row.participant_id.as_str()))
+        .collect();
+    rows.iter()
+        .filter(|row| {
+            row.timeline_device_id.is_empty()
+                && with_device.contains(&(row.study_id.as_str(), row.participant_id.as_str()))
+        })
+        .count() as u32
+}
+
 pub(crate) fn canonicalize_source_rows(
     raw_rows: &[RawRow],
     fallback_timezone: &str,
@@ -532,6 +930,7 @@ pub(crate) fn canonicalize_source_rows(
     let mut strings = SharedStringPool::default();
     let empty_usage_flags = strings.intern("[]");
     let mut date_memo = LocalDateMemo::default();
+    let sole_devices = sole_devices(raw_rows);
     raw_rows
         .iter()
         .enumerate()
@@ -568,8 +967,21 @@ pub(crate) fn canonicalize_source_rows(
                 lineage_searches: empty_lineage_searches(),
                 study_id: strings.intern(&raw.study_id),
                 participant_id: strings.intern(&raw.participant_id),
+                random_device_id: strings.intern(&raw.random_device_id),
+                timeline_device_id: if raw.random_device_id.is_empty() {
+                    sole_devices
+                        .get(&(raw.study_id.as_str(), raw.participant_id.as_str()))
+                        .map(|device| strings.intern(device.as_str()))
+                        .unwrap_or_default()
+                } else {
+                    strings.intern(&raw.random_device_id)
+                },
                 possible_device_model: possible_device_model.clone(),
-                username: if raw.username.contains("Target child") {
+                username: if let Some(canonical) =
+                    attribution::canonical_answer_spelling(&raw.username)
+                {
+                    strings.intern(canonical)
+                } else if raw.username.contains("Target child") {
                     strings.intern_owned(raw.username.replace("Target child", "Target Child"))
                 } else {
                     strings.intern(&raw.username)
@@ -682,23 +1094,23 @@ pub(crate) fn order_source_records_with_policy(
     if !drop_out_of_source_order_events {
         return order_source_records(rows);
     }
-    let mut latest_by_participant = AHashMap::<SharedString, i64>::new();
+    // Source order is one phone's upload order: an event of another phone,
+    // or of the same participant in another study, is never "backwards"
+    // against this phone's latest event.
+    let mut latest_by_timeline = AHashMap::<TimelineKey, i64>::new();
     order_source_records(
         rows.into_iter()
-            .filter(
-                |row| match latest_by_participant.get_mut(&row.participant_id) {
-                    Some(latest) if row.event_timestamp_ns < *latest => false,
-                    Some(latest) => {
-                        *latest = row.event_timestamp_ns;
-                        true
-                    }
-                    None => {
-                        latest_by_participant
-                            .insert(row.participant_id.clone(), row.event_timestamp_ns);
-                        true
-                    }
-                },
-            )
+            .filter(|row| match latest_by_timeline.get_mut(&phone_timeline_key(row)) {
+                Some(latest) if row.event_timestamp_ns < *latest => false,
+                Some(latest) => {
+                    *latest = row.event_timestamp_ns;
+                    true
+                }
+                None => {
+                    latest_by_timeline.insert(phone_timeline_key(row), row.event_timestamp_ns);
+                    true
+                }
+            })
             .collect(),
     )
 }
@@ -823,11 +1235,26 @@ pub(crate) fn summarize_row_selection(before: u32, after: u32) -> RowCountReport
     }
 }
 
-pub(crate) fn coalesce_duplicate_event_keys(rows: Vec<Row>, enabled: bool) -> Vec<Row> {
+pub(crate) fn coalesce_duplicate_event_keys(
+    rows: Vec<Row>,
+    enabled: bool,
+    identities: &ProducerIdentities,
+) -> Vec<Row> {
+    coalesce_duplicate_event_keys_with_report(rows, enabled, identities).rows
+}
+
+pub(crate) fn coalesce_duplicate_event_keys_with_report(
+    rows: Vec<Row>,
+    enabled: bool,
+    identities: &ProducerIdentities,
+) -> ExactRowDeduplication {
     if enabled {
-        dedupe_exact_rows(rows)
+        deduplicate_exact_rows_with_report(rows, identities)
     } else {
-        rows
+        ExactRowDeduplication {
+            rows,
+            report: ProducerIdentityReport::default(),
+        }
     }
 }
 
@@ -836,11 +1263,12 @@ pub(crate) fn disambiguate_duplicate_timestamps(
     enabled: bool,
     same_app_stop_types: &[String],
     other_stop_types: &[String],
-) -> Result<Vec<Row>, String> {
+    identities: &ProducerIdentities,
+) -> Vec<Row> {
     if !enabled {
-        return Ok(rows);
+        return rows;
     }
-    unalign_duplicate_timestamps(rows, same_app_stop_types, other_stop_types)
+    order_duplicate_timestamps(rows, same_app_stop_types, other_stop_types, identities)
 }
 
 pub(crate) fn mark_gaps(rows: Vec<Row>) -> Vec<Row> {

@@ -165,7 +165,9 @@ workflow_operations:
     workflow_config_dependency_ids: []
   - workflow_id: quality.coalesce_duplicate_event_keys
     workflow_label: Merge repeated events
-    workflow_description: Keep the first copy of each repeated event.
+    workflow_description: Merge copies of one Chronicle receipt that record the same
+      event, and rows without a receipt that share an event key, keeping one row
+      with the lineage of all.
     workflow_phase_id: standardize_timeline
     workflow_query_ids:
       - coalesce_duplicate_event_keys
@@ -180,7 +182,8 @@ workflow_operations:
     workflow_config_dependency_ids: []
   - workflow_id: quality.disambiguate_duplicate_timestamps
     workflow_label: Order events logged at the same time
-    workflow_description: Decide the order of events logged at the same moment, using a fixed rule.
+    workflow_description: Order one phone's same-instant events by versioned event
+      precedence, leaving timestamps as captured.
     workflow_phase_id: standardize_timeline
     workflow_query_ids:
       - disambiguate_duplicate_timestamps
@@ -1399,6 +1402,8 @@ workflow_artifacts:
     workflow_consumer_ids:
       - evidence.summarize_device_models
       - publish.build_participant_amount_summary
+      - quality.coalesce_duplicate_event_keys
+      - quality.disambiguate_duplicate_timestamps
       - source.decode_record_fields
   - workflow_id: artifact.quality.remove_zero_duration_rows
     workflow_label: Remove zero-length rows output
@@ -1833,6 +1838,7 @@ workflow_queries:
   - workflow_id: coalesce_duplicate_event_keys
     workflow_input_ids:
       - standardize_event_clock
+      - remove_missing_timestamps
     workflow_operation_ids:
       - quality.coalesce_duplicate_event_keys
     workflow_output_ids:
@@ -1847,6 +1853,7 @@ workflow_queries:
   - workflow_id: disambiguate_duplicate_timestamps
     workflow_input_ids:
       - coalesce_duplicate_event_keys
+      - remove_missing_timestamps
     workflow_operation_ids:
       - quality.disambiguate_duplicate_timestamps
     workflow_output_ids:

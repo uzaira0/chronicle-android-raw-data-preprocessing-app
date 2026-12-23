@@ -14,7 +14,7 @@ const SOURCE_EXECUTION_SPEC_SHA256: &str =
     "cb5c33eb2ec25b20c4d5c922173cb6c28da2f9d70db814ffbf14014724aad168";
 const REGISTRY_CONTENT_DIGEST: &str =
     "sha256:ecfdaa6f2b6bf3333c1027eec0cd71844cafdbfad7042acb98a7a3ac8752c1c8";
-const CONFORMANCE_SHA256: &str = "cceb25f79e97d4748ba1c8f0612ddb2054c7b748f3b8d059b0c44f992672864f";
+const CONFORMANCE_SHA256: &str = "ee52d7c8b71307ba92c5cd6196433bca49d9a1556a693923de921704be1c32bf";
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]

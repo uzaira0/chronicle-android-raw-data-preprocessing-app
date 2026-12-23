@@ -273,7 +273,8 @@
       "section": "preprocess",
       "capability_id": "urn:uzaira0:semantic-federation:chronicle-preprocessing:capability/query-group/dedup_and_order/v1",
       "input_query_groups": [
-        "normalize_timezones"
+        "normalize_timezones",
+        "parse_events"
       ],
       "output_role": "urn:uzaira0:semantic-federation:chronicle-preprocessing:role/query-group-output/dedup_and_order",
       "knobs": [
@@ -1466,10 +1467,11 @@
       "query_id": "coalesce_duplicate_event_keys",
       "query_group_id": "dedup_and_order",
       "label": "Merge repeated events",
-      "description": "Keep the first copy of each repeated event.",
+      "description": "Merge copies of one Chronicle receipt that record the same event, and rows without a receipt that share an event key, keeping one row with the lineage of all.",
       "capability_id": "urn:uzaira0:semantic-federation:chronicle-preprocessing:capability/query/coalesce_duplicate_event_keys/v1",
       "input_queries": [
-        "standardize_event_clock"
+        "standardize_event_clock",
+        "remove_missing_timestamps"
       ],
       "request_fields": [
         "deduplicate_exact_rows"
@@ -1512,10 +1514,11 @@
       "query_id": "disambiguate_duplicate_timestamps",
       "query_group_id": "dedup_and_order",
       "label": "Order events logged at the same time",
-      "description": "Decide the order of events logged at the same moment, using a fixed rule.",
+      "description": "Order one phone's same-instant events by versioned event precedence, leaving timestamps as captured.",
       "capability_id": "urn:uzaira0:semantic-federation:chronicle-preprocessing:capability/query/disambiguate_duplicate_timestamps/v1",
       "input_queries": [
-        "coalesce_duplicate_event_keys"
+        "coalesce_duplicate_event_keys",
+        "remove_missing_timestamps"
       ],
       "request_fields": [
         "correct_duplicate_event_timestamps",

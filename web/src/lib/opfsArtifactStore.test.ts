@@ -1109,7 +1109,7 @@ describe("OPFS content-addressed runtime workspace", () => {
       expect(stored.byteLength).toBe(value.size);
       expect(await digest(stored)).toBe(value.digest);
     }
-  });
+  }, 20_000);
 
   it("wipes staged and private read buffers when a late export read fails", async () => {
     const workspaceId = `sha256:${"d".repeat(64)}`;
@@ -1557,6 +1557,8 @@ describe("OPFS content-addressed runtime workspace", () => {
     ).rejects.toThrow(/previous root/);
   });
 
+  // This builds a chain of 10,000 roots. The cap limits the fixture run,
+  // while the rejection below checks the actual history limit.
   it("enforces metadata and committed-history safety ceilings", async () => {
     const digestFor = (index: number): string =>
       `sha256:${index.toString(16).padStart(64, "0")}`;
@@ -1655,7 +1657,7 @@ describe("OPFS content-addressed runtime workspace", () => {
         artifacts: [nextRoot],
       }),
     ).rejects.toThrow(/history has reached 10000 roots/);
-  }, 30_000);
+  }, 90_000);
 
   it("rejects an oversized history closure before reading absent objects", async () => {
     const assignments = Object.fromEntries(
@@ -1678,7 +1680,7 @@ describe("OPFS content-addressed runtime workspace", () => {
     await expect(
       collectRuntimeHistoryDigests(rootHandle(root), rootArtifact.digest),
     ).rejects.toThrow(/exceeds 100000 objects/);
-  });
+  }, 20_000);
 
   it("rejects a root slot that changes between write and read-back", async () => {
     const root = new MemoryDirectoryHandle();

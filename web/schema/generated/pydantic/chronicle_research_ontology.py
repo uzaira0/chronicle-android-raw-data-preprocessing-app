@@ -201,20 +201,24 @@ The values below are the codes THIS ontology's own terms refer to: the ones the 
 
 class AttributionStatus(str, Enum):
     """
-    Attribution status of an App-Usage assertion. Chronicle uses a CLOSED attribution vocabulary: "Target Child", "Other", or "None"/blank (survey answers arrive as "Other (From Survey)"). Mirrors Rust attribution in pipeline_v2_incremental.rs (the runtime source of truth). NEVER a null person and NEVER an "unknown person" class.
+    Attribution status of an App-Usage assertion on a device whose participant shares it. The label is Chronicle's Shared Device Use answer: "Study Participant", "Someone Else", "Study Participant With Someone Else" or "I Don't Know" (sentence-case spellings, upstream's "Target child"/"Other"/"Not set" prompt and upstream's Daily survey answers are read too), or "None"/blank. A survey answer arrives as "<answer> (From Survey)", and a Daily survey that ticks both the participant and someone else for an app and day as "Mixed (From Survey)". Mirrors Rust attribution in pipeline/stages/attribution.rs (the runtime source of truth). NEVER a null person.
 This enum is a per-episode label. It is NOT, by itself, "the compliance denominator contract" — an earlier version of this description said it was, which overstated it. The denominator is a participant-day quantity that admits only SOME labelled episodes; what it admits and what it silently leaves out is stated on ComplianceDayAssessment, which is the term for the measure the engine actually computes.
     """
     target = "target"
     """
-    Attributed to the enrolled target child (label "Target Child").
+    Attributed to the study participant, alone or with someone else (label "Study Participant" or "Study Participant With Someone Else"; upstream "Target Child"). Stays App Usage.
     """
     known_non_target = "known_non_target"
     """
-    Attributed to a known person other than the target child (label "Other"). Counts as known/attributed.
+    Attributed to someone other than the study participant (label "Someone Else", upstream "Other", or another name). Retyped Non-Target Participant App Usage; counts as known/attributed.
+    """
+    mixed = "mixed"
+    """
+    A Daily App Usage Survey answer ticking both the study participant and someone else for the app and day, or a use spanning Hourly survey hours answered for different people (label "Mixed (From Survey)"). The uses cannot be told apart; retyped Non-Target Participant App Usage and counted as known/attributed.
     """
     unresolved = "unresolved"
     """
-    Usage occurred but the person is unresolved (label "None"/blank or an empty/"nan" username). Never dropped: an admitted unresolved episode is in the denominator and out of the numerator. Admission is decided by ComplianceDayAssessment, not by this label.
+    Usage occurred but the person is unresolved (label "None"/blank, an empty/"nan" username, "I Don't Know" or "Not set"). Never dropped: an admitted unresolved episode is in the denominator and out of the numerator. Admission is decided by ComplianceDayAssessment, not by this label.
     """
 
 

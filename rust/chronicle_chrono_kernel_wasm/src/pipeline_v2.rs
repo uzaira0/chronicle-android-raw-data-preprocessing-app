@@ -67,6 +67,7 @@ use checkpoint::workflow_output_checkpoint;
 
 pub use model::{RawRow, Row, RowData, MatcherInput, MatcherOutput};
 use model::RowInner;
+use model::{TimelineKey, phone_timeline, phone_timeline_key};
 #[path = "pipeline/stage_functions.rs"]
 mod stage_functions;
 #[cfg(test)]
@@ -125,7 +126,7 @@ pub use model::{
     EyesTaggedFauValidationStatus, FoundationalSemanticsEvidence, LineageSearchDigest,
     LineageSearchEvidence, MicroUseReceipt, MinimumDurationExcludedEpisode,
     MinimumDurationReceipt, OpenerSetEvidence, PREPROCESSOR_VERSION, ParticipantInputBoundary,
-    CleaningCounts, PipelineRowLineage, PipelineV2Result, RETAINED_RAW_INPUT_REQUIRED_FOR_DECODE_ERROR,
+    CleaningCounts, PipelineRowLineage, PipelineV2Result, ReceiptConflictPair, RETAINED_RAW_INPUT_REQUIRED_FOR_DECODE_ERROR,
     ScientificPreflightDisposition, ScreenIntervalLineage, SourceDataRowRange,
     TIMEZONE_HANDLING_MODES, WorkflowCheckpoint, ZeroDurationCleanupEvidence,
     ZeroDurationCleanupReceipt, ZeroDurationRemovedRow,
@@ -159,7 +160,7 @@ use model::{
     SCREEN_START_EVENTS, SCREEN_STOP_EVENTS, SCREEN_USAGE, SchoedelOptionsIdentity,
     SchoedelValidationWitness, ScreenChangePoint, ScreenCreditOutput, ScreenCreditState,
     ScreenCreditSubstrate, SharedString, SharingEntry, SharingResolution,
-    SharingResolutionValue, SharingStatus, SourceDataRows, StudyWindow, StudyWindowExclusion, SurveyLookup,
+    SharingResolutionValue, SharingStatus, SourceDataRows, StudyWindow, StudyWindowExclusion, SurveyBlock, SurveyLookup,
     TimezoneSelection, UNLOCK_EVENTS, WindowedRows, ZERO_DURATION_CLEANUP_CHECKPOINT,
 };
 
@@ -251,18 +252,22 @@ pub use source::{
     canonical_raw_participant_ids, canonical_raw_participant_keys, discover_timezones_v2_native, split_raw_by_study,
 };
 use source::{
-    count_duplicate_groups, normalize_interaction_type_local, populate_time_columns,
+    count_device_less_rows_apart, count_duplicate_groups, normalize_interaction_type_local, populate_time_columns,
 };
+#[cfg(test)]
+use source::ProducerIdentities;
 #[cfg(any(test, feature = "incremental-v2"))]
 use source::{
     attach_device_models, bind_processing_timestamp, coalesce_duplicate_event_keys, collect_timezone_observations, disambiguate_duplicate_timestamps, estimate_dominant_timezone, mark_gaps,
+    producer_identities, producer_identity_report,
     remove_missing_timestamps, resolve_timezone_strategy, rows_are_event_ordered,
     rows_have_strictly_increasing_timestamps, standardize_event_clock, summarize_row_selection,
     validate_remap_rules,
 };
 #[cfg(test)]
 use source::{
-    raw_study_ids_to_split, unalign_duplicate_timestamps, order_source_records,
+    deduplicate_exact_rows_with_report, raw_study_ids_to_split, order_duplicate_timestamps,
+    order_source_records,
 };
 
 #[path = "pipeline/stages/support.rs"]
@@ -336,7 +341,7 @@ use screen::{
     index_keyguard_events,
     infer_screen_session_skeletons,
 };
-pub use screen::{ScreenSessionClose, ScreenClassificationSettings};
+pub use screen::{KeyguardIndex, ScreenSessionClose, ScreenClassificationSettings};
 
 #[cfg(test)]
 use credit::{reference_alive_intervals};
@@ -376,6 +381,7 @@ pub use attribution::matching_study_participant_id;
 #[cfg(test)]
 use attribution::{add_no_activity_placeholder_rows, sharing_status_for};
 use attribution::{
+    survey_answers_label,
     apply_study_window, attribute_person, build_compliance_csv,
     build_day_coverage_csv, index_raw_dates, resolve_participant_windows,
 };
@@ -1735,35 +1741,32 @@ mod tests {
             .filter(|row| row.participant_id == "P02")
             .cloned()
             .collect::<Vec<_>>();
-        let corrected = unalign_duplicate_timestamps(
+        let corrected = order_duplicate_timestamps(
             combined.clone(),
             &["Activity Paused".into()],
             &["Activity Resumed".into()],
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
-        let corrected_p1 = unalign_duplicate_timestamps(
+            &ProducerIdentities::new(),
+        );
+        let corrected_p1 = order_duplicate_timestamps(
             p1.clone(),
             &["Activity Paused".into()],
             &["Activity Resumed".into()],
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
-        let corrected_p2 = unalign_duplicate_timestamps(
+            &ProducerIdentities::new(),
+        );
+        let corrected_p2 = order_duplicate_timestamps(
             p2.clone(),
             &["Activity Paused".into()],
             &["Activity Resumed".into()],
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
+            &ProducerIdentities::new(),
+        );
+        let events = |rows: &mut dyn Iterator<Item = &Row>| {
+            rows.map(|row| (row.interaction_type.to_string(), row.event_timestamp_ns))
+                .collect::<Vec<_>>()
+        };
         for (participant, independent) in [("P01", corrected_p1), ("P02", corrected_p2)] {
             assert_eq!(
-                corrected
-                    .iter()
-                    .filter(|row| row.participant_id == participant)
-                    .map(|row| row.event_timestamp_ns)
-                    .collect::<Vec<_>>(),
-                independent
-                    .iter()
-                    .map(|row| row.event_timestamp_ns)
-                    .collect::<Vec<_>>(),
+                events(&mut corrected.iter().filter(|row| row.participant_id == participant)),
+                events(&mut independent.iter()),
             );
         }
 
@@ -4315,14 +4318,15 @@ mod tests {
         )
         .expect("survey rows parse");
         assert_eq!(
-            lookup,
+            lookup.by_event,
             BTreeMap::from([
                 (("P01".to_string(), expected), "Target Child".to_string()),
                 (("P02".to_string(), expected), "Parent".to_string()),
             ]),
             "a row missing any of the three values is dropped, not stored blank",
         );
-        assert!(parse_survey_lookup(b"").expect("no file at all").is_empty());
+        assert!(lookup.blocks.is_empty(), "rows without survey_date are per-event answers");
+        assert_eq!(parse_survey_lookup(b"").expect("no file at all"), SurveyLookup::default());
         let missing = parse_survey_lookup(b"participant_id,event_timestamp\nP01,1772000000\n")
             .expect_err("a file without users cannot attribute anything");
         assert_eq!(
@@ -8175,6 +8179,1222 @@ mod tests {
         assert_eq!(retained.processed_row_count, 3);
     }
 
+    /// One Chronicle usage export with the producer-identity columns. Each row
+    /// is Banco resumed on device A at 09:15 in Santiago, study S1, participant
+    /// P01, with the named cells replaced.
+    fn usage_export(rows: &[&[(&str, &str)]]) -> String {
+        const COLUMNS: [(&str, &str); 13] = [
+            ("study_id", "S1"),
+            ("participant_id", "P01"),
+            ("username", "Study participant"),
+            ("application_label", "Banco"),
+            ("interaction_type", "Activity Resumed"),
+            ("event_type", "1"),
+            ("app_package_name", "cl.banco.app"),
+            ("activity_class", "cl.banco.app.Login"),
+            ("event_timestamp", "2026-10-30T09:15:00-03:00"),
+            ("timezone", "America/Santiago"),
+            ("client_event_id", ""),
+            ("random_device_id", "A"),
+            ("uncertain_reread", "false"),
+        ];
+        let mut csv = COLUMNS.map(|(name, _)| name).join(",");
+        csv.push('\n');
+        for overrides in rows {
+            let cells: Vec<&str> = COLUMNS
+                .iter()
+                .map(|(name, default)| {
+                    overrides
+                        .iter()
+                        .find(|(column, _)| column == name)
+                        .map_or(*default, |(_, value)| *value)
+                })
+                .collect();
+            csv.push_str(&cells.join(","));
+            csv.push('\n');
+        }
+        csv
+    }
+
+    /// Exact-row deduplication of `csv`: every kept row as the data rows it
+    /// stands for, each written `row:receipt@device:flag`, sorted; and the
+    /// receipt conflicts it reports.
+    fn kept_occurrences(csv: &str) -> (Vec<String>, Vec<(u32, u32)>, u32) {
+        let raw = incremental::decode_source_records(csv.as_bytes());
+        let label = |data_row: u32| {
+            let row = raw
+                .iter()
+                .find(|row| row.source_data_row == data_row)
+                .expect("lineage names a decoded row");
+            let flag = match row.uncertain_reread {
+                Some(true) => "true",
+                Some(false) => "false",
+                None => "",
+            };
+            format!(
+                "{data_row}:{}@{}:{flag}",
+                row.client_event_id.as_str(),
+                row.random_device_id.as_str()
+            )
+        };
+        let identities = producer_identities(&raw);
+        let model = incremental::attach_device_models(&raw);
+        let rows = incremental::canonicalize_source_rows(
+            &raw,
+            "America/Santiago",
+            &BTreeMap::new(),
+            &model,
+        )
+        .expect("the usage export canonicalizes");
+        let deduplicated = deduplicate_exact_rows_with_report(
+            incremental::order_source_records(rows),
+            &identities,
+        );
+        let mut kept: Vec<String> = deduplicated
+            .rows
+            .iter()
+            .map(|row| {
+                row.source_data_rows
+                    .iter()
+                    .map(label)
+                    .collect::<Vec<_>>()
+                    .join(" + ")
+            })
+            .collect();
+        kept.sort();
+        (
+            kept,
+            deduplicated.report.receipt_conflicts.clone(),
+            deduplicated.report.uncertain_rows_kept,
+        )
+    }
+
+    /// Exact-row deduplication's report over `csv`, read as `kept_occurrences`
+    /// reads it.
+    fn identity_report(csv: &str) -> source::ProducerIdentityReport {
+        let raw = incremental::decode_source_records(csv.as_bytes());
+        let identities = producer_identities(&raw);
+        let model = incremental::attach_device_models(&raw);
+        let rows = incremental::canonicalize_source_rows(&raw, "America/Santiago", &BTreeMap::new(), &model)
+            .expect("the usage export canonicalizes");
+        deduplicate_exact_rows_with_report(incremental::order_source_records(rows), &identities).report
+    }
+
+    /// Chronicle stores one Android usage row per (study, participant, enrolled
+    /// device, phone receipt). Distinct receipts are separate occurrences; a
+    /// repeated receipt on one device is one occurrence; a row the phone
+    /// marked as an uncertain reread joins an identical non-uncertain row from
+    /// its own device. Rows without a device keep the event-key rule.
+    #[test]
+    fn coalesce_duplicate_event_keys_keeps_distinct_producer_occurrences() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a2")],
+            &[("client_event_id", "a1"), ("random_device_id", "B")],
+            &[("client_event_id", "b2"), ("random_device_id", "B"), ("uncertain_reread", "true")],
+            &[("client_event_id", "a1")],
+            &[("random_device_id", ""), ("uncertain_reread", "")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&csv),
+            (
+                vec![
+                    "1:a1@A:false + 5:a1@A:false".to_owned(),
+                    "2:a2@A:false".to_owned(),
+                    "3:a1@B:false + 4:b2@B:true".to_owned(),
+                    "6:@:".to_owned(),
+                ],
+                vec![],
+                0,
+            )
+        );
+        let deduped = run_pipeline_v2(csv.as_bytes(), &test_options(), &[], &[], &[])
+            .expect("deduplicated run");
+        assert_eq!(deduped.processed_row_count, 4);
+        assert_eq!(deduped.exact_duplicate_rows_removed, 2);
+        let mut options = test_options();
+        options.deduplicate_exact_rows = false;
+        let retained =
+            run_pipeline_v2(csv.as_bytes(), &options, &[], &[], &[]).expect("non-deduplicated run");
+        assert_eq!(retained.processed_row_count, 6);
+
+        // Each identity column changes the result on its own. Same device,
+        // certain: a2@A stays apart from a1@A only because the flag says so.
+        let flag_off = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a2"), ("uncertain_reread", "true")],
+        ]);
+        assert_eq!(kept_occurrences(&flag_off).0, vec!["1:a1@A:false + 2:a2@A:true"]);
+        // Second device, uncertain: b2@B does not join a1@A, only the device differs.
+        let second_device = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "b2"), ("random_device_id", "B"), ("uncertain_reread", "true")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&second_device),
+            (vec!["1:a1@A:false".to_owned(), "2:b2@B:true".to_owned()], vec![], 1)
+        );
+    }
+
+    /// V13 keys receipts by study too, and the reader accepts several
+    /// studies in one file; the event key for rows without receipts does too.
+    #[test]
+    fn producer_receipts_and_event_keys_are_scoped_by_study() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a1"), ("study_id", "S2")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&csv).0,
+            vec!["1:a1@A:false", "2:a1@A:false"]
+        );
+        let unreceipted = usage_export(&[
+            &[("random_device_id", ""), ("uncertain_reread", "")],
+            &[("random_device_id", ""), ("uncertain_reread", ""), ("study_id", "S2")],
+        ]);
+        assert_eq!(kept_occurrences(&unreceipted).0, vec!["1:@:", "2:@:"]);
+    }
+
+    /// A receipt with any certain row is certain whichever of its rows
+    /// comes first, so an uncertain first copy cannot carry it into another
+    /// receipt's occurrence.
+    #[test]
+    fn a_certain_receipt_is_kept_in_either_row_order() {
+        let uncertain_first = usage_export(&[
+            &[("client_event_id", "a"), ("uncertain_reread", "true")],
+            &[("client_event_id", "a")],
+            &[("client_event_id", "b")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&uncertain_first).0,
+            vec!["1:a@A:true + 2:a@A:false", "3:b@A:false"]
+        );
+        let certain_first = usage_export(&[
+            &[("client_event_id", "a")],
+            &[("client_event_id", "a"), ("uncertain_reread", "true")],
+            &[("client_event_id", "b")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&certain_first).0,
+            vec!["1:a@A:false + 2:a@A:true", "3:b@A:false"]
+        );
+        // F1 is certain through its third
+        // row. The uncertain f0 could repeat f1 or the identical certain g1,
+        // so the pairing is unknown and f0 is kept.
+        let certain_after_uncertain = usage_export(&[
+            &[("client_event_id", "f0"), ("uncertain_reread", "true")],
+            &[("client_event_id", "f1"), ("uncertain_reread", "true")],
+            &[("client_event_id", "f1")],
+            &[("client_event_id", "g1")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&certain_after_uncertain),
+            (
+                vec!["1:f0@A:true".to_owned(), "2:f1@A:true + 3:f1@A:false".to_owned(), "4:g1@A:false".to_owned()],
+                vec![],
+                1
+            )
+        );
+        // Without g1, f1 is the only original: f0 joins it.
+        let single_reread = usage_export(&[
+            &[("client_event_id", "f0"), ("uncertain_reread", "true")],
+            &[("client_event_id", "f1"), ("uncertain_reread", "true")],
+            &[("client_event_id", "f1")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&single_reread).0,
+            vec!["1:f0@A:true + 2:f1@A:true + 3:f1@A:false"]
+        );
+    }
+
+    /// One receipt merges only copies of one captured event; copies that
+    /// disagree on any captured field are all kept and reported.
+    #[test]
+    fn a_receipt_merges_only_copies_of_one_captured_event() {
+        // Same receipt, different payload.
+        let different_apps = usage_export(&[
+            &[("client_event_id", "a1"), ("application_label", "AppA"), ("app_package_name", "com.app.a")],
+            &[
+                ("client_event_id", "a1"),
+                ("application_label", "AppB"),
+                ("app_package_name", "com.app.b"),
+                ("interaction_type", "Activity Paused"),
+                ("event_timestamp", "2026-10-30T09:20:00-03:00"),
+            ],
+        ]);
+        assert_eq!(
+            kept_occurrences(&different_apps),
+            (vec!["1:a1@A:false".to_owned(), "2:a1@A:false".to_owned()], vec![(1, 2)], 0)
+        );
+        let different_activity = usage_export(&[
+            &[("client_event_id", "e1")],
+            &[
+                ("client_event_id", "e1"),
+                ("event_timestamp", "2026-10-30T11:40:00-03:00"),
+                ("app_package_name", "com.other.app"),
+                ("activity_class", "com.other.app.Main"),
+            ],
+        ]);
+        assert_eq!(kept_occurrences(&different_activity).1, vec![(1, 2)]);
+        assert_eq!(kept_occurrences(&different_activity).0.len(), 2);
+        // Each captured field on its own: label, username, activity class.
+        for (column, value) in [
+            ("application_label", "Otra"),
+            ("username", "Someone else"),
+            ("activity_class", "cl.banco.app.Home"),
+        ] {
+            let csv = usage_export(&[
+                &[("client_event_id", "a1")],
+                &[("client_event_id", "a1"), (column, value)],
+                &[("client_event_id", "a1")],
+            ]);
+            assert_eq!(
+                kept_occurrences(&csv),
+                (
+                    vec!["1:a1@A:false + 3:a1@A:false".to_owned(), "2:a1@A:false".to_owned()],
+                    vec![(1, 2)],
+                    0
+                ),
+                "{column}"
+            );
+        }
+    }
+
+    /// Without a device a receipt proves nothing about the row, so device-
+    /// less rows use the event-key rule whatever their receipt and flag say.
+    #[test]
+    fn rows_without_a_device_use_the_event_key_rule() {
+        // Two phones minted a1, neither row names its device.
+        let unknown_devices = usage_export(&[
+            &[("client_event_id", "a1"), ("random_device_id", "")],
+            &[("client_event_id", "a1"), ("random_device_id", "")],
+        ]);
+        assert_eq!(kept_occurrences(&unknown_devices).0, vec!["1:a1@:false + 2:a1@:false"]);
+        // "Certain" needs a device: distinct receipts with no device merge.
+        let distinct = usage_export(&[
+            &[("client_event_id", "a1"), ("random_device_id", "")],
+            &[("client_event_id", "a2"), ("random_device_id", "")],
+        ]);
+        assert_eq!(kept_occurrences(&distinct).0, vec!["1:a1@:false + 2:a2@:false"]);
+        // A shared receipt with no device does not merge different events.
+        let different = usage_export(&[
+            &[("client_event_id", "a1"), ("random_device_id", "")],
+            &[("client_event_id", "a1"), ("random_device_id", ""), ("event_timestamp", "2026-10-30T09:20:00-03:00")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&different),
+            (vec!["1:a1@:false".to_owned(), "2:a1@:false".to_owned()], vec![], 0)
+        );
+    }
+
+    /// An uncertain row may repeat an event from an earlier poll, not its
+    /// neighbour. It joins another receipt only when every captured field is
+    /// identical and that receipt is a certain or legacy row from the same
+    /// study, participant and device.
+    #[test]
+    fn an_uncertain_row_joins_only_an_identical_row_from_its_own_device() {
+        // Two activities in one uncertain poll.
+        let same_poll = usage_export(&[
+            &[("client_event_id", "c1"), ("uncertain_reread", "true")],
+            &[
+                ("client_event_id", "c2"),
+                ("uncertain_reread", "true"),
+                ("activity_class", "cl.banco.app.Home"),
+            ],
+        ]);
+        assert_eq!(
+            kept_occurrences(&same_poll),
+            (vec!["1:c1@A:true".to_owned(), "2:c2@A:true".to_owned()], vec![], 2)
+        );
+        // Identical apart from the receipt, still two events.
+        let identical_poll = usage_export(&[
+            &[("client_event_id", "c1"), ("uncertain_reread", "true")],
+            &[("client_event_id", "c2"), ("uncertain_reread", "true")],
+        ]);
+        assert_eq!(kept_occurrences(&identical_poll).0.len(), 2);
+        // A certain Banco and an uncertain Otra at the same instant.
+        let other_label = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "b1"), ("uncertain_reread", "true"), ("application_label", "Otra")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&other_label).0,
+            vec!["1:a1@A:false", "2:b1@A:true"]
+        );
+        // The uncertain row comes first; with one certain twin it
+        // joins that twin, with two (a1, a2) the pairing is unknown and it stays.
+        let uncertain_first = usage_export(&[
+            &[("client_event_id", "b9"), ("uncertain_reread", "true")],
+            &[("client_event_id", "a1")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&uncertain_first),
+            (vec!["1:b9@A:true + 2:a1@A:false".to_owned()], vec![], 0)
+        );
+        let two_twins = usage_export(&[
+            &[("client_event_id", "b9"), ("uncertain_reread", "true")],
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a2")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&two_twins),
+            (
+                vec!["1:b9@A:true".to_owned(), "2:a1@A:false".to_owned(), "3:a2@A:false".to_owned()],
+                vec![],
+                1
+            )
+        );
+        // A legacy row stored with the device, then its uncertain reread.
+        let legacy_with_device = usage_export(&[
+            &[("client_event_id", "legacy"), ("uncertain_reread", "")],
+            &[("client_event_id", "d1"), ("uncertain_reread", "true")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&legacy_with_device).0,
+            vec!["1:legacy@A: + 2:d1@A:true"]
+        );
+        // A historical row with no device beside the uncertain
+        // reread on device A stays two; PILOT-DATA says not to concatenate
+        // downloads from before and after the device was recorded.
+        let historical = usage_export(&[
+            &[("client_event_id", "legacy"), ("random_device_id", ""), ("uncertain_reread", "")],
+            &[("client_event_id", "d1"), ("uncertain_reread", "true")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&historical),
+            (vec!["1:legacy@:".to_owned(), "2:d1@A:true".to_owned()], vec![], 1)
+        );
+        // Another study's or participant's identical certain row is not a twin.
+        for (column, value) in [("study_id", "S2"), ("participant_id", "P02")] {
+            let csv = usage_export(&[
+                &[("client_event_id", "a1"), (column, value)],
+                &[("client_event_id", "b1"), ("uncertain_reread", "true")],
+            ]);
+            assert_eq!(kept_occurrences(&csv).0.len(), 2, "{column}");
+        }
+    }
+
+    /// Copies are compared on the cells as exported, before the reader
+    /// tidies them for display: no trim, no case change, no alias or remap.
+    /// The instant is compared as an instant, and the numeric event type and
+    /// recorded zone are part of the captured event.
+    #[test]
+    fn copies_are_compared_on_the_captured_cells_as_exported() {
+        for (column, first, second) in [
+            ("username", "Target child", "Target Child"),
+            ("application_label", "Banco", "Banco "),
+            ("interaction_type", "Move to Foreground", "Activity Resumed"),
+            ("event_type", "1", "23"),
+            ("timezone", "America/Santiago", "America/Argentina/Buenos_Aires"),
+        ] {
+            let csv = usage_export(&[
+                &[("client_event_id", "a1"), (column, first)],
+                &[("client_event_id", "a1"), (column, second)],
+            ]);
+            assert_eq!(
+                kept_occurrences(&csv),
+                (vec!["1:a1@A:false".to_owned(), "2:a1@A:false".to_owned()], vec![(1, 2)], 0),
+                "{column}"
+            );
+            // An uncertain row that differs in that cell is not the certain row's repeat.
+            let csv = usage_export(&[
+                &[("client_event_id", "a1"), (column, first)],
+                &[("client_event_id", "b1"), ("uncertain_reread", "true"), (column, second)],
+            ]);
+            assert_eq!(kept_occurrences(&csv).0.len(), 2, "uncertain {column}");
+        }
+        // One instant written in two offsets is one instant.
+        let csv = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T12:15:00Z")],
+        ]);
+        assert_eq!(kept_occurrences(&csv).0, vec!["1:a1@A:false + 2:a1@A:false"]);
+    }
+
+    /// An uncertain occurrence joins an original only when that pairing is
+    /// the only one: one certain or legacy occurrence and one uncertain one of
+    /// the same captured event. Certainty belongs to a captured event, not to
+    /// its receipt.
+    #[test]
+    fn an_uncertain_occurrence_joins_only_when_the_pairing_is_the_only_one() {
+        let one_certain_two_uncertain = [
+            &[("client_event_id", "a"), ("uncertain_reread", "false")][..],
+            &[("client_event_id", "b"), ("uncertain_reread", "true")][..],
+            &[("client_event_id", "c"), ("uncertain_reread", "true")][..],
+        ];
+        let two_certain_one_uncertain = [
+            &[("client_event_id", "a"), ("uncertain_reread", "false")][..],
+            &[("client_event_id", "b"), ("uncertain_reread", "false")][..],
+            &[("client_event_id", "c"), ("uncertain_reread", "true")][..],
+        ];
+        for (rows, uncertain_kept) in [(one_certain_two_uncertain, 2), (two_certain_one_uncertain, 1)] {
+            for order in [[0, 1, 2], [2, 1, 0], [1, 0, 2]] {
+                let csv = usage_export(&order.map(|position| rows[position]));
+                let (kept, conflicts, uncertain) = kept_occurrences(&csv);
+                assert_eq!((kept.len(), conflicts, uncertain), (3, vec![], uncertain_kept), "{order:?}");
+            }
+        }
+        // Receipt r1 holds Banco (false) and Otra (true); r2 holds Otra
+        // (true). Otra under r1 is not certain, so r2 does not join it.
+        let conflicting_rereads = usage_export(&[
+            &[("client_event_id", "r1")],
+            &[("client_event_id", "r1"), ("uncertain_reread", "true"), ("application_label", "Otra")],
+            &[("client_event_id", "r2"), ("uncertain_reread", "true"), ("application_label", "Otra")],
+        ]);
+        assert_eq!(
+            kept_occurrences(&conflicting_rereads),
+            (
+                vec!["1:r1@A:false".to_owned(), "2:r1@A:true".to_owned(), "3:r2@A:true".to_owned()],
+                vec![(1, 2)],
+                2
+            )
+        );
+        // A device-less row every copy of which says true is an uncertain row kept.
+        let device_less = usage_export(&[&[("random_device_id", ""), ("uncertain_reread", "true")]]);
+        assert_eq!(kept_occurrences(&device_less).2, 1);
+    }
+
+    /// The conflict count is the number of kept rows in a conflict, and
+    /// the pairs name kept rows only.
+    #[test]
+    fn receipt_conflicts_count_the_kept_rows_they_name() {
+        let two = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a1"), ("application_label", "Otra")],
+            &[("client_event_id", "a1")],
+        ]);
+        let report = identity_report(&two);
+        assert_eq!((report.receipt_conflicts, report.receipt_conflict_rows), (vec![(1, 2)], 2));
+        let three = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a1"), ("application_label", "Otra")],
+            &[("client_event_id", "a1"), ("application_label", "Tercera")],
+        ]);
+        let conflicting_reread = usage_export(&[
+            &[("client_event_id", "a1"), ("uncertain_reread", "true")],
+            &[("client_event_id", "a1"), ("application_label", "Otra")],
+            &[("client_event_id", "a2")],
+        ]);
+        let (kept, conflicts, uncertain) = kept_occurrences(&conflicting_reread);
+        assert_eq!((kept.len(), conflicts, uncertain), (3, vec![(1, 2)], 1));
+        let report = identity_report(&three);
+        assert_eq!((report.receipt_conflicts, report.receipt_conflict_rows), (vec![(1, 2), (1, 3)], 3));
+    }
+
+    /// Rows without a device that share an event key keep the same row
+    /// whatever their order: the smallest receipt, then the captured cells,
+    /// then the label and username.
+    #[test]
+    fn a_merged_device_less_row_does_not_depend_on_row_order() {
+        let labels = |csv: &str| -> Vec<String> {
+            let raw = incremental::decode_source_records(csv.as_bytes());
+            let identities = producer_identities(&raw);
+            let model = incremental::attach_device_models(&raw);
+            let rows = incremental::canonicalize_source_rows(&raw, "America/Santiago", &BTreeMap::new(), &model)
+                .expect("the usage export canonicalizes");
+            deduplicate_exact_rows_with_report(incremental::order_source_records(rows), &identities)
+                .rows
+                .iter()
+                .map(|row| row.application_label.to_string())
+                .collect()
+        };
+        let banco = &[("random_device_id", ""), ("uncertain_reread", ""), ("application_label", "Banco")][..];
+        let chile = &[("random_device_id", ""), ("uncertain_reread", ""), ("application_label", "Banco Chile")][..];
+        assert_eq!(labels(&usage_export(&[banco, chile])), vec!["Banco"]);
+        assert_eq!(labels(&usage_export(&[chile, banco])), vec!["Banco"]);
+        let receipted_chile = &[("random_device_id", ""), ("client_event_id", "a"), ("application_label", "Banco Chile")][..];
+        let receipted_banco = &[("random_device_id", ""), ("client_event_id", "b"), ("application_label", "Banco")][..];
+        assert_eq!(labels(&usage_export(&[receipted_banco, receipted_chile])), vec!["Banco Chile"]);
+        assert_eq!(labels(&usage_export(&[receipted_chile, receipted_banco])), vec!["Banco Chile"]);
+    }
+
+    /// Rows sharing an instant keep the captured timestamp. Their
+    /// precedence (resume, other events, stops) is carried by the row order
+    /// key, and only rows of one study, participant and device are ordered
+    /// against each other: device B's row keeps its place between A's.
+    #[test]
+    fn duplicate_timestamp_order_keeps_captured_instants_per_device() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1"), ("interaction_type", "Device Shutdown")],
+            &[("client_event_id", "b1"), ("random_device_id", "B"), ("interaction_type", "Screen Interactive")],
+            &[("client_event_id", "a2"), ("interaction_type", "Screen Interactive")],
+        ]);
+        let options = test_options();
+        let rows = canonical_test_rows(csv.as_bytes(), "America/Santiago");
+        let captured: Vec<i64> = rows.iter().map(|row| row.event_timestamp_ns).collect();
+        let ordered = disambiguate_duplicate_timestamps(
+            rows,
+            true,
+            &options.same_app_stop_types,
+            &options.other_stop_types,
+            &ProducerIdentities::new(),
+        );
+        assert_eq!(
+            ordered
+                .iter()
+                .map(|row| row.source_data_rows.iter().collect::<Vec<_>>())
+                .collect::<Vec<_>>(),
+            vec![vec![3], vec![2], vec![1]]
+        );
+        assert!(ordered.iter().all(|row| row.event_timestamp_ns == captured[0]));
+        assert!(captured.iter().all(|instant| *instant == captured[0]));
+        assert!(rows_are_event_ordered(&ordered));
+    }
+
+    /// An app episode opened and closed in the same
+    /// captured second prints that second in every timestamp column.
+    #[test]
+    fn same_instant_events_print_their_captured_time() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1")],
+            &[("client_event_id", "a2"), ("interaction_type", "Activity Paused")],
+            &[("client_event_id", "a3"), ("random_device_id", "B")],
+            &[("client_event_id", "a4"), ("random_device_id", "B"), ("interaction_type", "Activity Paused")],
+        ]);
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        let result =
+            run_pipeline_v2(csv.as_bytes(), &options, &[], &[], &[]).expect("same-instant run");
+        assert_eq!(result.exact_duplicate_rows_removed, 0);
+        let lines = csv_lines(&result.app_csv_bytes.to_vec());
+        let header = &lines[0];
+        let mut checked = 0;
+        for column in ["event_timestamp", "start_timestamp", "stop_timestamp"] {
+            let position = header
+                .iter()
+                .position(|name| name == column)
+                .unwrap_or_else(|| panic!("app output has {column}"));
+            for line in &lines[1..] {
+                assert!(line[position].contains("09:15:00"), "{column}: {}", line[position]);
+                checked += 1;
+            }
+        }
+        assert_eq!(checked, 3 * (lines.len() - 1));
+        assert!(lines.len() > 2, "both phones produced an app row: {lines:?}");
+    }
+
+    /// An app episode opens and closes on one phone. Banco resumed on A
+    /// and paused on B five minutes later is not a five-minute episode.
+    #[test]
+    fn an_episode_never_closes_on_another_devices_event() {
+        let rows = |pause_device: &'static str| {
+            usage_export(&[
+                &[("client_event_id", "a1")],
+                &[
+                    ("client_event_id", "b1"),
+                    ("random_device_id", pause_device),
+                    ("interaction_type", "Activity Paused"),
+                    ("event_timestamp", "2026-10-30T09:20:00-03:00"),
+                ],
+            ])
+        };
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        let durations = |csv: String| {
+            let result =
+                run_pipeline_v2(csv.as_bytes(), &options, &[], &[], &[]).expect("device run");
+            let lines = csv_lines(&result.app_csv_bytes.to_vec());
+            let position = lines[0]
+                .iter()
+                .position(|name| name == "duration_seconds")
+                .expect("app output has duration_seconds");
+            lines[1..]
+                .iter()
+                .map(|line| line[position].clone())
+                .collect::<Vec<_>>()
+        };
+        assert!(
+            durations(rows("A")).iter().any(|seconds| seconds.starts_with("300")),
+            "one phone: the pause closes the resume"
+        );
+        let two_phones = durations(rows("B"));
+        assert!(
+            !two_phones.iter().any(|seconds| seconds.starts_with("300")),
+            "two phones: {two_phones:?}"
+        );
+    }
+
+    /// A full run of `csv` in the sequential engine and, in a build with
+    /// the incremental engine, in that engine too; the two results must agree
+    /// before either is read.
+    fn both_engines(csv: &str, options: &PipelineV2Options) -> PipelineV2Result {
+        let sequential = run_pipeline_v2(csv.as_bytes(), options, &[], &[], &[]).expect("sequential run");
+        #[cfg(feature = "incremental-v2")]
+        {
+            let incremental = IncrementalPipelineV2Engine::default()
+                .execute(csv.as_bytes(), options, PipelineV2SupportFiles::default())
+                .expect("incremental run");
+            assert_eq!(sequential.app_csv_bytes.to_vec(), incremental.result.app_csv_bytes.to_vec());
+            assert_eq!(sequential.screen_csv_bytes.to_vec(), incremental.result.screen_csv_bytes.to_vec());
+            assert_eq!(sequential.cleaning_counts, incremental.result.cleaning_counts);
+        }
+        sequential
+    }
+
+    /// One column of an output CSV, every data row.
+    fn output_column(bytes: &[u8], column: &str) -> Vec<String> {
+        let lines = csv_lines(bytes);
+        let position = lines[0]
+            .iter()
+            .position(|name| name == column)
+            .unwrap_or_else(|| panic!("output has {column}"));
+        lines[1..].iter().map(|line| line[position].clone()).collect()
+    }
+
+    /// A row stored before the server recorded devices has no
+    /// device. When its participant has one phone in the study, it is on that
+    /// phone's timeline, so the episode it opens closes on the phone's later
+    /// pause; with two phones it stays apart and is counted.
+    #[test]
+    fn a_device_less_row_joins_the_participants_only_phone() {
+        let resume_before_devices: &[(&str, &str)] =
+            &[("random_device_id", ""), ("uncertain_reread", "")];
+        let pause_on = |device: &'static str| -> Vec<(&'static str, &'static str)> {
+            vec![
+                ("client_event_id", "b1"),
+                ("random_device_id", device),
+                ("interaction_type", "Activity Paused"),
+                ("event_timestamp", "2026-10-30T09:20:00-03:00"),
+            ]
+        };
+        let other_phone: &[(&str, &str)] = &[
+            ("client_event_id", "c1"),
+            ("random_device_id", "B"),
+            ("app_package_name", "cl.other.app"),
+            ("event_timestamp", "2026-10-30T11:00:00-03:00"),
+        ];
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+
+        let one_phone = both_engines(&usage_export(&[resume_before_devices, &pause_on("A")]), &options);
+        let durations = output_column(&one_phone.app_csv_bytes.to_vec(), "duration_seconds");
+        assert!(durations.iter().any(|seconds| seconds.starts_with("300")), "one phone: {durations:?}");
+        assert_eq!(one_phone.cleaning_counts.device_less_rows_apart, 0);
+
+        let two_phones = both_engines(
+            &usage_export(&[resume_before_devices, &pause_on("A"), other_phone]),
+            &options,
+        );
+        let durations = output_column(&two_phones.app_csv_bytes.to_vec(), "duration_seconds");
+        assert!(!durations.iter().any(|seconds| seconds.starts_with("300")), "two phones: {durations:?}");
+        assert_eq!(two_phones.cleaning_counts.device_less_rows_apart, 1);
+
+        // Another study's phone of the same participant does not make two.
+        let other_study: &[(&str, &str)] = &[
+            ("client_event_id", "c1"),
+            ("random_device_id", "B"),
+            ("study_id", "S2"),
+            ("app_package_name", "cl.other.app"),
+            ("event_timestamp", "2026-10-30T11:00:00-03:00"),
+        ];
+        let study_apart = both_engines(
+            &usage_export(&[resume_before_devices, &pause_on("A"), other_study]),
+            &options,
+        );
+        let durations = output_column(&study_apart.app_csv_bytes.to_vec(), "duration_seconds");
+        assert!(durations.iter().any(|seconds| seconds.starts_with("300")), "other study: {durations:?}");
+        assert_eq!(study_apart.cleaning_counts.device_less_rows_apart, 0);
+    }
+
+    /// A screen session opens and closes on one phone.
+    /// Screen on at A and off at B five minutes later is not a session; B's
+    /// stop is an orphan and A's session has no stop. The same holds for one
+    /// participant in two studies.
+    #[test]
+    fn a_screen_session_never_closes_on_another_phones_event() {
+        let screen = |device: &'static str, study: &'static str| {
+            usage_export(&[
+                &[("client_event_id", "a1"), ("interaction_type", "Screen Interactive"), ("app_package_name", "android")],
+                &[
+                    ("client_event_id", "b1"),
+                    ("random_device_id", device),
+                    ("study_id", study),
+                    ("interaction_type", "Screen Non-Interactive"),
+                    ("app_package_name", "android"),
+                    ("event_timestamp", "2026-10-30T09:20:00-03:00"),
+                ],
+            ])
+        };
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.usage_session_mode = UsageSessionMode::ScreenUsage;
+        options.include_app_output = false;
+        options.include_screen_output = true;
+        let sessions = |csv: String| {
+            let result = both_engines(&csv, &options);
+            (
+                output_column(&result.screen_csv_bytes.to_vec(), "duration_seconds"),
+                chronicle_orphan_stop_issues(&incremental::canonicalize_source_rows(
+                    &incremental::decode_source_records(csv.as_bytes()),
+                    "America/Santiago",
+                    &BTreeMap::new(),
+                    &BTreeMap::new(),
+                ).expect("canonical rows"))
+                .iter()
+                .map(|issue| issue.source_data_row)
+                .collect::<Vec<_>>(),
+            )
+        };
+        let (one_phone, orphans) = sessions(screen("A", "S1"));
+        assert!(one_phone.iter().any(|seconds| seconds.starts_with("300")), "one phone: {one_phone:?}");
+        assert!(orphans.is_empty());
+        for (device, study) in [("B", "S1"), ("A", "S2")] {
+            let (apart, orphans) = sessions(screen(device, study));
+            assert!(!apart.iter().any(|seconds| seconds.starts_with("300")), "{device} {study}: {apart:?}");
+            assert_eq!(orphans, vec![2], "{device} {study}: the stop opens nothing on its own phone");
+        }
+    }
+
+    /// A gap is one phone's silence. A at 09:00, B at 09:30 and A at
+    /// 10:00 give A's second event a one-hour gap, not half an hour.
+    #[test]
+    fn time_gaps_are_measured_on_the_rows_own_phone() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T09:00:00-03:00")],
+            &[("client_event_id", "b1"), ("random_device_id", "B"), ("event_timestamp", "2026-10-30T09:30:00-03:00")],
+            &[("client_event_id", "a2"), ("event_timestamp", "2026-10-30T10:00:00-03:00")],
+        ]);
+        let rows = incremental::canonicalize_source_rows(
+            &incremental::decode_source_records(csv.as_bytes()),
+            "America/Santiago",
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+        )
+        .expect("canonical rows");
+        let gaps = derive_time_gap_evidence(rows)
+            .iter()
+            .map(|row| row.data_time_gap_hours)
+            .collect::<Vec<_>>();
+        assert_eq!(gaps, vec![0.0, 0.0, 1.0]);
+    }
+
+    /// Dropping backward source events compares a row with its own
+    /// phone's latest event. B's first event at 09:00, written after A's
+    /// 10:00 event, is not backwards.
+    #[test]
+    fn backward_source_events_are_judged_on_the_rows_own_phone() {
+        let csv = usage_export(&[
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T10:00:00-03:00")],
+            &[("client_event_id", "b1"), ("random_device_id", "B"), ("event_timestamp", "2026-10-30T09:00:00-03:00")],
+            &[("client_event_id", "a2"), ("event_timestamp", "2026-10-30T09:30:00-03:00")],
+        ]);
+        let rows = incremental::canonicalize_source_rows(
+            &incremental::decode_source_records(csv.as_bytes()),
+            "America/Santiago",
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+        )
+        .expect("canonical rows");
+        let mut kept = source::order_source_records_with_policy(rows, true)
+            .iter()
+            .flat_map(|row| row.source_data_rows.iter())
+            .collect::<Vec<_>>();
+        kept.sort_unstable();
+        assert_eq!(kept, vec![1, 2], "A's 09:30 is backwards on A; B's 09:00 is B's first");
+    }
+
+    /// Concurrent usage is two apps in the foreground of one phone.
+    /// P01's interval in S2 on phone B does not split P01's interval in S1 on
+    /// phone A, and a second phone in one study does not either.
+    #[test]
+    fn concurrent_layering_stays_on_one_phone() {
+        let intervals = |device: &'static str, study: &'static str| {
+            usage_export(&[
+                &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T09:00:00-03:00")],
+                &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:10:00-03:00")],
+                &[
+                    ("client_event_id", "b1"),
+                    ("random_device_id", device),
+                    ("study_id", study),
+                    ("app_package_name", "cl.other.app"),
+                    ("application_label", "Other"),
+                    ("event_timestamp", "2026-10-30T09:03:00-03:00"),
+                ],
+                &[
+                    ("client_event_id", "b2"),
+                    ("random_device_id", device),
+                    ("study_id", study),
+                    ("app_package_name", "cl.other.app"),
+                    ("application_label", "Other"),
+                    ("interaction_type", "Activity Paused"),
+                    ("event_timestamp", "2026-10-30T09:05:00-03:00"),
+                ],
+            ])
+        };
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        options.model_concurrent_usage = true;
+        let layers = |csv: String| {
+            let result = both_engines(&csv, &options);
+            let bytes = result.app_csv_bytes.to_vec();
+            let mut rows = output_column(&bytes, "usage_layer")
+                .into_iter()
+                .zip(output_column(&bytes, "duration_seconds"))
+                .collect::<Vec<_>>();
+            rows.sort();
+            rows
+        };
+        let one_phone = layers(intervals("A", "S1"));
+        assert!(one_phone.iter().any(|(layer, _)| layer == "secondary"), "one phone: {one_phone:?}");
+        for (device, study) in [("B", "S1"), ("B", "S2")] {
+            let apart = layers(intervals(device, study));
+            assert!(apart.iter().all(|(layer, _)| layer == "primary"), "{device} {study}: {apart:?}");
+            assert!(apart.iter().any(|(_, seconds)| seconds.starts_with("600")), "{device} {study}: {apart:?}");
+        }
+    }
+
+    /// The published screen strategies (B05) build one phone's sessions too:
+    /// Parry-Toth's glance opened on phone A is not closed by phone B's
+    /// screen-off, nor by the same participant's screen-off in another study.
+    #[test]
+    fn a_published_screen_strategy_never_closes_on_another_phones_event() {
+        let raw = |device: &str, study: &str| {
+            format!(
+                "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone,random_device_id\n\
+                 S1,P01,Target Child,,Screen Interactive,android,2026-03-07 10:00:00,UTC,A\n\
+                 {study},P01,Target Child,,Screen Non-Interactive,android,2026-03-07 10:05:00,UTC,{device}\n"
+            )
+            .into_bytes()
+        };
+        let options = source_screen_options();
+        let closed_intervals = |raw: Vec<u8>| {
+            let sidecar = b05_capable_sidecar(&raw, options.screen_session_construction_strategy);
+            let result = run_pipeline_v2_with_supports(
+                &raw,
+                &options,
+                PipelineV2SupportFiles {
+                    input_capability_evidence_csv: &sidecar,
+                    ..PipelineV2SupportFiles::default()
+                },
+            )
+            .expect("B05 screen run");
+            result
+                .b05_schoedel_preflight
+                .screen_construction
+                .as_ref()
+                .expect("screen construction")
+                .intervals
+                .iter()
+                .filter_map(|interval| interval.stop_ns.map(|stop| (stop - interval.start_ns) / 1_000_000_000))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(closed_intervals(raw("A", "S1")), vec![300], "one phone");
+        for (device, study) in [("B", "S1"), ("A", "S2")] {
+            assert!(
+                !closed_intervals(raw(device, study)).contains(&300),
+                "{device} {study}: a stop on another timeline closed the glance"
+            );
+        }
+    }
+
+    /// Schoedel reads app events inside a screen interval of their own phone:
+    /// phone B's app use while phone A's screen is on is not an episode of A's
+    /// interval.
+    #[test]
+    fn schoedel_membership_stays_on_the_intervals_phone() {
+        let raw = |app_device: &str| {
+            format!(
+                "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone,random_device_id\n\
+                 Study,P01,Target Child,,Screen Interactive,android,2026-03-07 10:00:00,UTC,A\n\
+                 Study,P01,Target Child,,Activity Resumed,app.b,2026-03-07 10:00:05,UTC,{app_device}\n\
+                 Study,P01,Target Child,,Activity Paused,app.b,2026-03-07 10:00:07,UTC,{app_device}\n\
+                 Study,P01,Target Child,,Screen Non-Interactive,android,2026-03-07 10:00:08,UTC,A\n"
+            )
+            .into_bytes()
+        };
+        let options = schoedel_options();
+        let packages = |raw: Vec<u8>| {
+            let result = run_pipeline_v2_with_supports(&raw, &options, PipelineV2SupportFiles::default())
+                .expect("Schoedel run");
+            result
+                .b05_schoedel_preflight
+                .schoedel_reconstruction
+                .as_ref()
+                .expect("Schoedel reconstruction")
+                .episodes
+                .iter()
+                .map(|episode| episode.package_name.clone())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(packages(raw("A")), vec!["app.b".to_string()], "one phone");
+        assert!(packages(raw("B")).is_empty(), "B's app is not inside A's screen interval");
+    }
+
+    /// Two episodes of one phone, and an episode of `device` in between.
+    fn episodes_around(device: &'static str) -> String {
+        usage_export(&[
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T09:00:00-03:00")],
+            &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:05:00-03:00")],
+            &[
+                ("client_event_id", "b1"),
+                ("random_device_id", device),
+                ("app_package_name", "cl.other.app"),
+                ("application_label", "Other"),
+                ("event_timestamp", "2026-10-30T09:06:00-03:00"),
+            ],
+            &[
+                ("client_event_id", "b2"),
+                ("random_device_id", device),
+                ("app_package_name", "cl.other.app"),
+                ("application_label", "Other"),
+                ("interaction_type", "Activity Paused"),
+                ("event_timestamp", "2026-10-30T09:07:00-03:00"),
+            ],
+            &[("client_event_id", "a3"), ("event_timestamp", "2026-10-30T09:08:00-03:00")],
+            &[("client_event_id", "a4"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:10:00-03:00")],
+        ])
+    }
+
+    /// An app switch and the gap before an episode are measured from the
+    /// previous episode on the same phone: phone B's episode between two of
+    /// A's Banco episodes is no switch for A, and A's second Banco episode
+    /// follows A's first.
+    #[test]
+    fn app_switches_and_usage_gaps_are_measured_on_one_phone() {
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        let switches = |csv: String| {
+            let result = both_engines(&csv, &options);
+            let bytes = result.app_csv_bytes.to_vec();
+            output_column(&bytes, "app_package_name")
+                .into_iter()
+                .zip(output_column(&bytes, "any_app_switched_app"))
+                .collect::<Vec<_>>()
+        };
+        let one_phone = switches(episodes_around("A"));
+        assert_eq!(
+            one_phone.iter().map(|(_, switched)| switched.as_str()).collect::<Vec<_>>(),
+            ["0", "1", "1"],
+            "one phone: {one_phone:?}"
+        );
+        let two_phones = switches(episodes_around("B"));
+        let banco = two_phones
+            .iter()
+            .filter(|(package, _)| package == "cl.banco.app")
+            .map(|(_, switched)| switched.as_str())
+            .collect::<Vec<_>>();
+        assert_eq!(banco, ["0", "0"], "two phones: {two_phones:?}");
+    }
+
+    /// A usage session is one phone's: phone B's episode inside a 3-minute
+    /// silence of phone A does not bridge it under a 60 s rule.
+    #[test]
+    fn usage_sessions_never_bridge_through_another_phone() {
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        options.session_grouping_policy = SessionGroupingPolicy::ZerrerSixtySeconds;
+        let sessions = |csv: String| {
+            let result = both_engines(&csv, &options);
+            let bytes = result.app_csv_bytes.to_vec();
+            output_column(&bytes, "app_package_name")
+                .into_iter()
+                .zip(output_column(&bytes, "usage_session_id"))
+                .filter(|(package, _)| package == "cl.banco.app")
+                .map(|(_, session)| session)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(sessions(episodes_around("A")), ["0", "0"], "one phone: 1 min gaps join");
+        assert_eq!(sessions(episodes_around("B")), ["0", "1"], "two phones: A's 3 min silence breaks");
+    }
+
+    /// A notification is counted as within observed usage only when the app
+    /// was in use on the phone that showed it.
+    #[test]
+    fn a_notification_is_judged_against_its_own_phones_usage() {
+        let csv = |device: &'static str| {
+            usage_export(&[
+                &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T09:00:00-03:00")],
+                &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:05:00-03:00")],
+                &[
+                    ("client_event_id", "b1"),
+                    ("random_device_id", device),
+                    ("interaction_type", "Notification Seen"),
+                    ("event_timestamp", "2026-10-30T09:02:00-03:00"),
+                ],
+            ])
+        };
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.notification_proxy_rule = NotificationProxyRule::AnyNotificationContactV1;
+        let flags = |csv: String| {
+            let result = both_engines(&csv, &options);
+            String::from_utf8(result.notification_contact_csv_bytes.to_vec()).expect("utf-8")
+        };
+        assert!(flags(csv("A")).contains(NOTIFICATION_WITHIN_USAGE_FLAG), "one phone");
+        let two_phones = flags(csv("B"));
+        assert!(two_phones.contains(NOTIFICATION_OUTSIDE_USAGE_FLAG), "two phones: {two_phones}");
+    }
+
+    /// Two events of one phone at one instant with the same
+    /// precedence are ordered by their receipts, so the episodes do not depend
+    /// on the order the rows arrive in.
+    #[test]
+    fn same_instant_events_of_one_phone_are_ordered_by_receipt() {
+        let banco: &[(&str, &str)] = &[("client_event_id", "r2"), ("event_timestamp", "2026-10-30T09:00:00-03:00")];
+        let other: &[(&str, &str)] = &[
+            ("client_event_id", "r1"),
+            ("app_package_name", "cl.other.app"),
+            ("application_label", "Other"),
+            ("event_timestamp", "2026-10-30T09:00:00-03:00"),
+        ];
+        let pause: &[(&str, &str)] = &[
+            ("client_event_id", "r3"),
+            ("interaction_type", "Activity Paused"),
+            ("event_timestamp", "2026-10-30T09:05:00-03:00"),
+        ];
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        let episodes = |rows: &[&[(&str, &str)]]| {
+            let result = both_engines(&usage_export(rows), &options);
+            let bytes = result.app_csv_bytes.to_vec();
+            ["app_package_name", "start_timestamp", "stop_timestamp", "duration_seconds"]
+                .map(|column| output_column(&bytes, column))
+        };
+        let banco_first = episodes(&[banco, other, pause]);
+        assert_eq!(banco_first, episodes(&[other, banco, pause]), "{banco_first:?}");
+        let reread: &[(&str, &str)] = &[
+            ("client_event_id", "r0"),
+            ("uncertain_reread", "true"),
+            ("event_timestamp", "2026-10-30T09:00:00-03:00"),
+        ];
+        assert_eq!(banco_first, episodes(&[reread, other, banco, pause]));
+        assert_eq!(banco_first, episodes(&[banco, other, reread, pause]));
+    }
+
+    #[test]
+    fn culverhouse_collapse_stays_on_one_phone() {
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.interval_quality_policy = IntervalQualityPolicy::CulverhouseTrimAndLog;
+        for separate in [("random_device_id", "B"), ("study_id", "S2")] {
+            let csv = usage_export(&[
+                &[("client_event_id", "a1")],
+                &[("client_event_id", "b1"), separate],
+                &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"),
+                    ("event_timestamp", "2026-10-30T09:20:00-03:00")],
+                &[("client_event_id", "b2"), separate, ("interaction_type", "Activity Paused"),
+                    ("event_timestamp", "2026-10-30T09:20:00-03:00")],
+            ]);
+            let result = both_engines(&csv, &options);
+            let durations = output_column(&result.app_csv_bytes.to_vec(), "duration_seconds");
+            assert_eq!(durations.iter().filter(|value| value.starts_with("300")).count(), 2, "{separate:?} {durations:?}");
+        }
+    }
+
+    /// A time the phone captured with a fraction of a second is
+    /// printed with it, in every timestamp column; the whole second it
+    /// truncates to appears nowhere in the input or the output.
+    #[test]
+    fn a_captured_fraction_of_a_second_is_printed_in_every_timestamp() {
+        let csv = usage_export(&[
+            &[
+                ("client_event_id", "s1"),
+                ("interaction_type", "Screen Interactive"),
+                ("app_package_name", "android"),
+                ("application_label", "Android System"),
+                ("event_timestamp", "2026-10-30T09:14:59.250-03:00"),
+            ],
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-10-30T09:15:00.375-03:00")],
+            &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:20:00.375-03:00")],
+            &[
+                ("client_event_id", "s2"),
+                ("interaction_type", "Screen Non-Interactive"),
+                ("app_package_name", "android"),
+                ("application_label", "Android System"),
+                ("event_timestamp", "2026-10-30T09:21:00.125-03:00"),
+            ],
+        ]);
+        for truncated in ["09:15:00-", "09:15:00,", "09:20:00-", "09:20:00,"] {
+            assert!(!csv.contains(truncated), "the fixture never names {truncated}");
+        }
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        let result = both_engines(&csv, &options);
+        let app = String::from_utf8(result.app_csv_bytes.to_vec()).expect("utf-8");
+        let bytes = result.app_csv_bytes.to_vec();
+        let banco = output_column(&bytes, "app_package_name")
+            .iter()
+            .position(|package| package == "cl.banco.app")
+            .expect("the Banco episode is in the output");
+        assert_eq!(output_column(&bytes, "event_timestamp")[banco], "2026-10-30 09:15:00.375-03:00");
+        assert_eq!(output_column(&bytes, "start_timestamp")[banco], "10-30-2026 09:15:00.375");
+        assert_eq!(output_column(&bytes, "stop_timestamp")[banco], "10-30-2026 09:20:00.375");
+        for truncated in ["09:15:00-", "09:15:00,", "09:20:00-", "09:20:00,", "09:15:00\n", "09:20:00\n"] {
+            assert!(!app.contains(truncated), "app output prints {truncated}: {app}");
+        }
+        options.usage_session_mode = UsageSessionMode::ScreenUsage;
+        options.include_app_output = false;
+        options.include_screen_output = true;
+        let result = both_engines(&csv, &options);
+        let screen = String::from_utf8(result.screen_csv_bytes.to_vec()).expect("utf-8");
+        assert!(screen.contains("2026-10-30 09:14:59.250000-03:00"), "{screen}");
+        assert!(screen.contains("2026-10-30 09:21:00.125000-03:00"), "{screen}");
+        assert!(!screen.contains(".000000"), "{screen}");
+    }
+
+    /// A wall time in the hour the clock repeats names two instants; the
+    /// session columns print its offset there, and only there.
+    #[test]
+    fn a_repeated_local_hour_prints_its_offset() {
+        let zone: chrono_tz::Tz = "America/Santiago".parse().expect("zone");
+        let first = chrono::DateTime::parse_from_rfc3339("2026-04-04T23:30:00-03:00").expect("instant");
+        let second = chrono::DateTime::parse_from_rfc3339("2026-04-04T23:30:00-04:00").expect("instant");
+        assert_eq!(
+            first.with_timezone(&zone).naive_local(),
+            second.with_timezone(&zone).naive_local(),
+            "the fixture's two instants share one wall time"
+        );
+        let csv = usage_export(&[
+            &[("client_event_id", "a1"), ("event_timestamp", "2026-04-04T22:00:00-03:00")],
+            &[("client_event_id", "a2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-04-04T22:10:00-03:00")],
+            &[("client_event_id", "a3"), ("event_timestamp", "2026-04-04T23:30:00-03:00")],
+            &[("client_event_id", "a4"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-04-04T23:40:00-03:00")],
+            &[("client_event_id", "a5"), ("event_timestamp", "2026-04-04T23:30:00-04:00")],
+            &[("client_event_id", "a6"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-04-04T23:40:00-04:00")],
+        ]);
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        options.minimum_usage_duration = 0.0;
+        let result = both_engines(&csv, &options);
+        let bytes = result.app_csv_bytes.to_vec();
+        assert_eq!(
+            output_column(&bytes, "start_timestamp"),
+            ["04-04-2026 22:00:00", "04-04-2026 23:30:00-03:00", "04-04-2026 23:30:00-04:00"]
+        );
+    }
+
+    /// The conflict pairs and the device-less count a run reports are the
+    /// ones its own deduplication and timelines produced, the same in both
+    /// engines, and serialize with named fields.
+    #[test]
+    fn a_run_reports_its_own_receipt_conflicts_and_device_less_rows_in_both_engines() {
+        let csv = usage_export(&[
+            &[("client_event_id", "r1")],
+            &[("client_event_id", "r1"), ("app_package_name", "cl.other.app"), ("application_label", "Other")],
+            &[("client_event_id", "r2"), ("interaction_type", "Activity Paused"), ("event_timestamp", "2026-10-30T09:20:00-03:00")],
+            &[("client_event_id", "b1"), ("random_device_id", "B"), ("event_timestamp", "2026-10-30T10:00:00-03:00")],
+            &[("client_event_id", ""), ("random_device_id", ""), ("event_timestamp", "2026-10-30T11:00:00-03:00")],
+        ]);
+        let mut options = test_options();
+        options.timezone = "America/Santiago".into();
+        let counts = both_engines(&csv, &options).cleaning_counts;
+        assert_eq!(counts.producer_receipt_conflicts, 2);
+        assert_eq!(
+            counts.producer_receipt_conflict_pairs,
+            [ReceiptConflictPair { first_data_row: 1, second_data_row: 2 }]
+        );
+        assert_eq!(counts.device_less_rows_apart, 1);
+        assert_eq!(
+            serde_json::to_value(&counts).expect("counts serialize")["producerReceiptConflictPairs"],
+            serde_json::json!([{ "firstDataRow": 1, "secondDataRow": 2 }])
+        );
+    }
+
     #[test]
     fn custom_interaction_remap_precedes_builtin_mapping() {
         let csv = concat!(
@@ -8297,7 +9517,8 @@ mod tests {
         let output = String::from_utf8(result.app_csv_bytes.to_vec()).unwrap();
         assert!(output.contains("Other (From Survey)"));
         assert!(output.contains(NON_TARGET_PARTICIPANT_APP_USAGE));
-        assert!(output.contains("Target Child"));
+        // The kids shell on a shared device is the study participant's.
+        assert!(output.contains("Study Participant"));
     }
 
     #[test]
@@ -9890,19 +11111,19 @@ mod tests {
     }
 
     /// Chronicle exports several events on the same second, and the matcher
-    /// pairs events in timestamp order, so a tie has to be broken the same way
-    /// every run: the start of a usage episode first, ordinary events next, and
-    /// the events that can close an episode last. The nudged rows are placed
-    /// one microsecond apart immediately before the shared timestamp, so no
-    /// nudged row can overtake an event that genuinely came earlier.
+    /// pairs events in row order, so a tie has to be broken the same way every
+    /// run: the start of a usage episode first, ordinary events next, and the
+    /// events that can close an episode last. The rows keep the captured
+    /// instant; the order is carried by the row order key, so a later sort by
+    /// (timestamp, order key) keeps it.
     #[test]
-    fn duplicate_timestamps_are_nudged_apart_with_resumed_first_and_stops_last() {
+    fn duplicate_timestamps_are_ordered_with_resumed_first_and_stops_last() {
         let same_app_stop_types = vec!["Activity Paused".to_string()];
         let other_stop_types = vec!["Device Shutdown".to_string()];
         let shared = parse_chronicle_timestamp_ns("2026-03-07 16:00:00")
             .expect("the fixture timestamp parses");
 
-        let nudged = unalign_duplicate_timestamps(
+        let ordered = order_duplicate_timestamps(
             rows_from_events(&[
                 ("2026-03-07 10:00:00", "Activity Paused", "com.example.chat"),
                 (
@@ -9918,9 +11139,9 @@ mod tests {
             ]),
             &same_app_stop_types,
             &other_stop_types,
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
-        let observed: Vec<(&str, i64)> = nudged
+            &ProducerIdentities::new(),
+        );
+        let observed: Vec<(&str, i64)> = ordered
             .iter()
             .map(|row| (row.interaction_type.as_str(), row.event_timestamp_ns))
             .collect();
@@ -9928,37 +11149,35 @@ mod tests {
         assert_eq!(
             observed,
             vec![
-                ("Activity Resumed", base - 3_000),
-                ("User Interaction", base - 2_000),
-                ("Activity Paused", base - 1_000),
+                ("Activity Resumed", base),
+                ("User Interaction", base),
+                ("Activity Paused", base),
             ]
         );
+        assert!(rows_are_event_ordered(&ordered));
 
         // Ties among equal-priority events keep file order, so a re-run of the
         // same export produces the same episodes.
-        let stable = unalign_duplicate_timestamps(
+        let stable = order_duplicate_timestamps(
             rows_from_events(&[
                 ("2026-03-07 16:00:00", "User Interaction", "com.example.a"),
                 ("2026-03-07 16:00:00", "User Interaction", "com.example.b"),
             ]),
             &same_app_stop_types,
             &other_stop_types,
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
+            &ProducerIdentities::new(),
+        );
         assert_eq!(
             stable
                 .iter()
                 .map(|row| (row.app_package_name.as_str(), row.event_timestamp_ns))
                 .collect::<Vec<_>>(),
-            vec![
-                ("com.example.a", shared - 2_000),
-                ("com.example.b", shared - 1_000),
-            ]
+            vec![("com.example.a", shared), ("com.example.b", shared)]
         );
 
         // Both stop lists feed one priority class, and the alternate spelling
         // of Screen Non-Interactive is normalized before the lookup.
-        let mixed = unalign_duplicate_timestamps(
+        let mixed = order_duplicate_timestamps(
             rows_from_events(&[
                 ("2026-03-07 16:00:00", "Device Shutdown", "com.example.chat"),
                 (
@@ -9973,8 +11192,8 @@ mod tests {
                 "Device Shutdown".to_string(),
                 "Screen Non-Interactive".to_string(),
             ],
-        )
-        .expect("duplicate-timestamp adjustment stays representable");
+            &ProducerIdentities::new(),
+        );
         assert_eq!(
             mixed
                 .iter()
@@ -9988,8 +11207,7 @@ mod tests {
             "every stop spelling shares one priority, so file order decides"
         );
 
-        // Rows that are already distinct are returned untouched: the pipeline
-        // must not shift timestamps it did not need to shift.
+        // Rows that are already distinct are returned untouched.
         let untouched = rows_from_events(&[
             (
                 "2026-03-07 10:00:00",
@@ -9998,27 +11216,27 @@ mod tests {
             ),
             ("2026-03-07 10:00:01", "Activity Paused", "com.example.chat"),
         ]);
-        let expected: Vec<i64> = untouched.iter().map(|row| row.event_timestamp_ns).collect();
+        let expected: Vec<(i64, usize)> = untouched
+            .iter()
+            .map(|row| (row.event_timestamp_ns, row.index))
+            .collect();
         let unchanged =
-            unalign_duplicate_timestamps(untouched, &same_app_stop_types, &other_stop_types)
-                .expect("duplicate-timestamp adjustment stays representable");
+            order_duplicate_timestamps(untouched, &same_app_stop_types, &other_stop_types, &ProducerIdentities::new());
         assert_eq!(
             unchanged
                 .iter()
-                .map(|row| row.event_timestamp_ns)
+                .map(|row| (row.event_timestamp_ns, row.index))
                 .collect::<Vec<_>>(),
             expected
         );
 
         // A single row, and no rows at all, take the early return.
-        assert_eq!(
-            unalign_duplicate_timestamps(Vec::new(), &same_app_stop_types, &other_stop_types)
-                .expect("duplicate-timestamp adjustment stays representable")
-                .len(),
-            0
+        assert!(
+            order_duplicate_timestamps(Vec::new(), &same_app_stop_types, &other_stop_types, &ProducerIdentities::new())
+                .is_empty()
         );
         assert_eq!(
-            unalign_duplicate_timestamps(
+            order_duplicate_timestamps(
                 rows_from_events(&[(
                     "2026-03-07 10:00:00",
                     "Activity Resumed",
@@ -10026,20 +11244,18 @@ mod tests {
                 )]),
                 &same_app_stop_types,
                 &other_stop_types,
-            )
-            .expect("duplicate-timestamp adjustment stays representable")[0]
-                .event_timestamp_ns,
+                &ProducerIdentities::new(),
+            )[0]
+            .event_timestamp_ns,
             parse_chronicle_timestamp_ns("2026-03-07 10:00:00").expect("fixture timestamp")
         );
     }
 
-    /// `delivery:B06` (`b06_duplicate_timestamp_adjustment_extremes`): the
-    /// 1 µs unalignment steps are checked subtractions. Ties near `i64::MIN`
-    /// refuse with the typed B06 token instead of wrapping (release) or
-    /// panicking (debug); ties anywhere the steps stay representable —
-    /// including at zero and `i64::MAX` — unalign exactly.
+    /// `delivery:B06` (`b06_duplicate_timestamp_adjustment_extremes`): ties are
+    /// ordered without timestamp arithmetic, so ties at the ends of the
+    /// representable range keep their instants and their precedence.
     #[test]
-    fn tied_minimum_timestamps_unalign_in_i128_or_refuse_without_publishing() {
+    fn tied_extreme_timestamps_are_ordered_without_arithmetic() {
         let same_app_stop_types = vec!["Activity Paused".to_string()];
         let other_stop_types = vec!["Device Shutdown".to_string()];
         let tied_at = |base: i64, count: usize| -> Vec<Row> {
@@ -10047,7 +11263,7 @@ mod tests {
                 .map(|index| {
                     (
                         "2026-03-07 10:00:00",
-                        if index == 0 {
+                        if index == count - 1 {
                             "Activity Resumed"
                         } else {
                             "Activity Paused"
@@ -10062,60 +11278,14 @@ mod tests {
             }
             rows
         };
-        let refused =
-            b06::MaximumDurationRefusalReason::DuplicateTimestampAdjustmentUnrepresentable
-                .execution_error();
-        for count in [2_usize, 3] {
-            assert_eq!(
-                unalign_duplicate_timestamps(
-                    tied_at(i64::MIN, count),
-                    &same_app_stop_types,
-                    &other_stop_types
-                )
-                .err()
-                .as_deref(),
-                Some(refused.as_str()),
-                "{count} rows tied at i64::MIN"
-            );
-        }
-        // Two rows tied at MIN+1000: the first-ordered row moves by
-        // 2 × 1000 → below MIN → refused; at MIN+2000 both steps fit.
-        assert_eq!(
-            unalign_duplicate_timestamps(
-                tied_at(i64::MIN + 1_000, 2),
-                &same_app_stop_types,
-                &other_stop_types
-            )
-            .err()
-            .as_deref(),
-            Some(refused.as_str())
-        );
-        let fits = unalign_duplicate_timestamps(
-            tied_at(i64::MIN + 2_000, 2),
-            &same_app_stop_types,
-            &other_stop_types,
-        )
-        .expect("both steps representable");
-        assert_eq!(
-            fits.iter()
-                .map(|row| row.event_timestamp_ns)
-                .collect::<Vec<_>>(),
-            vec![i64::MIN, i64::MIN + 1_000],
-        );
-        for base in [0_i64, i64::MAX] {
-            let nudged = unalign_duplicate_timestamps(
-                tied_at(base, 3),
-                &same_app_stop_types,
-                &other_stop_types,
-            )
-            .expect("far from i64::MIN every step is representable");
-            let mut stamps: Vec<i64> = nudged.iter().map(|row| row.event_timestamp_ns).collect();
-            stamps.sort_unstable();
-            assert_eq!(
-                stamps,
-                vec![base - 3_000, base - 2_000, base - 1_000],
-                "tied at {base}"
-            );
+        for base in [i64::MIN, i64::MIN + 1_000, 0, i64::MAX] {
+            for count in [2_usize, 3] {
+                let ordered =
+                    order_duplicate_timestamps(tied_at(base, count), &same_app_stop_types, &other_stop_types, &ProducerIdentities::new());
+                assert!(ordered.iter().all(|row| row.event_timestamp_ns == base), "tied at {base}");
+                assert_eq!(ordered[0].interaction_type.as_str(), "Activity Resumed", "tied at {base}");
+                assert!(rows_are_event_ordered(&ordered), "tied at {base}");
+            }
         }
     }
 
@@ -10942,7 +12112,8 @@ mod tests {
             build_screen_credit_substrate(&rows)
                 .expect("screen credit substrate")
                 .capable
-                .contains("P01")
+                .iter()
+                .any(|(_, participant, _)| participant.as_str() == "P01")
         };
         assert!(capable(&["Screen Interactive", "Screen Non-Interactive"]));
         assert!(!capable(&["Screen Interactive", "Screen Interactive"]));
@@ -11744,10 +12915,13 @@ mod tests {
             shared_participants: vec!["P02".to_string()],
             non_shared_participants: vec!["P01".to_string()],
         };
-        let survey = BTreeMap::from([(
-            ("P02".to_string(), survey_timestamp),
-            "Target Child".to_string(),
-        )]);
+        let survey = SurveyLookup {
+            by_event: BTreeMap::from([(
+                ("P02".to_string(), survey_timestamp),
+                "Target Child".to_string(),
+            )]),
+            ..SurveyLookup::default()
+        };
 
         let (attributed, report) =
             attribute_person(rows, &resolution, &survey).expect("attribution resolves");
@@ -11760,11 +12934,11 @@ mod tests {
                 ))
                 .collect::<Vec<_>>(),
             vec![
-                ("Target Child".to_string(), APP_USAGE.to_string()),
-                ("Target Child".to_string(), APP_USAGE.to_string()),
+                ("Study Participant".to_string(), APP_USAGE.to_string()),
+                ("Study Participant".to_string(), APP_USAGE.to_string()),
                 ("Parent".to_string(), APP_USAGE.to_string()),
                 ("None".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string()),
-                ("Target Child".to_string(), APP_USAGE.to_string()),
+                ("Study Participant".to_string(), APP_USAGE.to_string()),
                 // The survey names this row's user, which also rescues it from
                 // being retyped.
                 (
@@ -11795,6 +12969,440 @@ mod tests {
             Err(error) => error,
         };
         assert!(error.contains("unresolved sharing status"), "{error}");
+    }
+
+    /// The four Shared Device Use answers, in Title Case, in the sentence
+    /// case the Android prompt saved before them, and upstream Chronicle's
+    /// prompt and Daily survey answers.
+    #[test]
+    fn shared_device_use_answers_classify_in_every_spelling() {
+        use attribution::{PersonClass, canonical_answer_spelling, person_class};
+        for (label, class) in [
+            ("Study Participant", PersonClass::StudyParticipant),
+            ("Study participant", PersonClass::StudyParticipant),
+            ("Target child", PersonClass::StudyParticipant),
+            ("Target Child (From Survey)", PersonClass::StudyParticipant),
+            ("Child alone", PersonClass::StudyParticipant),
+            ("Study Participant With Someone Else", PersonClass::StudyParticipantWithSomeoneElse),
+            ("Study participant with someone else", PersonClass::StudyParticipantWithSomeoneElse),
+            ("Parent and child together", PersonClass::StudyParticipantWithSomeoneElse),
+            ("Someone Else", PersonClass::SomeoneElse),
+            ("Someone else", PersonClass::SomeoneElse),
+            ("Other", PersonClass::SomeoneElse),
+            ("Parent alone", PersonClass::SomeoneElse),
+            ("Other family member", PersonClass::SomeoneElse),
+            ("Parent", PersonClass::SomeoneElse),
+            ("Mixed (From Survey)", PersonClass::Mixed),
+            ("I Don't Know", PersonClass::Unknown),
+            ("I don\u{2019}t know", PersonClass::Unknown),
+            ("Not set", PersonClass::Unknown),
+            ("None", PersonClass::Unknown),
+            ("", PersonClass::Unknown),
+        ] {
+            assert_eq!(person_class(label), class, "{label:?}");
+        }
+        assert_eq!(canonical_answer_spelling("Study participant"), Some("Study Participant"));
+        assert_eq!(canonical_answer_spelling("Someone else"), Some("Someone Else"));
+        assert_eq!(
+            canonical_answer_spelling("study participant with someone else"),
+            Some("Study Participant With Someone Else"),
+        );
+        assert_eq!(canonical_answer_spelling("I don't know"), Some("I Don't Know"));
+        assert_eq!(canonical_answer_spelling("Study Participant"), None, "already canonical");
+        assert_eq!(canonical_answer_spelling("Target child"), None, "not one of the four");
+
+        let label = |answers: &[&str]| survey_answers_label(answers);
+        assert_eq!(label(&["Study Participant", "Someone Else"]).as_deref(), Some("Mixed"));
+        assert_eq!(
+            label(&["Someone Else", "Study Participant With Someone Else"]).as_deref(),
+            Some("Mixed"),
+            "some uses were someone else's alone",
+        );
+        assert_eq!(
+            label(&["Study Participant", "Study Participant With Someone Else"]).as_deref(),
+            Some("Study Participant With Someone Else"),
+        );
+        assert_eq!(label(&["Parent alone", "Child alone"]).as_deref(), Some("Mixed"));
+        assert_eq!(label(&["Parent alone", "Other family member"]).as_deref(), Some("Someone Else"));
+        assert_eq!(label(&["Target Child", "I Don't Know"]).as_deref(), Some("Target Child"));
+        assert_eq!(
+            label(&["Study Participant", "Study participant"]).as_deref(),
+            Some("Study Participant"),
+            "two spellings of one answer are one answer",
+        );
+        assert_eq!(label(&["I Don't Know"]).as_deref(), Some("I Don't Know"));
+        assert_eq!(label(&["Other"]).as_deref(), Some("Other"), "one answer is kept as written");
+        assert_eq!(label(&[]), None);
+    }
+
+    /// A shared device's usage counts as the participant's when the answer
+    /// includes the participant, in any spelling Chronicle has written. Before
+    /// 19 Dec 2026 only a username containing "target child" did, so every
+    /// "Study Participant" answer was retyped as someone else's.
+    #[test]
+    fn person_attribution_reads_the_shared_device_use_answers() {
+        let rows = usage_rows(&[
+            ("P02", "2026-03-07", "Study Participant", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "Study participant", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "Study Participant With Someone Else", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "Child alone", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "Someone Else", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "I Don't Know", APP_USAGE, Some(5.0)),
+            ("P02", "2026-03-07", "Target child", APP_USAGE, Some(5.0)),
+        ]);
+        let resolution = SharingResolution {
+            status_by_participant: BTreeMap::from([("P02".to_string(), SharingStatus::Shared)]),
+            shared_participants: vec!["P02".to_string()],
+            non_shared_participants: vec![],
+        };
+        let (attributed, report) = attribute_person(rows, &resolution, &SurveyLookup::default())
+            .expect("attribution resolves");
+        assert_eq!(
+            attributed
+                .iter()
+                .map(|row| row.interaction_type.as_str() == APP_USAGE)
+                .collect::<Vec<_>>(),
+            vec![true, true, true, true, false, false, true],
+        );
+        assert_eq!(report.non_target_rows, 2);
+
+        // "I Don't Know" is unattributed usage in the compliance measure, as a
+        // blank username is; "Someone Else" is attributed.
+        let minutes = accumulate_minutes(&attributed);
+        assert_eq!(
+            minutes.buckets.get(&("P02".to_string(), "2026-03-07".to_string())),
+            Some(&(30.0, 5.0)),
+        );
+    }
+
+    /// The Chronicle server's App Usage Survey download in a study's time
+    /// zone: one row per app and day for the Daily survey, per app and hour
+    /// for the Hourly survey, `users` as a Postgres array.
+    fn survey_download(rows: &[(&str, &str, &str, &str)]) -> String {
+        let mut csv = String::from(
+            "study_id,participant_id,submission_date,application_label,app_package_name,event_timestamp,timezone,users,survey_date,answer_lag_seconds\n",
+        );
+        for (app, event_timestamp, users, survey_date) in rows {
+            csv.push_str(&format!(
+                "S,P100,2026-03-08T09:00:00-06:00,{app},{app},{event_timestamp},America/Chicago,\"{}\",{survey_date},32400\n",
+                users.replace('"', "\"\""),
+            ));
+        }
+        csv
+    }
+
+    /// (username, interaction_type) of each App Usage-family output row of
+    /// `package`, in output order.
+    fn attributed_uses(app_csv: &[u8], package: &str) -> Vec<(String, String)> {
+        let text = String::from_utf8(app_csv.to_vec()).expect("utf8 output");
+        let mut lines = text.lines();
+        let header = lines.next().expect("header").split(',').collect::<Vec<_>>();
+        let column = |name: &str| header.iter().position(|cell| *cell == name).expect("column");
+        let (username, interaction, app) =
+            (column("username"), column("interaction_type"), column("app_package_name"));
+        lines
+            .map(|line| line.split(',').collect::<Vec<_>>())
+            .filter(|cells| {
+                cells[app] == package
+                    && (cells[interaction] == APP_USAGE
+                        || cells[interaction] == NON_TARGET_PARTICIPANT_APP_USAGE)
+            })
+            .map(|cells| (cells[username].to_string(), cells[interaction].to_string()))
+            .collect()
+    }
+
+    fn shared_device_run(raw: &str, survey: &str) -> Vec<u8> {
+        attributed_run(raw, survey, "Shared")
+    }
+
+    fn attributed_run(raw: &str, survey: &str, status: &str) -> Vec<u8> {
+        let mut options = test_options();
+        options.enable_person_attribution = true;
+        options.minimum_usage_duration = 0.0;
+        run_pipeline_v2_with_supports(
+            raw.as_bytes(),
+            &options,
+            PipelineV2SupportFiles {
+                device_sharing_csv: format!("participant_id,sharing_status\nP100,{status}\n")
+                    .as_bytes(),
+                survey_attribution_csv: survey.as_bytes(),
+                ..PipelineV2SupportFiles::default()
+            },
+        )
+        .expect("attribution run")
+        .app_csv_bytes
+        .to_vec()
+    }
+
+    #[test]
+    fn non_shared_phone_respects_explicit_prompt_and_daily_answers() {
+        let raw = concat!(
+            "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone\n",
+            "S,P100,Someone else,Chat,Activity Resumed,chat,2026-03-07 10:00:00,America/Chicago\n",
+            "S,P100,Someone else,Chat,Activity Paused,chat,2026-03-07 10:05:00,America/Chicago\n",
+            "S,P100,,Maps,Activity Resumed,maps,2026-03-07 11:00:00,America/Chicago\n",
+            "S,P100,,Maps,Activity Paused,maps,2026-03-07 11:05:00,America/Chicago\n",
+        );
+        let survey = survey_download(&[(
+            "maps",
+            "2026-03-07T00:00:00-06:00",
+            r#"{"Study Participant","Someone Else"}"#,
+            "2026-03-07",
+        )]);
+        let output = attributed_run(raw, &survey, "Non-Shared");
+        for (package, label) in [("chat", "Someone Else"), ("maps", "Mixed (From Survey)")] {
+            assert_eq!(
+                attributed_uses(&output, package),
+                vec![(label.to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string())],
+            );
+        }
+    }
+
+    /// Daily survey: an app ticked for both the study participant and someone
+    /// else is Mixed for every use that day (the user's ruling: it cannot be
+    /// split). The answer's block starts at local midnight, so the old
+    /// exact-timestamp lookup matched no use at all.
+    #[test]
+    fn daily_survey_ticking_both_people_labels_the_day_mixed() {
+        let raw = concat!(
+            "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone\n",
+            "S,P100,,Chat,Activity Resumed,com.example.chat,2026-03-07 10:00:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Paused,com.example.chat,2026-03-07 10:05:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Resumed,com.example.chat,2026-03-07 20:00:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Paused,com.example.chat,2026-03-07 20:05:00,America/Chicago\n",
+            "S,P100,,Game,Activity Resumed,com.example.game,2026-03-07 11:00:00,America/Chicago\n",
+            "S,P100,,Game,Activity Paused,com.example.game,2026-03-07 11:05:00,America/Chicago\n",
+            "S,P100,,Maps,Activity Resumed,com.example.maps,2026-03-07 12:00:00,America/Chicago\n",
+            "S,P100,,Maps,Activity Paused,com.example.maps,2026-03-07 12:05:00,America/Chicago\n",
+        );
+        let survey = survey_download(&[
+            ("com.example.chat", "2026-03-07T00:00:00-06:00", r#"{"Study Participant","Someone Else"}"#, "2026-03-07"),
+            ("com.example.game", "2026-03-07T00:00:00-06:00", r#"{"Study Participant"}"#, "2026-03-07"),
+            ("com.example.maps", "2026-03-07T00:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-07"),
+        ]);
+        let output = shared_device_run(raw, &survey);
+        let mixed = ("Mixed (From Survey)".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string());
+        assert_eq!(attributed_uses(&output, "com.example.chat"), vec![mixed.clone(), mixed]);
+        assert_eq!(
+            attributed_uses(&output, "com.example.game"),
+            vec![("Study Participant (From Survey)".to_string(), APP_USAGE.to_string())],
+        );
+        assert_eq!(
+            attributed_uses(&output, "com.example.maps"),
+            vec![("Someone Else (From Survey)".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string())],
+        );
+    }
+
+    /// Hourly survey: each use takes the answer of the hour it falls in; a use
+    /// that spans two hours answered for different people is Mixed.
+    #[test]
+    fn hourly_survey_attributes_each_hour_as_answered() {
+        let raw = concat!(
+            "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone\n",
+            // 04:05-04:20 local, 05:10-05:20 local, 06:50-07:10 local.
+            "S,P100,,Chat,Activity Resumed,com.example.chat,2026-03-07 10:05:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Paused,com.example.chat,2026-03-07 10:20:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Resumed,com.example.chat,2026-03-07 11:10:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Paused,com.example.chat,2026-03-07 11:20:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Resumed,com.example.chat,2026-03-07 12:50:00,America/Chicago\n",
+            "S,P100,,Chat,Activity Paused,com.example.chat,2026-03-07 13:10:00,America/Chicago\n",
+        );
+        let survey = survey_download(&[
+            ("com.example.chat", "2026-03-07T04:00:00-06:00", r#"{"Study Participant"}"#, "2026-03-07"),
+            ("com.example.chat", "2026-03-07T05:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-07"),
+            ("com.example.chat", "2026-03-07T06:00:00-06:00", r#"{"Study Participant"}"#, "2026-03-07"),
+            ("com.example.chat", "2026-03-07T07:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-07"),
+        ]);
+        let output = shared_device_run(raw, &survey);
+        assert_eq!(
+            attributed_uses(&output, "com.example.chat"),
+            vec![
+                ("Study Participant (From Survey)".to_string(), APP_USAGE.to_string()),
+                ("Someone Else (From Survey)".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string()),
+                ("Mixed (From Survey)".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string()),
+            ],
+        );
+    }
+
+    #[test]
+    fn survey_download_blocks_are_the_day_or_the_hour() {
+        let hour = 3_600_000_000_000_i64;
+        let day_start = parse_survey_timestamp_ns("2026-03-07T00:00:00-06:00").expect("instant");
+        // Daily: one row per app at local midnight; the block is the day.
+        let daily = parse_survey_lookup(
+            survey_download(&[
+                ("com.example.chat", "2026-03-07T00:00:00-06:00", r#"{"Study Participant","Someone Else"}"#, "2026-03-07"),
+                ("com.example.game", "2026-03-07T00:00:00-06:00", r#"{Other}"#, "2026-03-07"),
+                // 8 March loses an hour to daylight saving: a 23-hour day.
+                ("com.example.chat", "2026-03-08T00:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-08"),
+                // The server's confirmation of a day with no apps.
+                ("", "2026-03-09T00:00:00-05:00", "{}", "2026-03-09"),
+            ])
+            .as_bytes(),
+        )
+        .expect("survey download parses");
+        assert!(daily.by_event.is_empty());
+        assert_eq!(
+            daily.blocks[&("P100".to_string(), "com.example.chat".to_string())],
+            vec![
+                SurveyBlock {
+                    start_ns: day_start,
+                    end_ns: day_start + 24 * hour,
+                    answers: vec!["Study Participant".into(), "Someone Else".into()],
+                },
+                SurveyBlock {
+                    start_ns: day_start + 24 * hour,
+                    end_ns: day_start + 47 * hour,
+                    answers: vec!["Someone Else".into()],
+                },
+            ],
+        );
+        assert_eq!(
+            daily.blocks[&("P100".to_string(), "com.example.game".to_string())][0].answers,
+            vec!["Other".to_string()],
+        );
+        assert_eq!(daily.blocks.len(), 2, "the empty-day confirmation answers nothing");
+
+        // Hourly: two hours of one app on the daylight-saving day (-05:00).
+        let hourly = parse_survey_lookup(
+            survey_download(&[
+                ("com.example.chat", "2026-03-08T09:00:00-05:00", r#"{"Someone Else"}"#, "2026-03-08"),
+                ("com.example.chat", "2026-03-08T10:00:00-05:00", r#"["Study Participant",NULL]"#, "2026-03-08"),
+            ])
+            .as_bytes(),
+        )
+        .expect("survey download parses");
+        assert_eq!(
+            hourly.blocks[&("P100".to_string(), "com.example.chat".to_string())],
+            vec![
+                SurveyBlock {
+                    start_ns: day_start + 32 * hour,
+                    end_ns: day_start + 33 * hour,
+                    answers: vec!["Someone Else".into()],
+                },
+                SurveyBlock {
+                    start_ns: day_start + 33 * hour,
+                    end_ns: day_start + 34 * hour,
+                    answers: vec!["Study Participant".into()],
+                },
+            ],
+        );
+
+        // An Hourly participant's day answered only for its first hour is one
+        // hour, not the day: the other day shows the participant is Hourly.
+        let partly_answered = parse_survey_lookup(
+            survey_download(&[
+                ("com.example.chat", "2026-03-07T00:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-07"),
+                ("com.example.chat", "2026-03-06T09:00:00-06:00", r#"{"Someone Else"}"#, "2026-03-06"),
+            ])
+            .as_bytes(),
+        )
+        .expect("survey download parses");
+        let blocks = &partly_answered.blocks[&("P100".to_string(), "com.example.chat".to_string())];
+        assert_eq!(
+            blocks.iter().map(|block| block.end_ns - block.start_ns).collect::<Vec<_>>(),
+            vec![hour, hour],
+        );
+
+        let unparseable = parse_survey_lookup(
+            survey_download(&[("com.example.chat", "2026-03-07T00:00:00-06:00", "{Other}", "soon")])
+                .as_bytes(),
+        )
+        .expect_err("a survey_date that is not a date is an error");
+        assert!(unparseable.contains("survey_date for P100"), "{unparseable}");
+    }
+
+    /// The Chronicle server's combined Android usage file (separated-types
+    /// contract, AndroidCombinedUsage): App Usage rows with activity_class,
+    /// System Events, Settings History type 5, Notifications and the Battery /
+    /// Connection Status / Battery Saver change rows in the 0x10000 codes, the
+    /// Shared Device Use answer in `username`, and the receipt columns. Columns
+    /// are read by name, so their order and the extra columns do not matter.
+    #[test]
+    fn the_combined_android_usage_file_is_read_and_attributed() {
+        let raw = concat!(
+            "study_id,participant_id,app_package_name,activity_class,interaction_type,event_type,event_timestamp,timezone,username,application_label,uploaded_at,client_event_id,random_device_id,uncertain_reread,timezone_provenance\n",
+            "S,P100,android,,Screen Interactive,15,2026-03-07T09:59:00Z,America/Chicago,Study Participant,,2026-03-07T12:00:00Z,c1,A,false,device\n",
+            "S,P100,com.example.chat,com.example.chat.Main,Activity Resumed,1,2026-03-07T10:00:00Z,America/Chicago,Study Participant,Chat,2026-03-07T12:00:00Z,c2,A,false,device\n",
+            "S,P100,com.example.chat,,Notification Seen,10,2026-03-07T10:01:00Z,America/Chicago,Study Participant,Chat,2026-03-07T12:00:00Z,c3,A,false,device\n",
+            "S,P100,android,,Configuration Change,5,2026-03-07T10:02:00Z,America/Chicago,Study Participant,,2026-03-07T12:00:00Z,c4,A,false,device\n",
+            "S,P100,android,,Battery Low,65537,2026-03-07T10:03:00Z,America/Chicago,Study Participant,,2026-03-07T12:00:00Z,c5,A,false,device\n",
+            "S,P100,android,,Network Connected,65568,2026-03-07T10:04:00Z,America/Chicago,Study Participant,,2026-03-07T12:00:00Z,c10,A,false,device\n",
+            "S,P100,com.example.chat,com.example.chat.Main,Activity Paused,2,2026-03-07T10:05:00Z,America/Chicago,Study Participant,Chat,2026-03-07T12:00:00Z,c6,A,false,device\n",
+            "S,P100,com.example.game,com.example.game.Play,Activity Resumed,1,2026-03-07T11:00:00Z,America/Chicago,Someone Else,Game,2026-03-07T12:00:00Z,c7,A,false,device\n",
+            "S,P100,com.example.game,com.example.game.Play,Activity Paused,2,2026-03-07T11:05:00Z,America/Chicago,Someone Else,Game,2026-03-07T12:00:00Z,c8,A,false,device\n",
+            "S,P100,android,,Screen Non-Interactive,16,2026-03-07T11:06:00Z,America/Chicago,Someone Else,,2026-03-07T12:00:00Z,c9,A,false,device\n",
+        );
+        let output = shared_device_run(raw, "");
+        assert_eq!(
+            attributed_uses(&output, "com.example.chat"),
+            vec![("Study Participant".to_string(), APP_USAGE.to_string())],
+        );
+        assert_eq!(
+            attributed_uses(&output, "com.example.game"),
+            vec![("Someone Else".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string())],
+        );
+    }
+
+    /// The Original Chronicle file (contract AndroidOriginalChronicleUsage):
+    /// previous Chronicle's columns and spellings, so every usage-log type
+    /// upstream did not name is "Unknown importance: N" (23 is Activity
+    /// Stopped), then the receipt columns, and activity_class last while In-App
+    /// Sections is on. The username carries the Title Case answers.
+    #[test]
+    fn the_original_chronicle_file_is_read_and_attributed() {
+        let raw = concat!(
+            "study_id,participant_id,app_package_name,interaction_type,event_type,event_timestamp,timezone,username,application_label,uploaded_at,client_event_id,uncertain_reread,random_device_id,activity_class\n",
+            "S,P100,com.example.chat,Move to Foreground,1,2026-03-07 10:00:00,America/Chicago,Study Participant,Chat,2026-03-07 12:00:00,c1,false,A,com.example.chat.Main\n",
+            "S,P100,com.example.chat,Unknown importance: 10,10,2026-03-07 10:01:00,America/Chicago,Study Participant,Chat,2026-03-07 12:00:00,c2,false,A,\n",
+            "S,P100,com.example.chat,Unknown importance: 23,23,2026-03-07 10:05:00,America/Chicago,Study Participant,Chat,2026-03-07 12:00:00,c3,false,A,com.example.chat.Main\n",
+            "S,P100,com.example.game,Move to Foreground,1,2026-03-07 11:00:00,America/Chicago,Study Participant With Someone Else,Game,2026-03-07 12:00:00,c4,false,A,com.example.game.Play\n",
+            "S,P100,com.example.game,Move to Background,2,2026-03-07 11:05:00,America/Chicago,Study Participant With Someone Else,Game,2026-03-07 12:00:00,c5,false,A,com.example.game.Play\n",
+            "S,P100,com.example.maps,Move to Foreground,1,2026-03-07 12:00:00,America/Chicago,I Don't Know,Maps,2026-03-07 12:00:00,c6,false,A,com.example.maps.Map\n",
+            "S,P100,com.example.maps,Move to Background,2,2026-03-07 12:05:00,America/Chicago,I Don't Know,Maps,2026-03-07 12:00:00,c7,false,A,com.example.maps.Map\n",
+        );
+        let output = shared_device_run(raw, "");
+        assert_eq!(
+            attributed_uses(&output, "com.example.chat"),
+            vec![("Study Participant".to_string(), APP_USAGE.to_string())],
+            "Activity Stopped spelled Unknown importance: 23 closes the use",
+        );
+        assert_eq!(
+            attributed_uses(&output, "com.example.game"),
+            vec![("Study Participant With Someone Else".to_string(), APP_USAGE.to_string())],
+        );
+        assert_eq!(
+            attributed_uses(&output, "com.example.maps"),
+            vec![("I Don't Know".to_string(), NON_TARGET_PARTICIPANT_APP_USAGE.to_string())],
+        );
+    }
+
+    /// The Android prompt saved sentence case before 19 Dec 2026; the raw
+    /// username is written in the Title Case the prompt and survey now save.
+    #[test]
+    fn sentence_case_prompt_answers_are_written_in_title_case() {
+        let raw = concat!(
+            "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone\n",
+            "S,P100,Study participant,Chat,Activity Resumed,com.example.chat,2026-03-07 10:00:00,America/Chicago\n",
+            "S,P100,Study participant,Chat,Activity Paused,com.example.chat,2026-03-07 10:05:00,America/Chicago\n",
+            "S,P100,Someone else,Game,Activity Resumed,com.example.game,2026-03-07 11:00:00,America/Chicago\n",
+            "S,P100,Someone else,Game,Activity Paused,com.example.game,2026-03-07 11:05:00,America/Chicago\n",
+        );
+        let mut options = test_options();
+        options.minimum_usage_duration = 0.0;
+        let output = run_pipeline_v2(raw.as_bytes(), &options, &[], &[], &[])
+            .expect("run")
+            .app_csv_bytes
+            .to_vec();
+        assert_eq!(
+            attributed_uses(&output, "com.example.chat"),
+            vec![("Study Participant".to_string(), APP_USAGE.to_string())],
+        );
+        assert_eq!(
+            attributed_uses(&output, "com.example.game"),
+            vec![("Someone Else".to_string(), APP_USAGE.to_string())],
+            "without person attribution nothing is retyped",
+        );
     }
 
     /// Observation-window filtering drops the days a participant was not
@@ -12501,6 +14109,9 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
         //
         // The probe printed length + SHA-256 for each historical product.  It
         // was not run against, copied from, or linked to this moving tree.
+        // B3 (7 Dec 2026): the app CSV and the aggregates print the captured
+        // fractions .999999999 and .000000001 of the two stop times; the
+        // app CSV grows by those 20 bytes and nothing else changes.
         let raw = concat!(
             "study_id,participant_id,username,application_label,interaction_type,app_package_name,event_timestamp,timezone\n",
             "Study,P01,Child,Under,Activity Resumed,com.example.under,2026-03-07 10:00:00.000000000,UTC\n",
@@ -12535,7 +14146,7 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
         };
         let under = record("com.example.under");
         assert_eq!(under["start_timestamp"], "03-07-2026 10:00:00");
-        assert_eq!(under["stop_timestamp"], "03-07-2026 10:00:59");
+        assert_eq!(under["stop_timestamp"], "03-07-2026 10:00:59.999999999");
         assert_eq!(under["duration_seconds"], "");
         assert_eq!(under["duration_minutes"], "");
         let equal = record("com.example.equal");
@@ -12545,7 +14156,7 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
         assert_eq!(equal["duration_minutes"], "1.0");
         let over = record("com.example.over");
         assert_eq!(over["start_timestamp"], "03-07-2026 10:04:00");
-        assert_eq!(over["stop_timestamp"], "03-07-2026 10:05:00");
+        assert_eq!(over["stop_timestamp"], "03-07-2026 10:05:00.000000001");
         assert_eq!(over["duration_seconds"], "60.000000001");
         assert_eq!(over["duration_minutes"], "1.0000000000166667");
         let aggregate_manifest = result
@@ -12583,8 +14194,8 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
         let expected = [
             (
                 "app_csv",
-                1_343,
-                "sha256:e1c7b5d462c157aff1f49d71fc18b9093a78314c9dd142f7a42e4e1e11d6e260",
+                1_363,
+                "sha256:4f5f8f5184c91fe369687fe37a4c10a54062a6d245507b1d73a6360e3ff2df9c",
             ),
             (
                 "review_json",
@@ -12599,7 +14210,7 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
             (
                 "aggregate_manifest",
                 314,
-                "sha256:891e13626146d13d335d04b18b51663b7ea1eb59a9a2399f902330fb98de0ed4",
+                "sha256:21c66750f6ee1657c83f98ac62253c3f6297f3457054c521b6f7b420cca7867b",
             ),
             (
                 "lineage",
@@ -12835,7 +14446,6 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
             Reason::LegacyThresholdCanonicalizationMismatch,
             Reason::RawDurationUnrepresentable,
             Reason::EffectiveEndpointUnrepresentable,
-            Reason::DuplicateTimestampAdjustmentUnrepresentable,
         ] {
             assert!(!reason.is_applicability_refusal(), "{reason:?}");
         }
@@ -14177,8 +15787,9 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
                 (500, SourceDataRows::single(4)),
             ],
         );
+        let timeline: TimelineKey = ("S".into(), "P01".into(), "phone-a".into());
         substrate.points.insert(
-            "P01".into(),
+            timeline.clone(),
             vec![ScreenChangePoint {
                 timestamp_ns: 100,
                 state: ScreenCreditState::On,
@@ -14200,7 +15811,7 @@ P01,2026-03-02,2026-03-31,2026-03-08,2026-03-08,exam_week_8\n";
             .source_event_suffix_digests
             .insert("P01".into(), suffix_digests);
 
-        let (contributors, search) = credit_lineage_contributors(&substrate, "P01", 150, 160, 10);
+        let (contributors, search) = credit_lineage_contributors(&substrate, "P01", &timeline, 150, 160, 10);
         assert_eq!(contributors.to_vec(), vec![2]);
         let search = search.expect("liveness window must be recorded");
         assert_eq!(
@@ -14559,7 +16170,7 @@ mod output_contract {
     // Every row reaches a specific option-gated stage:
     //   09:59 Screen Interactive / 10:10 Screen Non-Interactive -> screen session
     //   10:00-10:02 chat Resumed/Paused                         -> app session
-    //   10:02 third event on a duplicate timestamp              -> nudge stage
+    //   10:02 third event on a duplicate timestamp              -> same-instant order
     //   10:01-10:09:30 music, overlapping chat and video        -> concurrent split
     //   10:03-10:05 chat again (same package)                   -> switched_app 0
     //   10:06-10:09 video (different package)                   -> switched_app 1

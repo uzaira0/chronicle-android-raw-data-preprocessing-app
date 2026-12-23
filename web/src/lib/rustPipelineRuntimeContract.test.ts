@@ -303,8 +303,10 @@ const EXPECTED_RESULT_CELL_BYTES = 46_514;
 // The decoded current witness has only the outputs timestamp checkpoint and
 // its unchanged app-csv unresolved scope; native assertions pin both tuples.
 // Byte size is independently measured after the standards-valid IPC repair.
+// 7 Dec 2026: 79,802 -> 79,738 bytes, same rows: same-instant ordering now
+// writes only the row order (not event_timestamp_ns) and reads the device.
 const EXPECTED_INFLUENCE_WITNESS_ROWS = 1_376;
-const EXPECTED_INFLUENCE_WITNESS_BYTES = 79_802;
+const EXPECTED_INFLUENCE_WITNESS_BYTES = 79_738;
 
 function representativeSourceFixture(): Uint8Array {
   const rows = [
@@ -2276,7 +2278,7 @@ function registeredConformanceReceipt(): MethodProfileReceipt {
   const variant = "reconstruction.minimum-foreground-strict-gt5s.v1";
   const identity = `conformance-fixture:${variant}`;
   const settingId = "method-setting-5b16e47b354adfd836637c21";
-  const fixtureDigest = "sha256:7552b4e6311fc39312dce3a81a0c6be034ed12c0fee700b2d12e68eb310fd3e0";
+  const fixtureDigest = "sha256:f801d344a7d1862fd02a5bf536c183bc1ee9616de0193e03cfb62843a356237d";
   return {
     methodProfileId: identity,
     sourceWorkId: identity,

@@ -13,23 +13,20 @@ const childReport = [
 
 describe("execFileSync with file-backed stdin", () => {
   it("hands input to the child as a regular file, not a pipe or socket, and removes it", () => {
-    // Other test workers create and remove chronicle-stdin-* directories in the
-    // shared temp directory at the same time, so a before/after listing of it
-    // races. Point os.tmpdir() (it reads TMPDIR on every call) at a directory
-    // only this test uses; vitest's forks pool gives each worker its own env.
-    const privateTemp = mkdtempSync(join(tmpdir(), "chronicle-filestdin-test-"));
-    const savedTmpdir = process.env.TMPDIR;
-    process.env.TMPDIR = privateTemp;
+    // A private temporary root: other workers create and remove their own
+    // chronicle-stdin-* folders in the shared one while this call runs.
+    const root = mkdtempSync(join(tmpdir(), "chronicle-stdin-test-"));
+    const shared = process.env.TMPDIR;
+    process.env.TMPDIR = root;
     try {
-      expect(tmpdir()).toBe(privateTemp);
       const input = JSON.stringify({ rows: Array.from({ length: 20_000 }, (_, id) => ({ id })) });
       const report = JSON.parse(execFileSync(process.execPath, ["-e", childReport], { input, encoding: "utf8", timeout: 30_000 })) as unknown;
       expect(report).toEqual({ file: true, fifo: false, socket: false, body: input });
-      expect(readdirSync(privateTemp)).toEqual([]);
+      expect(readdirSync(root)).toEqual([]);
     } finally {
-      if (savedTmpdir === undefined) delete process.env.TMPDIR;
-      else process.env.TMPDIR = savedTmpdir;
-      rmSync(privateTemp, { recursive: true, force: true });
+      if (shared === undefined) delete process.env.TMPDIR;
+      else process.env.TMPDIR = shared;
+      rmSync(root, { recursive: true, force: true });
     }
   });
 

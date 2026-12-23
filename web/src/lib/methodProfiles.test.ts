@@ -712,7 +712,7 @@ method_setting_role: "provenance",
       executor_id: "chronicle_preprocessing_runtime_wasm",
       conformance_fixture_id: "reconstruction.screen-on-next-screen-off.v1",
       conformance_result_digest:
-        "sha256:898912712a7fe57a486afabc0d5e5b18cc2f5dc5fc6cd529848eeffae897b3b6",
+        "sha256:bde1c52dc0d99614b8e705424862bc5dd5510bb238eaf181b23913e9e5717bb2",
       contract_bindings: [
         { contract_slot: "process_screen_usage", contract_value_json: "true" },
         {
@@ -890,7 +890,7 @@ method_setting_role: "provenance",
       executor_id: "chronicle_preprocessing_runtime_wasm",
       conformance_fixture_id: "reconstruction.screen-on-next-screen-off.v1",
       conformance_result_digest:
-        "sha256:898912712a7fe57a486afabc0d5e5b18cc2f5dc5fc6cd529848eeffae897b3b6",
+        "sha256:bde1c52dc0d99614b8e705424862bc5dd5510bb238eaf181b23913e9e5717bb2",
       contract_bindings: bindings,
       source_locators: sourceLocators,
     };

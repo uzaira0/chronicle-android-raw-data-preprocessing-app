@@ -15,6 +15,10 @@ const cleaningCounts: Parameters<typeof buildCleaningSummary>[1] = {
   culverhouseFlaggedDays: 1,
   screenSessionsCapped: 1,
   screenDurationExcludedParticipants: 1,
+  producerReceiptConflicts: 0,
+  uncertainRereadRowsKept: 0,
+  producerReceiptConflictPairs: [],
+  deviceLessRowsApart: 0,
 };
 
 const scientificEvidence = {
@@ -67,6 +71,59 @@ const enabledCases: [string, Partial<BrowserProcessingOptions>][] = [
 ];
 
 describe("buildCleaningSummary", () => {
+  it("names kept receipt conflicts and uncertain rereads when deduplication found them", () => {
+    const found = {
+      ...cleaningCounts,
+      producerReceiptConflicts: 2,
+      uncertainRereadRowsKept: 3,
+      producerReceiptConflictPairs: [{ firstDataRow: 4, secondDataRow: 9 }],
+    };
+    expect(
+      buildCleaningSummary(
+        DEFAULT_BROWSER_OPTIONS,
+        found,
+        scientificEvidence,
+        undefined,
+        0,
+      ),
+    ).toEqual([
+      {
+        step: "Phone receipts",
+        detail:
+          "Kept 2 rows that share a phone receipt (study, participant, device and client_event_id) with a row recording a different event, and 3 possible rereads that could not be matched uniquely to an earlier event on the same phone. Conflicting data rows: 4 and 9.",
+        count: 5,
+      },
+    ]);
+    expect(
+      buildCleaningSummary(
+        { ...DEFAULT_BROWSER_OPTIONS, deduplicateExactRows: false },
+        found,
+        scientificEvidence,
+        undefined,
+        0,
+      ),
+    ).toEqual([]);
+  });
+
+  it("names rows without a device that stay off both phones' timelines", () => {
+    expect(
+      buildCleaningSummary(
+        DEFAULT_BROWSER_OPTIONS,
+        { ...cleaningCounts, deviceLessRowsApart: 3 },
+        scientificEvidence,
+        undefined,
+        0,
+      ),
+    ).toEqual([
+      {
+        step: "Rows without a device",
+        detail:
+          "Kept 3 rows that have no random_device_id on a timeline of their own, because their participant has two or more devices in the study.",
+        count: 3,
+      },
+    ]);
+  });
+
   it("returns no steps with the default settings", () => {
     expect(
       buildCleaningSummary(

@@ -5,10 +5,10 @@ use chronicle_chrono_kernel_wasm::pipeline_v2::{
     run_pipeline_v2_with_supports_and_dependencies, IncrementalPipelineV2Engine,
     CleaningCounts, IntervalQualityPolicy, PipelineV2Options, PipelineV2OptionsJson,
     PipelineV2Result, PipelineV2SupportFiles,
-    Row, ScreenClassificationSettings, ScreenSessionClose, ScreenSessionClassificationPolicy,
+    KeyguardIndex, Row, ScreenClassificationSettings, ScreenSessionClose, ScreenSessionClassificationPolicy,
     ScreenSessionMaximumDurationDisposition, StageFunctions, UsageSessionMode,
 };
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 use std::sync::{Arc, atomic::{AtomicUsize, Ordering}};
 
 const RAW: &[u8] = concat!(
@@ -292,7 +292,7 @@ fn two_store_isolation_for_sequential_runs_and_salsa_engines() {
 
 static SCREEN_CALLS: AtomicUsize = AtomicUsize::new(0);
 
-fn counted_screen(rows: &[Row], closes: &[ScreenSessionClose], keyguard: &BTreeMap<String, Vec<i64>>,
+fn counted_screen(rows: &[Row], closes: &[ScreenSessionClose], keyguard: &KeyguardIndex,
     forcing: &HashMap<String, String>, settings: ScreenClassificationSettings) -> Vec<Row> {
     SCREEN_CALLS.fetch_add(1, Ordering::SeqCst);
     (StageFunctions::production().classify_screen_sessions)(rows, closes, keyguard, forcing, settings)

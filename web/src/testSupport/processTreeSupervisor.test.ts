@@ -51,6 +51,9 @@ async function waitForFile(filePath: string) {
 // after reporting ready. It has to exceed the stop latency on a loaded host:
 // at 250 ms, a load average near 30 let the write land before the kill did.
 const LATE_WRITE_MS = 2_000;
+// Real process startup, termination, restoration and the 2.1s observation
+// period together took 6s under coverage. Keep the stop deadlines above.
+const WRITER_FIXTURE_TIMEOUT_MS = 15_000;
 
 function delayedWriterSource(
   targetPath: string,
@@ -165,7 +168,7 @@ describe("dependency evidence process-tree supervisor", () => {
     expect(signalExitCode("SIGINT")).toBe(130);
     expect(signalExitCode("SIGTERM")).toBe(143);
     expect(signalExitCode("SIGHUP")).toBe(129);
-  });
+  }, WRITER_FIXTURE_TIMEOUT_MS);
 
   it("runAll terminates sibling and descendant writers after a direct failure", async () => {
     const temporaryRoot = createTemporaryRoot();
@@ -257,7 +260,7 @@ describe("dependency evidence process-tree supervisor", () => {
         "--version",
       ]),
     ).rejects.toThrow("injected direct failure failed with exit code 7");
-  });
+  }, WRITER_FIXTURE_TIMEOUT_MS);
 
   it("turns asynchronous spawn errors into a stopped, drained supervisor", async () => {
     const temporaryRoot = createTemporaryRoot();

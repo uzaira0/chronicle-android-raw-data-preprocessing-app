@@ -94,7 +94,9 @@ it("builds exact-byte JSON assets with top-level await and counts every emitted 
   for (const file of files) {
     const original = readFileSync(resolve(webRoot, file));
     const asset = assets.find(asset => asset.name === `${file.split("/").at(-1)}.gz`)!;
-    expect(gunzipSync(asset.source)).toEqual(original);
+    // Compare every byte directly. Walking each Buffer as an object under
+    // coverage took over five minutes for the full registry bundle.
+    expect(gunzipSync(asset.source).equals(original), file).toBe(true);
     expect(chunks.map(chunk => chunk.code).join("\n"))
       .toContain(createHash("sha256").update(original).digest("hex"));
   }
@@ -110,8 +112,7 @@ it("builds exact-byte JSON assets with top-level await and counts every emitted 
   // Aggregates include compressed assets themselves; no payload is dropped or
   // hidden in a transport-only budget outside the normal deploy accounting.
   expect(assets.reduce((sum, asset) => sum + Buffer.byteLength(asset.source), 0)).toBeGreaterThan(900_000);
-  // A real Vite build over ~900 KB of packed payloads: ~10 s alone, 42 s under the
-  // pre-push coverage run with the rest of the suite in parallel. 30 s was too tight.
+  // This builds the registry and all literal assets with the actual Vite plugin.
 }, 120_000);
 
 it("packs both runtime URL consumers once while keeping source WASM and the semantic bootstrap raw", async () => {

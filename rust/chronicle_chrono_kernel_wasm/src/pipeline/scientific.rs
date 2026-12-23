@@ -1888,10 +1888,21 @@ pub(crate) fn b05_evidence_assignment_digest(evidence_artifact_digest: &str) -> 
     b05::capability_evidence_assignment_digest(evidence_artifact_digest)
 }
 
+/// The raw rows as B05 events, each on its phone timeline: its study and its
+/// device, or the participant's only device in the study for a row without
+/// one (the rule `canonicalize_source_rows` applies).
 pub(crate) fn raw_b05_events(raw_rows: &[RawRow]) -> Vec<b05::RawB05Event> {
+    let sole_devices = source::sole_devices(raw_rows);
     raw_rows
         .iter()
         .map(|raw| {
+            let timeline_device = if raw.random_device_id.is_empty() {
+                sole_devices
+                    .get(&(raw.study_id.as_str(), raw.participant_id.as_str()))
+                    .map_or_else(Default::default, |device| device.shared())
+            } else {
+                raw.random_device_id.shared()
+            };
             b05::RawB05Event::from_shared_label(
                 raw.participant_id.shared(),
                 parse_chronicle_timestamp_ns(&raw.event_timestamp),
@@ -1899,6 +1910,7 @@ pub(crate) fn raw_b05_events(raw_rows: &[RawRow]) -> Vec<b05::RawB05Event> {
                 raw.interaction_type.shared(),
                 (!raw.app_package_name.is_empty()).then(|| raw.app_package_name.shared()),
             )
+            .with_timeline(raw.study_id.shared(), timeline_device)
         })
         .collect()
 }
@@ -3009,6 +3021,12 @@ pub(crate) fn canonical_rows_for_preflight(
     let interaction_remap = source::validate_remap_rules(&opts.interaction_type_remap);
     let raw_rows = source::remove_missing_timestamps(raw_rows);
     let possible_device_model = source::attach_device_models(&raw_rows);
+    let producer_identities =
+        if opts.deduplicate_exact_rows || opts.correct_duplicate_event_timestamps {
+            source::producer_identities(&raw_rows)
+        } else {
+            source::ProducerIdentities::new()
+        };
     let rows = (stages.canonicalize_source_rows)(
         &raw_rows,
         &opts.timezone,
@@ -3026,13 +3044,18 @@ pub(crate) fn canonical_rows_for_preflight(
     )?;
     let rows = Arc::unwrap_or_clone(selection.rows);
     let rows = source::standardize_event_clock(rows, &selection.target_timezone)?;
-    let deduped = source::coalesce_duplicate_event_keys(rows, opts.deduplicate_exact_rows);
+    let deduped = source::coalesce_duplicate_event_keys(
+        rows,
+        opts.deduplicate_exact_rows,
+        &producer_identities,
+    );
     let dupe_corrected = source::disambiguate_duplicate_timestamps(
         deduped,
         opts.correct_duplicate_event_timestamps,
         &opts.same_app_stop_types,
         &opts.other_stop_types,
-    )?;
+        &producer_identities,
+    );
     Ok(source::mark_gaps(dupe_corrected))
 }
 

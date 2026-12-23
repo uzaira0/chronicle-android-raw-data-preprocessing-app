@@ -654,7 +654,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:76014d9b52fd5dc4a7e86da888eca6e2fa8632c63b929e689c2cb8f91fc2613c"
         },
-        "workspaceRootDigest": "sha256:27eba3d14e7731f53e53aa12775447012867be575cf281dff7ad59bb99549d32",
+        "workspaceRootDigest": "sha256:7c13ed8869bf63d6c214b6869c2234b8dd31c90b165e54c7a861042f67445eb3",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -768,7 +768,7 @@
           "eyesInputPartitionDigest": "sha256:0134519702c8bb4a54b9a73d72fa892646bbcebf59c6de7569e714db6cc6dc27",
           "commitDigest": "sha256:7d5e075f8d8870c7b881da12a3802852763891225dce097bf0e57f5f2816c4f6"
         },
-        "workspaceRootDigest": "sha256:58a89b69db29a0ffa0e77bd241a80e148f0f08626a0d7a6d261c0a092287bc73",
+        "workspaceRootDigest": "sha256:d81c968bd2b4cfa12fd18b0f87c860ccefc7bf1661bbcfc2f0a62cb3b458e925",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -888,7 +888,7 @@
           "eyesInputPartitionDigest": "sha256:aedf850dbf46745d6678fe1a1408b5faba57adfd45803f7fa30ece407316055d",
           "commitDigest": "sha256:32da29c7b6d9d1a92cf915eb6aed777777d00b77d4dee0682cd38499cf2805f9"
         },
-        "workspaceRootDigest": "sha256:a885d9241f047d76a08399c4bb474b2c56b7e04d2ad15ab71a3567a57ac37f91",
+        "workspaceRootDigest": "sha256:fa8ec1820cb257b73bfc2a313f8984a40c5331805b65210bb8d0b310d759cd4d",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -1358,7 +1358,7 @@
           "eyesInputPartitionDigest": "sha256:921c66dea8357d0700f93f0429595bdd463ec2d98706289e867d07a737b9b0b0",
           "commitDigest": "sha256:eb1984afb379bac3634114e5a914be645d3876b1b3173c0a20c13e0d2a10b328"
         },
-        "workspaceRootDigest": "sha256:77f2375788f8cb0dc1ba0b0288b2424f562b8fdd0f954e99b5e884b6bc97e970",
+        "workspaceRootDigest": "sha256:500f7c4adc21ae5acf62d0594137fe129a7d4ef5549e659457dacdef31aedb4a",
         "refusal": null,
         "validationError": null,
         "rawRebind": {
@@ -1477,7 +1477,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:580b932fc494cd7ab61f2378d90f83c0f1f46cf918fc18f5b474f7da816d4155"
         },
-        "workspaceRootDigest": "sha256:912f7536dcf67ff3a09c151a104ae84aa570c4e53ce520cb021c538a83081eef",
+        "workspaceRootDigest": "sha256:e1f73d53af97f6a35e68b93ac2408af9c628e5d40b7e64170a91365b53a859e4",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -1609,7 +1609,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:82489944b01d2a7e223bb73ed0cac241cba204059e6214664a05ae3d0ae38a71"
         },
-        "workspaceRootDigest": "sha256:36bb772103af894b9c769754d1554bc2ec582e2ac0f9559b52d2c9af2e7e2848",
+        "workspaceRootDigest": "sha256:1f2e4dac8304bf7dfbd3f2d35976274ad076f97188bb38ce1d822bc754adfbce",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -1723,7 +1723,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:dda64db554156e41fbe92b826b2f60a4627a059ac14229cd5ee894a00b2319c8"
         },
-        "workspaceRootDigest": "sha256:addb2d0b01acebe0f9d70e5409dbd0256e2576eb765ac46ef9443798b090272a",
+        "workspaceRootDigest": "sha256:3c1207d8dfd4ccfc0b667d71300093b1b5ff0c5a487edad29681624d1a05d680",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -1837,7 +1837,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:40bbec59a939398a4034e1f15a5e159a72f3a5dd19c555de3756caaa6983f2b0"
         },
-        "workspaceRootDigest": "sha256:5b4891dbb1a43dfeed0b984082c8e443b78b229b6ba43f493e32bef298486ecc",
+        "workspaceRootDigest": "sha256:1e4545a357f5d53debb57e727db6b000a65ede878fdace02da11dc4ba0c75b07",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -2069,7 +2069,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:94a477676cfccaffce0097ea6890054d129322883d933391e2e3eabb6dcd2f18"
         },
-        "workspaceRootDigest": "sha256:f9719f5b6a042ddd0917d182b0ee95e1e2655a72b39ac492e4ac8dc9d91c0739",
+        "workspaceRootDigest": "sha256:23ba89ed11e9c817c6381bc8051b6378dc3917937f4279d536d37898ba992291",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -2183,7 +2183,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:1e3bf2c9f8ba6d93d54941f33266541bf09facb88963d30c764352ddd9263f2a"
         },
-        "workspaceRootDigest": "sha256:d4000090d698ec77227ea13e30b6661f0250b0a736d4ebb3d7675fc8481d7859",
+        "workspaceRootDigest": "sha256:bdeac803955e74187aa15ef7986e24a8f510f2528b00b793e08e8660ebe0fbfe",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -2297,7 +2297,7 @@
           "eyesInputPartitionDigest": "sha256:61d316e333ecf921da050e0bbf4f6f9dc1c72c56eb52d32035912e904fb234a0",
           "commitDigest": "sha256:bb91832d28f25bf1e8200fb46a6fdd20ec37372448a622b0e5570e4f5173a0e4"
         },
-        "workspaceRootDigest": "sha256:d7d389cf617b26ad466e1796f0fe5012c7086b7f88f49f4385a64eaf99ba143a",
+        "workspaceRootDigest": "sha256:e9c73f7c7dac3685d036a8949e3136e21cf56830e591aaaa1342cce005c47b8d",
         "refusal": null,
         "validationError": null,
         "rawRebind": null,
@@ -13718,7 +13718,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 0,
       "t3InputDependentStructuralErrors": 0,
-      "uniquePublishedOutputs": 307,
+      "uniquePublishedOutputs": 303,
       "uniquePipelineProvenance": 314,
       "uniqueWorkspaceRoots": 314,
       "processedRows": {
@@ -13748,7 +13748,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 208,
       "t3InputDependentStructuralErrors": 0,
-      "uniquePublishedOutputs": 104,
+      "uniquePublishedOutputs": 103,
       "uniquePipelineProvenance": 106,
       "uniqueWorkspaceRoots": 106,
       "processedRows": {
@@ -13782,7 +13782,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 208,
       "t3InputDependentStructuralErrors": 4,
-      "uniquePublishedOutputs": 100,
+      "uniquePublishedOutputs": 99,
       "uniquePipelineProvenance": 102,
       "uniqueWorkspaceRoots": 102,
       "processedRows": {
@@ -13816,7 +13816,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 208,
       "t3InputDependentStructuralErrors": 0,
-      "uniquePublishedOutputs": 103,
+      "uniquePublishedOutputs": 101,
       "uniquePipelineProvenance": 106,
       "uniqueWorkspaceRoots": 106,
       "processedRows": {
@@ -13849,7 +13849,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 208,
       "t3InputDependentStructuralErrors": 0,
-      "uniquePublishedOutputs": 104,
+      "uniquePublishedOutputs": 103,
       "uniquePipelineProvenance": 106,
       "uniqueWorkspaceRoots": 106,
       "processedRows": {
@@ -13885,7 +13885,7 @@
       "t3ScientificRefusals": 23,
       "t3InputDependentRefusals": 0,
       "t3InputDependentStructuralErrors": 0,
-      "uniquePublishedOutputs": 307,
+      "uniquePublishedOutputs": 303,
       "uniquePipelineProvenance": 314,
       "uniqueWorkspaceRoots": 314,
       "processedRows": {
@@ -13894,5 +13894,5 @@
       }
     }
   ],
-  "caseSetDigest": "sha256:b3cab6d67536f5b608b0fc3562db330544892b31555c1da7f5d7acb3b581a173"
+  "caseSetDigest": "sha256:70df394ee62b85a6de1447f48c57719b302e57af25208f8f73a21e5885f9a4b6"
 }

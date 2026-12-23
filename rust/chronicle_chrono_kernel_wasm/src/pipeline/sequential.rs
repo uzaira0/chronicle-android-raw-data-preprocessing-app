@@ -10,7 +10,7 @@ use crate::pipeline_v2::{
     EyesInputPartitionPreflightResult, EyesTaggedFauValidationContext,
     FoundationalSemanticsEvidence, HashMap, MicroUseClassificationPolicy,
     NotificationContactOutput, OpenerSetEvidence, PayloadBytes, PipelineV2Options,
-    CleaningCounts, PipelineV2Result, PipelineV2SupportFiles, PolledEmulationOutput, PreflightRows, RawRow, Row,
+    CleaningCounts, PipelineV2Result, PipelineV2SupportFiles, PolledEmulationOutput, PreflightRows, RawRow, ReceiptConflictPair, Row,
     RowCheckpointParts, SchoedelValidationWitness, ScientificPreflightDisposition,
     ScreenCreditOutput, ScreenCreditSubstrate, ScreenSessionConstructionStrategyId, Sha256,
     UsageSessionMode, WorkflowCheckpoint, add_app_usage_detail_columns,
@@ -1222,6 +1222,14 @@ pub fn run_prepared_sequential(
         last_row_checkpoint: None,
         last_canonical_order: None,
     };
+    // Deduplication matches receipts, and same-instant ordering breaks ties
+    // on them.
+    let producer_identities =
+        if opts.deduplicate_exact_rows || opts.correct_duplicate_event_timestamps {
+            source::producer_identities(&raw_rows)
+        } else {
+            source::ProducerIdentities::new()
+        };
     // 1. parse + sort + canonicalize
     let (mut rows, _tz, out_of_order_events_dropped) =
         parse_raw_rows(stages, raw_rows, opts, &mut query_checkpoints)?;
@@ -1287,7 +1295,22 @@ pub fn run_prepared_sequential(
 
     // 3. dedupe + (optional) unalign duplicate timestamps + mark gaps
     let rows_before_deduplication = rows.len();
-    let deduped = source::coalesce_duplicate_event_keys(rows, opts.deduplicate_exact_rows);
+    let source::ExactRowDeduplication {
+        rows: deduped,
+        report: producer_identity_report,
+    } = source::coalesce_duplicate_event_keys_with_report(
+        rows,
+        opts.deduplicate_exact_rows,
+        &producer_identities,
+    );
+    cleaning_counts.producer_receipt_conflicts = producer_identity_report.receipt_conflict_rows;
+    cleaning_counts.uncertain_reread_rows_kept = producer_identity_report.uncertain_rows_kept;
+    cleaning_counts.producer_receipt_conflict_pairs = producer_identity_report
+        .receipt_conflicts
+        .iter()
+        .map(|&pair| ReceiptConflictPair::from(pair))
+        .collect();
+    cleaning_counts.device_less_rows_apart = source::count_device_less_rows_apart(&deduped);
     query_checkpoints.rows("coalesce_duplicate_event_keys", &deduped);
     let exact_duplicate_rows_removed =
         rows_before_deduplication.saturating_sub(deduped.len()) as u32;
@@ -1298,7 +1321,8 @@ pub fn run_prepared_sequential(
         opts.correct_duplicate_event_timestamps,
         &opts.same_app_stop_types,
         &opts.other_stop_types,
-    )?;
+        &producer_identities,
+    );
     query_checkpoints.rows("disambiguate_duplicate_timestamps", &dupe_corrected);
     let dupes_corrected = if opts.correct_duplicate_event_timestamps {
         dupes_before
@@ -1997,17 +2021,6 @@ pub fn run_prepared_sequential(
         };
         polled_emulation_csv_bytes = emulation_bytes;
         polled_emulation_row_count = emulation_count;
-        if opts.interval_expansion_method.emits_expansion() {
-            let expanded = polled::materialize_behapp_half_open_seconds(&rows)?;
-            interval_expansion_row_count = u32::try_from(expanded.len())
-                .map_err(|_| "interval expansion row count exceeds u32".to_string())?;
-            interval_expansion_csv_bytes =
-                write_app_csv_payload(expanded.iter(), opts, include_aliases, codebook_schema, &store)?;
-            interval_expansion_row_lineage = build_row_lineage_from_iter("interval-expansion-csv", "outputs", expanded.iter());
-        } else {
-            interval_expansion_csv_bytes = PayloadBytes::default();
-            interval_expansion_row_count = 0;
-        }
         let mut resolved_participant_windows = resolve_participant_windows(&rows, &study_windows);
         if opts.usage_session_mode == UsageSessionMode::AppAndScreenUsage {
             for entry in resolve_participant_windows(&scientific_screen_rows, &study_windows) {
@@ -2180,6 +2193,20 @@ pub fn run_prepared_sequential(
         app_row_count = rows.len() as u32;
         annotations::record_app_output_cleaning_counts(&rows, &mut cleaning_counts);
         app_rows_for_review = rows.clone();
+        // The expansion is of the app output's own rows: after the study
+        // window, person attribution, day split and placeholders, as the
+        // incremental engine expands its final app rows.
+        if opts.interval_expansion_method.emits_expansion() {
+            let expanded = polled::materialize_behapp_half_open_seconds(&rows)?;
+            interval_expansion_row_count = u32::try_from(expanded.len())
+                .map_err(|_| "interval expansion row count exceeds u32".to_string())?;
+            interval_expansion_csv_bytes =
+                write_app_csv_payload(expanded.iter(), opts, include_aliases, codebook_schema, &store)?;
+            interval_expansion_row_lineage = build_row_lineage_from_iter("interval-expansion-csv", "outputs", expanded.iter());
+        } else {
+            interval_expansion_csv_bytes = PayloadBytes::default();
+            interval_expansion_row_count = 0;
+        }
         // Written straight into the payload store in 1 MiB chunks, so the
         // largest output counts against the payload budget and can spill
         // while the later outputs are built, instead of sitting whole beside

@@ -3,12 +3,12 @@
   "claimBoundary": "Aggregate of ten independently recycled generic role/value shards. Each shard selects one empirically branch-activating intervention for its source role, crosses it with every valid non-compound alternate value of all 84 computational axes, executes both transition orders, and compares every final workflow checkpoint, output artifact, and canonical output cell with an independent cold Rust/WASM target. Raw-role alternates that activate the digest-bound capability sidecar are explicitly listed and unestimated as source-sensitive compound variants; the configuration-space sourceSensitiveScientificCells campaign proves only the generic LF-sidecar to CRLF-raw Parry rebind mechanism. The conditionally active input_capability_evidence_file role is separately covered there. Field/record interactions beyond the selected representative remain outside this claim.",
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "coverage": {
     "sourceRoles": 10,
@@ -81,11 +81,11 @@
     "validConfigurationVariants": 119,
     "invalidConfigurationVariants": 1,
     "validRoleValuePairs": 1234,
-    "coldExecutions": 2501,
+    "coldExecutions": 2506,
     "incrementalExecutions": 7404,
-    "totalRustExecutions": 9905,
+    "totalRustExecutions": 9910,
     "warmColdComparisons": 7404,
-    "nonAdditiveOrMaskedPairs": 335,
+    "nonAdditiveOrMaskedPairs": 317,
     "separatelyCoveredSourceSensitiveRoles": [
       "input_capability_evidence_file"
     ]
@@ -94,7 +94,7 @@
     {
       "roleId": "raw_chronicle_csv",
       "path": "mixed-artifact-configuration-raw_chronicle_csv.json",
-      "contentDigest": "sha256:449a52fcf06d03d0988a3e27080d5a0459c8964d6d153bc25fcdfd8bf9a40561",
+      "contentDigest": "sha256:55e7628370d11d8d170ea9b3f463630456ef1d44ff53a5f48a70469eac4402aa",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -114,13 +114,13 @@
         ]
       },
       "validRoleValuePairs": 118,
-      "nonAdditiveOrMaskedPairs": 8,
-      "caseSetDigest": "sha256:8a32c44ded1a4aa85fb5487f7ac7ff0df83bd5a3bbbc80f693d42be4a35615da"
+      "nonAdditiveOrMaskedPairs": 9,
+      "caseSetDigest": "sha256:1f3690067413d288eeae8951589af4689e600d4eb09995e9817960f9a680867a"
     },
     {
       "roleId": "filter_file",
       "path": "mixed-artifact-configuration-filter_file.json",
-      "contentDigest": "sha256:8c78c10b6975e9f1592b4f9c39fb230661e8f49385be73171e507b328642e235",
+      "contentDigest": "sha256:e5017588970ee6e474dee2bb29ec548f722405915b43c0a2a769b408857a6d8f",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -139,13 +139,13 @@
         ]
       },
       "validRoleValuePairs": 124,
-      "nonAdditiveOrMaskedPairs": 56,
-      "caseSetDigest": "sha256:a59eb7d07206d2b1b33865c2d5483045d5840b4d1dfb3a0da7a72607d6c324d7"
+      "nonAdditiveOrMaskedPairs": 33,
+      "caseSetDigest": "sha256:c1ee4536db50e44a374e9cb783330f8eefb5f43a6271b88f4e0735d15880ff83"
     },
     {
       "roleId": "apps_forcing_screen_open_file",
       "path": "mixed-artifact-configuration-apps_forcing_screen_open_file.json",
-      "contentDigest": "sha256:f499474334f40d2c20b62a6dbe617886130b272025283d950b196a12f278c946",
+      "contentDigest": "sha256:a0924ae88a73f7385bc4892cdeca39400942f9bd813806f78f8becb796f96ce0",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -165,12 +165,12 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 9,
-      "caseSetDigest": "sha256:23287a994281de470fb4825d28362944003c3ea71af3e9a7caacc707d59d45c0"
+      "caseSetDigest": "sha256:ee160c7251061159f052971363ef7a497bbb565eb722997719c3b329d352fc6e"
     },
     {
       "roleId": "background_apps_file",
       "path": "mixed-artifact-configuration-background_apps_file.json",
-      "contentDigest": "sha256:285c0b9438ab591ff1035284fbc7b1bdc615a177c728934b1ec57552af69b0a9",
+      "contentDigest": "sha256:a7cd852c738481433e647ae35784d5a6a14e7a29419da7268655b60073b7f796",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -190,12 +190,12 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 62,
-      "caseSetDigest": "sha256:59f13754253a8529eaaebcc0d510bd41777eb9a4aa61343eae21d3ae50772678"
+      "caseSetDigest": "sha256:fc38f84ee00eadda22e8c0ee18b5b18b421b36a0c082cdb38f56ad3594421513"
     },
     {
       "roleId": "app_codebook_file",
       "path": "mixed-artifact-configuration-app_codebook_file.json",
-      "contentDigest": "sha256:4c9ecf46e6a33f261c8ef20cdc2f15ad73520223f91d4dcc149afa6d24bb01be",
+      "contentDigest": "sha256:038b19a68e9cf49169939dd0549c62c0021fc682c3458f3bb7ab354339c1e4f2",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -215,12 +215,12 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 33,
-      "caseSetDigest": "sha256:e6970a24d5d145acb95a24b4c2c0f94f39415c01c8e06ff488f6604e06298887"
+      "caseSetDigest": "sha256:bf14ea19a80f9621363aadacbf4886e8842041be395048e808dd774e6705f143"
     },
     {
       "roleId": "app_codebook_schema_file",
       "path": "mixed-artifact-configuration-app_codebook_schema_file.json",
-      "contentDigest": "sha256:e4602510389be5de84171bb01b8c45716cc9186e64091499f35e9e6a8edf0dc7",
+      "contentDigest": "sha256:afc69864caaca05c8959fac24c80fd2a96cf9565b8e06347b8d36ddc74879f61",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -240,12 +240,12 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 33,
-      "caseSetDigest": "sha256:4bb1095cdbc9514fef60d19898e4e3f9e1f2cc5e6aca8d85f6eb12ed9b6c0d53"
+      "caseSetDigest": "sha256:2477c83baa524aa590f7c7a0d454aea74139460beda548777cf0c306fe750d9e"
     },
     {
       "roleId": "study_dates_file",
       "path": "mixed-artifact-configuration-study_dates_file.json",
-      "contentDigest": "sha256:f00546f7d17c717c1f95ab3a154edd291e6512178995f55e1c7ef6f7c9a9e414",
+      "contentDigest": "sha256:c724d6638417118afc486cf9666af2e75dbe5871c408f6c4a37096cecd7e1358",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -266,12 +266,12 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 70,
-      "caseSetDigest": "sha256:9b06edba8aff3d0712a5321f1ed9188369819dd475df327d4f8c1daefbf99d89"
+      "caseSetDigest": "sha256:5a80c226a68d293a34526e416b3b937a55f39b39a8d25c085e4fce8c36046a91"
     },
     {
       "roleId": "device_sharing_file",
       "path": "mixed-artifact-configuration-device_sharing_file.json",
-      "contentDigest": "sha256:1f57132c51e5fa06770a19945d77bae8f9149e85752ea58ebcbe30e64b350c5f",
+      "contentDigest": "sha256:43a9ad034d6caff53891cdf71089a0f7ba2a3f0dd71f4713f9bf24a7365ac2e6",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -290,13 +290,13 @@
         ]
       },
       "validRoleValuePairs": 124,
-      "nonAdditiveOrMaskedPairs": 29,
-      "caseSetDigest": "sha256:c75799531fca31966dbefa31a32acbb0f2dcec53ade2f4d437264e27350ddcf8"
+      "nonAdditiveOrMaskedPairs": 5,
+      "caseSetDigest": "sha256:e2303d758d8949ec9f5a74d9f1975ac49712208c09fd31653a93a8ec3cab424a"
     },
     {
       "roleId": "survey_attribution_file",
       "path": "mixed-artifact-configuration-survey_attribution_file.json",
-      "contentDigest": "sha256:9a812684a60a10e0a64a08586ac9d77ebba102f3050ca204c6da4793c78edb6f",
+      "contentDigest": "sha256:88c9d771b05643150428d6b4439cef8cf88602d6ba5614c6a0b439b9518358eb",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -315,13 +315,13 @@
         ]
       },
       "validRoleValuePairs": 124,
-      "nonAdditiveOrMaskedPairs": 31,
-      "caseSetDigest": "sha256:58210192856f34c31db741f2d7e8ccd8175a258ba2d4e23a7705fffd418237b0"
+      "nonAdditiveOrMaskedPairs": 59,
+      "caseSetDigest": "sha256:48058fb8c91d4dc221e25abfd18e5159484f2065e57220a54d6503d1a42a6a37"
     },
     {
       "roleId": "enrolled_devices_file",
       "path": "mixed-artifact-configuration-enrolled_devices_file.json",
-      "contentDigest": "sha256:e53bd3773853370ccfd55079ab25a5b46a417840cfd7f99d2acaf92b3a06b559",
+      "contentDigest": "sha256:5393c61b7e21843020d9e28e80b15abdf4f32be4e2a346978647d64719126f09",
       "representative": {
         "corpusId": "catalog-random",
         "seed": 12648430,
@@ -341,7 +341,7 @@
       },
       "validRoleValuePairs": 124,
       "nonAdditiveOrMaskedPairs": 4,
-      "caseSetDigest": "sha256:1b6546957b146c5fc8a9abb1df5305e4a6eab491b4f6aebde5fb2b45abe02195"
+      "caseSetDigest": "sha256:074cf6cac6da0a6ec113d4332ef72301dfdf817a8f26f046f4ff449efbd9a3cd"
     }
   ]
 }

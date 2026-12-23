@@ -2,6 +2,21 @@
 
 An application for preprocessing and plotting Chronicle Android raw data.
 
+## Loading Chronicle study downloads
+
+Use either the combined App Usage file or the Original Chronicle file as the
+raw input. Choose one layout per run so the same events appear only once.
+Under **Study inputs**, load the study dates, enrolled devices and device
+sharing files when the analysis calls for them.
+
+For person attribution, **Someone Else** at the unlock prompt counts even if
+the phone is listed as Non-Shared. Load **App Usage Survey answers** to apply
+later corrections. A matching survey answer takes precedence. Selecting both
+**Study Participant** and **Someone Else** in the daily survey produces
+**Mixed**.
+
+## Processing engine
+
 The browser application is the first full implementation target for the
 generalized semantic-federation scaffold. Browser computation is Rust/WASM. A
 count-neutral workflow contract separates researcher-facing phases, scientific
@@ -49,19 +64,18 @@ regenerate them again after any change to the tracked query set.
 
 The companion
 [artifact dependency tomography](docs/semantic-federation/artifact-dependency-tomography.md)
-holds configuration constant while changing every raw column, raw row shape,
-and support-artifact role one at a time across all six synthetic corpora. Its
-checked 204-case ledger compares all warm checkpoints and outputs with cold
-Rust targets, records context-dependent convergence, and separates
+holds configuration constant while changing one source at a time across six
+synthetic corpora. It covers raw columns, row operations, phone receipts and
+support files. Its 234-case ledger compares all warm checkpoints and outputs
+with cold Rust targets, records context-dependent convergence, and separates
 computational equivalence from exact source/correspondence identity. A second
 162-case boundary ledger probes 21 adjacent timestamp gaps and six calendar/DST
 joints across those same corpora. Compressed digest-bound sidecars retain the
-978,057 exact canonical CSV/JSON cell addresses changed by those controlled
-interventions in the recorded 2026-10-20 campaign; those revision-bound receipts
-do not establish final merged-source application acceptance.
+1,002,633 exact canonical CSV/JSON cell addresses changed by those controlled
+interventions in the 2026-12-22 campaign. These counts apply to those fixtures.
 A model-mutation gate also deletes or reverses every declared
-DAG edge and deletes every recorded option and input-role binding; all 116
-mutants must be killed by an attributed empirical or structural test case.
+DAG edge and deletes every recorded option and input-role binding. The
+empirical and structural tests detected all 600 mutations in this run.
 
 Not affiliated with, or endorsed by, Methodic or Chronicle.
 

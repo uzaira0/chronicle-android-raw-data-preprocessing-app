@@ -105,10 +105,10 @@ evidence.
   structural mismatch force full logical recomputation; unknown roles fail
   closed; stale empirical receipts block release.
 - Artifact dependency tomography now changes exactly one source artifact across
-  all raw columns, raw row operations, every support role, and representation-
-  only controls. Its 34 intervention kinds across six corpora produce exact
+  raw columns, row operations, phone identity, support roles, and representation-
+  only controls. Its 39 intervention kinds across six corpora produce exact
   warm/cold checkpoint agreement, zero unjustified executions, and zero
-  self-contradicting `cached` badges across 204 cases and 816 Rust/WASM
+  self-contradicting `cached` badges across 234 cases and 936 Rust/WASM
   executions. A separate 162-case, 648-execution raw boundary proof covers
   adjacent gaps plus calendar/DST joints.
 - The runtime now emits a normalized, compressed result-cell correspondence
@@ -128,7 +128,7 @@ evidence.
   scope for the result families that carry no row lineage, declared
   source-scope→checkpoint edges, and the explicit gaps that survive all of
   them. Protocol `chronicle-source-result-influence/v3`; its 1,376 rows occupy
-  79,802 bytes on the 600-event fixture, two orders of magnitude smaller than
+  79,738 bytes on the 600-event fixture, two orders of magnitude smaller than
   the rejected Cartesian expansion.
 - Declared per-step field reads/writes now exist for all registered computations and
   are reconciled against the recorded per-column changed-cell evidence. An
@@ -139,19 +139,15 @@ evidence.
   reach every downstream field, and missing grouping-key dependencies on the
   aggregate `study_name` column and the review summary's participant
   addressing.
-- Per-field mixed tomography crosses twenty supplied source columns with the
-  configuration axes their declared field cone predicts, plus a control sample
-  of axes it does not: 869 predicted axis crossings, 65 controls, 1,962
-  Rust/WASM executions in twenty process-recycled shards, no cell outside the
-  declared reach and no control-axis widening. Two filter-file columns are
-  recorded as read by no step rather than dropped.
-- Mixed source×configuration tomography now crosses an empirically activating
-  intervention for every raw/support role with all 63 valid alternate values
-  of the 52 computational axes. Both transition orders pass cold parity across
-  567 role/value pairs; 212 context-dependent widening/masking cases are pinned
-  rather than collapsed into unconditional edges. Nine three-way-parallel,
-  process-recycled shards prevent the proof runner's WASM memory from growing
-  without bound.
+- The field campaign tested 26 supplied columns against 2,121 predicted
+  axis crossings and 52 controls in 4,468 Rust/WASM executions. No changed
+  cell fell outside the declared reach, and no control widened it. Isolated
+  changes to the three unread raw columns left every output cell unchanged.
+- The role campaign crossed ten raw and support roles with alternate values
+  across 84 computational axes. Both transition orders matched the cold
+  result for 1,234 role/value pairs. In 317 pairs the context introduced or
+  masked a checkpoint or cell effect. The ledger lists five compound raw
+  variants separately because they also require capability evidence.
 
 ## Test Encyclopedia matrix
 
@@ -169,12 +165,12 @@ evidence.
 | Supply chain | lockfile reproduction | dependency checks | known advisory review | license and audit rails | fresh-build smoke | gitleaks/audit/deny | dependency/bundle budgets | generated code drift | Verified; one allowed unmaintained transitive dependency |
 | General scaffold | representative render | rail script tests | empty/missing command fails closed | Copier update/smoke | fresh generated project | no secret defaults | injected performance commands | no universal graph runtime | Verified across all scaffold slices and update lifecycle |
 | Configuration space | five goldens, mixed-timezone fixture, five seeded pathological corpora, dedicated influence probes | generator and execution tests | missing support bindings, absent timezone qualifications, typed scientific refusals, and computational axes without an activating case fail closed | LinkML/PICT domains ⇄ Rust/WASM evidence snapshots | 812 enumerated campaign cold configurations: 749 executed + 63 typed refusals avoided; 105 incremental/cold comparisons; controlled ledger: 1,422 cold + 3,912 incremental runs across 1,956 ordered transitions; all workflow query-group checkpoints compared warm/cold; seven preprocessing-invariance proofs; one annotation dependency proof | canonical case-set digests, implementation receipt, and no TS computational authority | full Rust cold oracle; justified execution and no self-contradicting `cached` badge on every transition; exact artifact effects; actual Salsa execution recorded separately | exact t=3 (114 = 105 executable + 9 refused) plus 128 high-order cases (119 executable + 9 refused) and exhaustive one-factor transitions over 116 declared values | Verified for the recorded implementation/domain/context/corpus scope |
-| Raw/support artifact tomography | six catalog-derived synthetic corpora | all 11 raw columns, four row mutations, nine support mutations, ten representation controls, 21 adjacent-gap values and six calendar/DST joints | exactly one source artifact changes; unresolved roles and failed stages fail closed | plan role owners ⇄ Rust input keys ⇄ typed semantic checkpoints ⇄ canonical output cells | artifact: 408 cold + 408 incremental; boundary: 324 cold + 324 incremental; every warm target and cell map compared with a cold oracle | source digests, implementation receipt, case-set digests, compressed cell-evidence digests | zero unjustified executions and zero self-contradicting `cached` badges; component orthogonality; 978,057 changed-cell addresses; computational and correspondence identity remain distinct | branch-activating, context-convergent, boundary, and exact no-effect controls | Verified for the recorded fixtures/intervention catalogs |
-| Per-result backward correspondence | 600-event deterministic fixture plus complete runtime fixture | exact source and result CSV/JSON addresses, value digests, terminal nodes, row keys, deterministic Arrow bytes | malformed canonical JSON fails closed; unresolved joins are labeled; absence of an influence edge is never a non-influence claim; a cell not justified as exact never carries the exact-field class | qualified source artifacts ⇄ source-coordinate index ⇄ normalized influence witness ⇄ workflow checkpoints/output rows/output columns ⇄ result-cell and row-lineage indexes | emitted, closure-bound, digest-verified, browser-WASM transported, and researcher-exportable on every run | no raw values are copied into indexes; hashes, normalization, precision classes, and unresolved scopes are explicit | result-cell index: 10,202 cells, 46,514 bytes; source index: 4,916 coordinates, 39,082 bytes over a 58,609-byte raw CSV fixture; influence witness: 1,376 rows, 79,802 bytes, far smaller than Cartesian expansion (all MEASURED and exactly pinned by the sidecar test in web/src/lib/rustPipelineRuntimeContract.test.ts) | exact single raw cell→output cell contribution where the write chain is a verbatim single-source copy and row lineage is a singleton with no search; exact coordinate and row-join identity; conservative raw-row ranges and lineage-search windows; declared column scope for lineage-free families; declared-transitive checkpoint reachability | Verified, including exact raw-field-to-output-cell contribution for the six columns that qualify; support-record-to-output-cell contribution remains conservative |
-| Field-level provenance | declared per-query field reads/writes for all registered computations, reconciled against the checked artifact and raw-boundary changed-cell sidecars | reachability closure, output-cell binding coverage for both aggregate shapes, pure-copy chain derivation | an observed changed cell unreachable from the intervened column fails the build; a mutation confined to unread columns must change no cell; a partial edge-override table fails the build | LinkML option keys ⇄ workflow query field edges ⇄ output cell bindings ⇄ recorded changed-cell addresses | regenerated by `make dependency-evidence` after every pipeline/contract source change | declarations are Rust constants checked against a `syn` scan of the query implementations | closure and reconciliation run over the existing sidecars; no new execution | three unread raw columns and two unread filter-file columns are checked non-reachability results, not omissions | Verified for the recorded intervention catalog; declared reach that no intervention exercised is enumerated, not claimed |
-| Per-field source×configuration tomography | twenty supplied source columns, one activating intervention each, from the six synthetic corpora | declared field cone, declared output-cell reach, axis prediction from the cone's request fields | a changed cell outside the declared reach fails; a control axis that widens the reach fails; a column no configuration activates fails | field contract ⇄ `buildRustV2Options` axis mapping ⇄ canonical output cells | 869 predicted axis crossings, 65 control axes, 1,962 Rust/WASM executions | one implementation receipt shared by every shard, digest-bound per column | twenty process-recycled shards, three in parallel | step checkpoints recorded as carry-inclusive context, never asserted as a read-level claim | Verified for one activating intervention per column; the full record×field×configuration space remains open |
-| Mixed source×configuration interactions | nine empirically activated role fixtures from six existing corpora | all 63 valid alternate values across 52 computational axes for every raw/support role | one invalid selected-timezone value retained with qualification reason | data-first and configuration-first input-key cones ⇄ cold target checkpoints/artifacts/cells | 567 role/value pairs; 4,556 Rust/WASM executions; 3,402 warm/cold comparisons | exact implementation/contract receipt and digest-bound role shards | three isolated shards in parallel; 1,134 justified-execution comparisons (both transition orders per pair) | 212 introduced/masked checkpoint-or-cell interactions retained | Verified for one activating mutation per role; the per-field row above narrows this to one activating intervention per supplied column, and the full record×field×configuration space remains open |
-| Semantic dependency model | checked source ledgers and generated product plan | graph, port, condition, and binding inventory tests | every declared edge is removed and reversed; every option/role binding is removed | structural typed ports ⇄ declared nodes ⇄ empirical percolation observations | receipt-bound observations from configuration, artifact, and raw-boundary ledgers, identified in the [mutation ledger](../../web/src/lib/pipelineGraph/golden/family-expected/semantic-model-mutation-ledger.json) | all observations require one identical implementation/contract receipt | 596/596 semantic mutants killed; witness class retained | distinguishes empirical non-identifiability from structural necessity | Verified for the ledger's recorded plan and evidence receipt, not for an unmeasured later build |
+| Raw/support artifact tomography | six catalog-derived synthetic corpora | 11 baseline raw columns, four row mutations, five phone identity tests, nine support mutations, ten representation controls, 21 adjacent-gap values and six calendar/DST joints | exactly one source artifact changes; unresolved roles and failed stages fail closed | plan role owners ⇄ Rust input keys ⇄ typed semantic checkpoints ⇄ canonical output cells | artifact: 468 cold + 468 incremental; boundary: 324 cold + 324 incremental; every warm target and cell map compared with a cold oracle | source digests, implementation receipt, case-set digests, compressed cell-evidence digests | zero unjustified executions and zero self-contradicting `cached` badges; component orthogonality; 1,002,633 changed-cell addresses; computational and correspondence identity remain distinct | branch-activating, context-convergent, boundary, and exact no-effect controls | Verified for the recorded fixtures/intervention catalogs |
+| Per-result backward correspondence | 600-event deterministic fixture plus complete runtime fixture | exact source and result CSV/JSON addresses, value digests, terminal nodes, row keys, deterministic Arrow bytes | malformed canonical JSON fails closed; unresolved joins are labeled; absence of an influence edge is never a non-influence claim; a cell not justified as exact never carries the exact-field class | qualified source artifacts ⇄ source-coordinate index ⇄ normalized influence witness ⇄ workflow checkpoints/output rows/output columns ⇄ result-cell and row-lineage indexes | emitted, closure-bound, digest-verified, browser-WASM transported, and researcher-exportable on every run | no raw values are copied into indexes; hashes, normalization, precision classes, and unresolved scopes are explicit | result-cell index: 10,202 cells, 46,514 bytes; source index: 4,916 coordinates, 39,082 bytes over a 58,609-byte raw CSV fixture; influence witness: 1,376 rows, 79,738 bytes, far smaller than Cartesian expansion (all MEASURED and exactly pinned by the sidecar test in web/src/lib/rustPipelineRuntimeContract.test.ts) | exact single raw cell→output cell contribution where the write chain is a verbatim single-source copy and row lineage is a singleton with no search; exact coordinate and row-join identity; conservative raw-row ranges and lineage-search windows; declared column scope for lineage-free families; declared-transitive checkpoint reachability | Verified, including exact raw-field-to-output-cell contribution for the six columns that qualify; support-record-to-output-cell contribution remains conservative |
+| Field-level provenance | declared per-query field reads/writes for all registered computations, reconciled against the checked artifact and raw-boundary changed-cell sidecars | reachability closure, output-cell binding coverage for both aggregate shapes, pure-copy chain derivation | an observed changed cell unreachable from the intervened column fails the build; a mutation confined to unread columns must change no cell; a partial edge-override table fails the build | LinkML option keys ⇄ workflow query field edges ⇄ output cell bindings ⇄ recorded changed-cell addresses | regenerated by `make dependency-evidence` after every pipeline/contract source change | declarations are Rust constants checked against a `syn` scan of the query implementations | closure and reconciliation run over the existing sidecars; no new execution | isolated interventions confirm that three unread raw columns change no output cells | Verified for the recorded intervention catalog; declared reach that no intervention exercised is enumerated, not claimed |
+| Per-field source×configuration tomography | 26 supplied source columns, one activating intervention each, from the six synthetic corpora | declared field cone, declared output-cell reach, axis prediction from the cone's request fields | a changed cell outside the declared reach fails; a control axis that widens the reach fails; a column no configuration activates fails | field contract ⇄ `buildRustV2Options` axis mapping ⇄ canonical output cells | 2,121 predicted axis crossings, 52 control axes, 4,468 Rust/WASM executions | one implementation receipt shared by every shard, digest-bound per column | 26 process-recycled shards | step checkpoints recorded as carry-inclusive context, never asserted as a read-level claim | Verified for one activating intervention per column; the full record×field×configuration space remains open |
+| Mixed source×configuration interactions | ten empirically activated role fixtures from six existing corpora | valid alternate values across 84 computational axes, with five compound raw variants identified separately | one invalid selected-timezone value retained with qualification reason | data-first and configuration-first input-key cones ⇄ cold target checkpoints/artifacts/cells | 1,234 role/value pairs, 9,910 Rust/WASM executions, 7,404 warm/cold comparisons | exact implementation/contract receipt and digest-bound role shards | ten isolated shards checking both transition orders per pair | 317 introduced/masked checkpoint-or-cell interactions retained | Verified for one activating mutation per role; the per-field row above narrows this to one activating intervention per supplied column, and the full record×field×configuration space remains open |
+| Semantic dependency model | checked source ledgers and generated product plan | graph, port, condition, and binding inventory tests | every declared edge is removed and reversed; every option/role binding is removed | structural typed ports ⇄ declared nodes ⇄ empirical percolation observations | receipt-bound observations from configuration, artifact, and raw-boundary ledgers, identified in the [mutation ledger](../../web/src/lib/pipelineGraph/golden/family-expected/semantic-model-mutation-ledger.json) | all observations require one identical implementation/contract receipt | 600/600 semantic mutants killed; witness class retained | distinguishes empirical non-identifiability from structural necessity | Verified for the ledger's recorded plan and evidence receipt, not for an unmeasured later build |
 | Proof-carrying cache firewall | generated dependency certificate | exact option/role/binding-surface reconciliation | unknown or missing option, stale plan, malformed certificate, unbound role | LinkML axes ⇄ plan knobs/roles ⇄ scheduler keys ⇄ workspace closure | certified narrow and conservative-full transition tests; deploy-current receipt check | certificate and all six ledger digests retained in the artifact closure | full-context key is deterministic; no silent partial fallback | structural certification is separate from release-blocking empirical currency | Verified |
 
 ## Final sweep evidence
@@ -445,7 +441,7 @@ evidence.
       reported cached only when its tracked body did not execute.
     - Field-level provenance (introduced 2026-08-01): every step declares its field-level
       read/write sets in the workflow contract; a reconciliation ledger checks the
-      declared edges against the recorded sidecars' 978,057 observed changed-cell addresses in both
+      declared edges against the recorded sidecars' 1,002,633 observed changed-cell addresses in both
       directions; the influence witness (`v3`, 1,376 rows on the 600-event
       fixture) carries per-row precision classes; six exact field→cell edge
       families are claimed only where a verbatim single-source copy with
@@ -468,16 +464,14 @@ evidence.
       closed by tests; the exclusion file is byte-identical across that work.
 
     Still open, and not softened by the above:
-    - Witness coverage of the 7,756 structurally-declared-but-unwitnessed
-      field families: 37 of 59 declared source columns (the entire
-      `app_codebook_file` set among them) have no intervention in the
-      tomography catalog, and `raw_chronicle_csv.timezone` has 263 declared
-      families with zero witnessed output cells. Closing this means adding
-      interventions, not changing the contract.
-    - The per-field × configuration tomography space beyond the 20 driveable
-      source columns (1,962 executions recorded); the remaining 39 columns
-      need catalog interventions before their declared reach can be crossed
-      with configuration axes.
+    - The [field ledger](../../web/src/lib/pipelineGraph/golden/family-expected/field-level-provenance-ledger.json)
+      records 12,564 declared column-to-output-family relationships without
+      a witness. Of 55 declared source columns, 27 have no intervention in the
+      catalog. The six timezone interventions on `raw_chronicle_csv` did not
+      change any of its 258 declared output families.
+    - The [per-column campaign](../../web/src/lib/pipelineGraph/golden/family-expected/field-mixed-tomography-ledger.json)
+      tested one activating intervention for each of 26 columns. Other
+      records and combinations remain outside the measured scope.
     - `chronicle_app_usage_matcher` mutation: 44 survivors across
       `split_overlapping_sessions`, both proximity matchers, `SparseOpenStarts`,
       `is_compatible_open_start_for_stop`, and the two

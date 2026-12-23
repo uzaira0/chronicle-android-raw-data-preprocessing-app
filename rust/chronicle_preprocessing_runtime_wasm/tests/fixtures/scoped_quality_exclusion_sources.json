@@ -7,7 +7,7 @@
     "sourceSha256": "0a30c6e015958c7317b34d5a09676787bbbe571e85f9672bb3e6b62228bf39da",
     "operatorId": "screen-duration-participant-exclusion-v1",
     "fixtureId": "extension.exclude-participant-screen-interval-strict-gt-10h.v1",
-    "conformanceResultDigest": "sha256:deb0765faa4ff7182e0eeb6b8591f95519f4eb5286256a9659087dedb8a49598"
+    "conformanceResultDigest": "sha256:9d6d5aedaa6eab6e21986fad1a0e2268d0fdb62c332103c04b527813848d2e28"
   },
   "participantDayRule": {
     "sourceWorkId": "doi:10.1186/s13104-015-1280-z",

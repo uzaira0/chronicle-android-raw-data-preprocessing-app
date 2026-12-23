@@ -1302,9 +1302,11 @@ impl SessionGapBasis {
 
 /// Which rows are numbered as ONE sequence of sessions.
 ///
-/// `assign_usage_session_ids` partitions by `participant_id` alone. Every other
-/// dimension of the row's classification key — `study_id`, `username` — varies
-/// WITHIN a participant in this pipeline's own model:
+/// `assign_usage_session_ids` always partitions by the row's phone timeline,
+/// `(participant_id, timeline_device_id)`: a session is one phone's, and an
+/// episode on a second phone inside this phone's silence never bridges it.
+/// Two further dimensions of the row's classification key — `study_id`,
+/// `username` — vary WITHIN a participant in this pipeline's own model:
 ///
 /// * `username` is a raw Chronicle column and is per-row. `attribute_person`
 ///   retypes a shared device's non-target rows to `NON_TARGET_PARTICIPANT_APP_USAGE`,
@@ -1321,17 +1323,17 @@ impl SessionGapBasis {
 /// study B's episode sits inside that silence number `[Some(0), Some(0),
 /// Some(0)]` under a 60 s rule.
 ///
-/// The scopes nest — participant ⊂ +study ⊂ +person — so widening the scope can
+/// The scopes nest — phone ⊂ +study ⊂ +person — so widening the scope can
 /// only ever split a sequence further, never merge two.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub enum SessionBoundaryScope {
-    /// `participant_id` alone. What ships today.
+    /// `(participant_id, timeline_device_id)`: one phone of one participant.
     #[default]
     Participant,
-    /// `(study_id, participant_id)`. A participant id reused across studies no
+    /// `(study_id, participant_id, timeline_device_id)`. A participant id reused across studies no
     /// longer bridges either study's silences.
     ParticipantAndStudy,
-    /// `(study_id, participant_id, username)`. Also separates the people on a
+    /// `(study_id, participant_id, timeline_device_id, username)`. Also separates the people on a
     /// shared device when no device-sharing file has reclassified them.
     ParticipantStudyAndPerson,
 }

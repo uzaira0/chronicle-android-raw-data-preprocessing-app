@@ -4,16 +4,16 @@
   "claimBoundary": "One supplied source column, one empirically branch-activating intervention on it, crossed with every non-compound computational configuration axis the field-level workflow contract predicts can interact with that column, plus a deterministic control sample of axes it predicts cannot. For raw-column shards, Parry/Zhu/Schoedel alternates that would necessarily rebind the digest-bound capability sidecar are explicitly excluded and remain unestimated as compound raw+capability interactions; the configuration-space sourceSensitiveScientificCells domain separately proves the generic LF-sidecar to CRLF-raw Parry rebind mechanism, not every excluded pair. Under every configuration executed, every canonical output cell the intervention changes belongs to a declared output-cell family of that column, and no control axis introduces a family the base configuration did not move. Declared families no configuration moved are listed, not asserted: a declared edge no run exercised is not evidence the edge is unreal. Changed query checkpoints are recorded as context only, because a query checkpoint also moves when the query merely carries a changed field through its records.",
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "fixture": {
-    "corpusId": "catalog-random",
-    "seed": 12648430,
+    "corpusId": "temporal-pathologies",
+    "seed": 3512143742,
     "interventionId": "raw-field:application_label",
     "roleId": "raw_chronicle_csv",
     "sourceFields": [
@@ -353,9 +353,9 @@
     "predictedAffectedAxes": 81,
     "predictedUnaffectedAxes": 2,
     "controlAxesExecuted": 2,
-    "activationExecutions": 2,
+    "activationExecutions": 6,
     "crossExecutions": 168,
-    "totalRustExecutions": 170
+    "totalRustExecutions": 174
   },
   "baseConfigurationChangedFamilies": [
     "app-csv#application_label",
@@ -364,9 +364,9 @@
   ],
   "baseConfigurationChangedCellAddresses": 3,
   "witnessedCellFamiliesAcrossAllConfigurations": [
-    "aggregate-top-apps-csv#application_label",
     "app-csv#application_label",
     "credited-app-csv#application_label",
+    "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel",
     "visualization-data-json#/appRows/*/*"
   ],
   "structurallyDeclaredButUnwitnessedFamilies": [
@@ -422,6 +422,7 @@
     "aggregate-participant-amount-summary-csv#shape/rows",
     "aggregate-participant-amount-summary-csv#total_app_usage_minutes",
     "aggregate-top-apps-csv#app_package_name",
+    "aggregate-top-apps-csv#application_label",
     "aggregate-top-apps-csv#background_minutes",
     "aggregate-top-apps-csv#date",
     "aggregate-top-apps-csv#foreground_minutes",
@@ -573,7 +574,6 @@
     "review-summary-json#/participants/*/studyId",
     "review-summary-json#/participants/*/topAppsByDate",
     "review-summary-json#/participants/*/topAppsByDate/*/*/appPackageName",
-    "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel",
     "review-summary-json#/participants/*/topAppsByDate/*/*/category",
     "review-summary-json#/participants/*/topAppsByDate/*/*/minutes",
     "review-summary-json#/participants/*/totals/*",
@@ -706,10 +706,12 @@
     {
       "axisId": "episodeReconstructionStrategy=forward",
       "predictedAffected": true,
-      "changedCellAddresses": 3,
-      "changedCellFamilies": 3,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
+      "changedCellAddresses": 4,
+      "changedCellFamilies": 4,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [
+        "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel"
+      ],
       "maskedFamilies": []
     },
     {
@@ -805,15 +807,11 @@
     {
       "axisId": "correctDuplicateEventTimestamps=false",
       "predictedAffected": true,
-      "changedCellAddresses": 0,
-      "changedCellFamilies": 0,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 3,
+      "changedCellFamilies": 3,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "app-csv#application_label",
-        "credited-app-csv#application_label",
-        "visualization-data-json#/appRows/*/*"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "deduplicateExactRows=false",
@@ -944,12 +942,10 @@
     {
       "axisId": "enableAggregates=true",
       "predictedAffected": true,
-      "changedCellAddresses": 4,
-      "changedCellFamilies": 4,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "aggregate-top-apps-csv#application_label"
-      ],
+      "changedCellAddresses": 3,
+      "changedCellFamilies": 3,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
       "maskedFamilies": []
     },
     {
@@ -1126,10 +1122,12 @@
     {
       "axisId": "lockedScreenAudioDisposition=exclude_from_phone_and_app_sessions",
       "predictedAffected": true,
-      "changedCellAddresses": 3,
-      "changedCellFamilies": 3,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
+      "changedCellAddresses": 4,
+      "changedCellFamilies": 4,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [
+        "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel"
+      ],
       "maskedFamilies": []
     },
     {
@@ -1189,10 +1187,12 @@
     {
       "axisId": "modelConcurrentUsage=false",
       "predictedAffected": true,
-      "changedCellAddresses": 3,
-      "changedCellFamilies": 3,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
+      "changedCellAddresses": 4,
+      "changedCellFamilies": 4,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [
+        "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel"
+      ],
       "maskedFamilies": []
     },
     {
@@ -1272,24 +1272,20 @@
     {
       "axisId": "creditedSessionCapMinutes=m0",
       "predictedAffected": true,
-      "changedCellAddresses": 2,
-      "changedCellFamilies": 2,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 3,
+      "changedCellFamilies": 3,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "credited-app-csv#application_label"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "deviceLivenessGapToleranceMinutes=m0",
       "predictedAffected": true,
-      "changedCellAddresses": 2,
-      "changedCellFamilies": 2,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 3,
+      "changedCellFamilies": 3,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "credited-app-csv#application_label"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "autoLockBridgeSeconds=s0",

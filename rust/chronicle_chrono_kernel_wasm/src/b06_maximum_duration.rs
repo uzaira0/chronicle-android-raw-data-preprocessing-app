@@ -215,7 +215,6 @@ pub enum MaximumDurationRefusalReason {
     LegacyThresholdCanonicalizationMismatch,
     RawDurationUnrepresentable,
     EffectiveEndpointUnrepresentable,
-    DuplicateTimestampAdjustmentUnrepresentable,
 }
 
 impl MaximumDurationRefusalReason {
@@ -241,9 +240,6 @@ impl MaximumDurationRefusalReason {
             Self::RawDurationUnrepresentable => "maximum_duration_raw_duration_unrepresentable",
             Self::EffectiveEndpointUnrepresentable => {
                 "maximum_duration_effective_endpoint_unrepresentable"
-            }
-            Self::DuplicateTimestampAdjustmentUnrepresentable => {
-                "maximum_duration_duplicate_timestamp_adjustment_unrepresentable"
             }
         }
     }
@@ -1895,7 +1891,6 @@ mod tests {
             MaximumDurationRefusalReason::LegacyThresholdCanonicalizationMismatch,
             MaximumDurationRefusalReason::RawDurationUnrepresentable,
             MaximumDurationRefusalReason::EffectiveEndpointUnrepresentable,
-            MaximumDurationRefusalReason::DuplicateTimestampAdjustmentUnrepresentable,
         ] {
             let serde_id = serde_json::to_value(reason).unwrap();
             let serde_id = serde_id.as_str().unwrap();

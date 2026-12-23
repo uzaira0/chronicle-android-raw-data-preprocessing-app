@@ -1,0 +1,7 @@
+study_id,participant_id,username,application_label,interaction_type,event_type,app_package_name,activity_class,event_timestamp,timezone,client_event_id,random_device_id,uncertain_reread
+S1,P01,Study participant,Banco,Activity Resumed,1,cl.banco.app,cl.banco.app.Login,2026-10-30T09:15:00-03:00,America/Santiago,a1,A,false
+S1,P01,Study participant,Banco,Activity Paused,2,cl.banco.app,cl.banco.app.Login,2026-10-30T09:20:00.375-03:00,America/Santiago,a2,A,false
+S1,P01,Study participant,Other,Activity Resumed,1,cl.other.app,cl.banco.app.Login,2026-10-30T09:30:00-03:00,America/Santiago,a3,A,false
+S1,P01,Study participant,Other,Activity Paused,2,cl.other.app,cl.banco.app.Login,2026-10-30T09:45:00-03:00,America/Santiago,a4,A,false
+S1,P01,Study participant,Banco,Activity Resumed,1,cl.banco.app,cl.banco.app.Login,2026-10-30T10:00:00-03:00,America/Santiago,b1,B,false
+S1,P01,Study participant,Banco,Activity Paused,2,cl.banco.app,cl.banco.app.Login,2026-10-30T10:10:00-03:00,America/Santiago,b2,B,false

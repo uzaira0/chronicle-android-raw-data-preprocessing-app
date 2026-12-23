@@ -625,7 +625,7 @@ pub(super) const WORKFLOW_ROW_SCHEMA: &str = concat!(
     "screen_usage_last_activity_timestamp_ns,",
     "screen_usage_tail_gap_seconds,valid_app_usage_time_gap_hours,",
     "any_app_usage_time_gap_hours;",
-    "classification:study_id,participant_id,possible_device_model,username,",
+    "classification:study_id,participant_id,random_device_id,timeline_device_id,possible_device_model,username,",
     "application_label,interaction_type,app_package_name,screen_usage_end_reason,",
     "app_usage_end_reason,screen_interval_id,schoedel_completion,usage_session_id,",
     "screen_usage_end_reason_confidence,screen_usage_stop_event_type,",
@@ -748,6 +748,8 @@ pub(super) fn encode_row_checkpoint_parts<I: CheckpointSink, T: CheckpointSink, 
         lineage_searches,
         study_id,
         participant_id,
+        random_device_id,
+        timeline_device_id,
         possible_device_model,
         username,
         application_label,
@@ -900,10 +902,12 @@ pub(super) fn encode_row_checkpoint_parts<I: CheckpointSink, T: CheckpointSink, 
         &any_app_usage_time_gap_hours.to_bits().to_le_bytes(),
     );
 
-    checkpoint_digest_field(classification, b"chronicle-row-classification/v3");
+    checkpoint_digest_field(classification, b"chronicle-row-classification/v5");
     for value in [
         study_id.as_str(),
         participant_id.as_str(),
+        random_device_id.as_str(),
+        timeline_device_id.as_str(),
         possible_device_model.as_str(),
         username.as_str(),
         application_label.as_str(),
@@ -1856,9 +1860,12 @@ impl super::CreditPartition {
 }
 
 pub(crate) fn daily_apps_checkpoint_payload(day_apps: &super::DayApps) -> Vec<serde_json::Value> {
-    day_apps.iter().map(|((participant_id, date), packages)| {
+    day_apps.iter().map(|((timeline, date), packages)| {
+        let (study_id, participant_id, device_id) = timeline;
         serde_json::json!({
-            "participantId": participant_id,
+            "studyId": study_id.as_str(),
+            "participantId": participant_id.as_str(),
+            "timelineDeviceId": device_id.as_str(),
             "date": date,
             "packages": packages,
         })

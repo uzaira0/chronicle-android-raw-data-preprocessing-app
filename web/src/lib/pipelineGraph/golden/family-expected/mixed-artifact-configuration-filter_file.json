@@ -7,12 +7,12 @@
   },
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "roleRepresentatives": {
     "filter_file": {
@@ -56,7 +56,7 @@
     "incrementalExecutions": 744,
     "totalRustExecutions": 994,
     "warmColdComparisons": 744,
-    "nonAdditiveOrMaskedPairs": 56
+    "nonAdditiveOrMaskedPairs": 33
   },
   "interactions": [
     {
@@ -148,9 +148,9 @@
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2441,
+        "maskedCount": 9,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:582ebb0f6d633c8568db741cce6a1d0c50f35ddf31cde975e661c11fe93786b0"
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -253,16 +253,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 534,
-        "maskedCount": 559,
-        "introducedDigest": "sha256:05af4ebbfd74281d7bc3dd0c07c1bcf920dcc1374dbfb3b552540b4a2525e0d5",
-        "maskedDigest": "sha256:0339abc99220644752c038b0a62105276feea1a8dbab92babfb04df6bfd05a8b"
+        "introducedCount": 1,
+        "maskedCount": 7,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:0fec5051890670ffbdc5fdf7d99f3e867d8a0929b066fe72e0ebd1389c013674"
       },
       "dataCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 2438,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:c5e10f8edad64d970e616f2d5ace11b9dbf80afe8fa2f21b104a216269ff7296"
+        "introducedCount": 3,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:d0000e412d961c08c1c0a2ca3707e293d94ccd1da0e5aaa046dec1e4d7a81041",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -365,16 +365,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 557,
-        "maskedCount": 616,
-        "introducedDigest": "sha256:5168d97da4b8ee37915cb4abb4e67eebf6998e7dc00d5b8b821f7efdfd1c4d68",
-        "maskedDigest": "sha256:34672d247ec10c7aeea392c4f06851f18a50c7818611b4e8222cfd29f28a83ad"
+        "introducedCount": 1,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:96273f781300419e1dce04a0479a51920a845232005c53c6faae800ce0879848"
       },
       "dataCellConditioning": {
-        "introducedCount": 2,
-        "maskedCount": 2440,
-        "introducedDigest": "sha256:b9cee62924da2f5a73587328c1206d6a476f41748d5e9d946b33160de7d7dfb9",
-        "maskedDigest": "sha256:a9c634e554991b3dabc89c7adefd50bad53b31496c9f3a3bc007b1455477144e"
+        "introducedCount": 3,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:bfd66ac5a97e5765743509b217625510187cb006bae6f9dd56bde4cba16a08fb",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -477,16 +477,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 557,
-        "maskedCount": 616,
-        "introducedDigest": "sha256:5168d97da4b8ee37915cb4abb4e67eebf6998e7dc00d5b8b821f7efdfd1c4d68",
-        "maskedDigest": "sha256:34672d247ec10c7aeea392c4f06851f18a50c7818611b4e8222cfd29f28a83ad"
+        "introducedCount": 1,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:96273f781300419e1dce04a0479a51920a845232005c53c6faae800ce0879848"
       },
       "dataCellConditioning": {
-        "introducedCount": 2,
-        "maskedCount": 2440,
-        "introducedDigest": "sha256:b9cee62924da2f5a73587328c1206d6a476f41748d5e9d946b33160de7d7dfb9",
-        "maskedDigest": "sha256:a9c634e554991b3dabc89c7adefd50bad53b31496c9f3a3bc007b1455477144e"
+        "introducedCount": 3,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:bfd66ac5a97e5765743509b217625510187cb006bae6f9dd56bde4cba16a08fb",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -589,16 +589,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 537,
-        "maskedCount": 626,
-        "introducedDigest": "sha256:8baee1d54e65c0a225d668d155e24b730f8076796bbb5b4b0c7bc97170527207",
-        "maskedDigest": "sha256:5f4081220a1b77abeb920b550fc343e6e216fe320826d58e9996e318ba3b0fb4"
+        "introducedCount": 1,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:96273f781300419e1dce04a0479a51920a845232005c53c6faae800ce0879848"
       },
       "dataCellConditioning": {
-        "introducedCount": 2,
-        "maskedCount": 2440,
-        "introducedDigest": "sha256:b9cee62924da2f5a73587328c1206d6a476f41748d5e9d946b33160de7d7dfb9",
-        "maskedDigest": "sha256:74095e2ad0dd0ebcd329a6f290b31bfe14bd57cba389497048376b128b680a5f"
+        "introducedCount": 3,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:4ea51a8c1e2bc078f6619af53795e99daa7a374e11a97978fb26629d4287bdad",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -694,16 +694,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 619,
-        "maskedCount": 611,
-        "introducedDigest": "sha256:4e296ba604214a46816edbfc398af567ff8cb7c0a6148357516ec99d43dfeaa5",
-        "maskedDigest": "sha256:2f8f3332e9d3d74a46937ca75da8ed2173e16e065dfc170a2c6eac816c00071a"
+        "introducedCount": 341,
+        "maskedCount": 549,
+        "introducedDigest": "sha256:2c5407dd425ea8290b32aa6f16718a2b2d57a6bdcf687b71e1a0d1cdebe55646",
+        "maskedDigest": "sha256:e6c553dccf97481381b19598b4846c4751456eb93b5dbc4de630d3c9ae0cdb9a"
       },
       "dataCellConditioning": {
-        "introducedCount": 818,
-        "maskedCount": 1705,
-        "introducedDigest": "sha256:9bb32f303a22e10982ee37d2b60ed2f44276bdcb8074a6d225d78220ef21b87a",
-        "maskedDigest": "sha256:f8a5d6e1ea328cf8968ed7412794dc6c1d50403933b073a49e1c79efb4eb114a"
+        "introducedCount": 1480,
+        "maskedCount": 7,
+        "introducedDigest": "sha256:a604b8a05ba1a187404f29445d395453eb2269d18986b7363443350dc64cf36a",
+        "maskedDigest": "sha256:4b5246fcbba458ff7e9ca1d37b710698c67cbe2b9ca247cd85e369ea5128b881"
       }
     },
     {
@@ -793,19 +793,27 @@
       },
       "dataConditioning": {
         "introduced": [],
-        "masked": []
+        "masked": [
+          "attribute_person.temporalStateDigest",
+          "categorize_apps.temporalStateDigest",
+          "day_coverage.temporalStateDigest",
+          "episode_annotations.temporalStateDigest",
+          "interval_cleaning.temporalStateDigest",
+          "observation_window.temporalStateDigest",
+          "reconstruct_episodes.temporalStateDigest"
+        ]
       },
       "configCellConditioning": {
-        "introducedCount": 674,
-        "maskedCount": 661,
-        "introducedDigest": "sha256:f579fe9ee128adceecb79d7b89354020f6dcd8886a742932d63e6af08cefdd5a",
-        "maskedDigest": "sha256:2c9510d667b1d3b9b90dd0168f4d4bf98b81af94aca164a8546d6d4a6a0d2ef8"
+        "introducedCount": 0,
+        "maskedCount": 6,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:591e3377a906d1adfdca79a1f168443710045baa40f782b8e66c3f0cbd8cdc16"
       },
       "dataCellConditioning": {
-        "introducedCount": 844,
-        "maskedCount": 1731,
-        "introducedDigest": "sha256:dff83a7efdcad2c79abb26818a1edd08fe3a8d83d3e3b9044a015a1768d07c5c",
-        "maskedDigest": "sha256:650a6f42e89fd425c99c0137977a7c2383d6ae03a3fd2e66a49f552165406f03"
+        "introducedCount": 1,
+        "maskedCount": 7,
+        "introducedDigest": "sha256:58be49657e056098125d1e6a64cd04b3f4f4c93f25e8506a01c15db24d61305d",
+        "maskedDigest": "sha256:4b5246fcbba458ff7e9ca1d37b710698c67cbe2b9ca247cd85e369ea5128b881"
       }
     },
     {
@@ -898,16 +906,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 614,
-        "maskedCount": 598,
-        "introducedDigest": "sha256:5a3576b82e94ff766d4d5b8bd1f1603646f2967120b554ef295641de36a66374",
-        "maskedDigest": "sha256:ac482d947c53d782efda8f6ba16e8b6b74f47e6b2e899f2707f1eb84bf6f47ee"
+        "introducedCount": 0,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 779,
-        "maskedCount": 1723,
-        "introducedDigest": "sha256:63f3e79d7c7f9caf32946ed75933b619d10d3c05795715acad0b9e12912e1374",
-        "maskedDigest": "sha256:273931bec75c01143b4a58dbcf89ff059ec8d434b07b90942ac12e7d0d83320d"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:3559be030e499600b5972a3c8e23820c7a3d28353cbc10728c86c373b81dacd9",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -1003,115 +1011,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 396,
-        "maskedCount": 377,
-        "introducedDigest": "sha256:8d300582a01dd34dbc00da2ad26c4965a8e1aea78657f75d7109676e459b2179",
-        "maskedDigest": "sha256:bfdb8860367234ab92b0719fa85596d0f14b9002515c16cb969500f55178e771"
+        "introducedCount": 303,
+        "maskedCount": 517,
+        "introducedDigest": "sha256:6c32025b774147b7ee86a77e9c0c3c9d6d9d5dfcb3f6674104717b96f37b1757",
+        "maskedDigest": "sha256:6d70cd7e0fdd8d009c0ef70d334427427600a5e597ddddd126a149ff7a40ac85"
       },
       "dataCellConditioning": {
-        "introducedCount": 700,
-        "maskedCount": 1755,
-        "introducedDigest": "sha256:96651596e3bfdc6a53ab5298c25220a5251c240c0781be021f90d50550950881",
-        "maskedDigest": "sha256:e879f23fa8076e0e353559796520a442336ed36c8d274faacd4af800ac7db4dc"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×microUseClassificationPolicy=okoshilt5s",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "microUseClassificationPolicy",
-      "alternate": {
-        "label": "okoshilt5s",
-        "value": "okoshi_lt_5s"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 11,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:a40583dd6b7e0e923f174c7726a4ca0a754180b90b291d0f28bf95ffc3307fdc",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1386,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:d1371fd26ceb9d7b3a9917ea263f278396e5fef825fc16d520b04d6899dacefd",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -1204,16 +1113,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 534,
-        "maskedCount": 630,
-        "introducedDigest": "sha256:db635c0adc6a9959ef39d46e9c0d70e2a1396dffeb83b20a66df2c64b592c93c",
-        "maskedDigest": "sha256:7631def34b2de8a48b178a14932fbd28de47339ca08982a0ba031fa36dc5bb07"
+        "introducedCount": 2,
+        "maskedCount": 7,
+        "introducedDigest": "sha256:47319e0d0079d3e3447af216434326be4dee684a23c735fb35ae03bf4c634a87",
+        "maskedDigest": "sha256:0fec5051890670ffbdc5fdf7d99f3e867d8a0929b066fe72e0ebd1389c013674"
       },
       "dataCellConditioning": {
-        "introducedCount": 1,
-        "maskedCount": 2436,
-        "introducedDigest": "sha256:ccd215cbf9893f6fcef7e723c37973f77f8ae8b909f5f15f715ced3158d1bd97",
-        "maskedDigest": "sha256:6b8850efd2d2850948dd80911f13e0ccf7007ef01ebec65eb6303baf97a7c5b8"
+        "introducedCount": 6,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:a68405e424e01b4e4e6dc21aa51c556b2889ba827938fb67fc35a8f9b56e5c37",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -1306,1020 +1215,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 579,
-        "maskedCount": 573,
-        "introducedDigest": "sha256:93da0e3fdbcbc18529ae7e23c2aab272d75d6b7e360d8be641e80e4cae1a70ad",
-        "maskedDigest": "sha256:e4f6433bf62c5e84752de5672d8903c20ad65945a55017204cdced04f35cb911"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 750,
-        "maskedCount": 1732,
-        "introducedDigest": "sha256:fbd1fcdb6bc28a607a7dd4c4eecb86e7a7681f635d9ff8d6f1e93f4d60c208cb",
-        "maskedDigest": "sha256:f8fa832d3e5f0bd0fb0ecd7009d0289a8b073019670844fbfa625dd4e856f024"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationPolicy=postreconstrictmax",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationPolicy",
-      "alternate": {
-        "label": "postreconstrictmax",
-        "value": "post_reconstruction_strict_max_v1"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
         "introducedCount": 0,
         "maskedCount": 0,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationDisposition=flagretain",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationDisposition",
-      "alternate": {
-        "label": "flagretain",
-        "value": "flag_and_retain"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationDisposition=retainexclude",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationDisposition",
-      "alternate": {
-        "label": "retainexclude",
-        "value": "retain_but_exclude"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationDisposition=truncate",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationDisposition",
-      "alternate": {
-        "label": "truncate",
-        "value": "truncate_to_threshold"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationDisposition=droprow",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationDisposition",
-      "alternate": {
-        "label": "droprow",
-        "value": "drop_row"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationThresholdSource=fixedparameter",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationThresholdSource",
-      "alternate": {
-        "label": "fixedparameter",
-        "value": "fixed_parameter"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationThresholdNs=ns1",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationThresholdNs",
-      "alternate": {
-        "label": "ns1",
-        "value": "1"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationThresholdNs=ns1h",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationThresholdNs",
-      "alternate": {
-        "label": "ns1h",
-        "value": "3600000000000"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 68,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:da6a1680dc719e27f170c26410356c6f04f052e53499caba2e809916e69f8f9a",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×maximumDurationThresholdNs=ns12h",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "maximumDurationThresholdNs",
-      "alternate": {
-        "label": "ns12h",
-        "value": "43200000000000"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:3b4e4a979c6a407ea10e2a9fab458bb7a02f8e3ec70fec46da07880337525c66",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×correctDuplicateEventTimestamps=false",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "correctDuplicateEventTimestamps",
-      "alternate": {
-        "label": "false",
-        "value": false
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_app_event_index",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "classify_screen_sessions",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "construct_screen_intervals",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "derive_time_gap_evidence",
-        "disambiguate_duplicate_timestamps",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_keyguard_events",
-        "index_raw_dates",
-        "infer_screen_session_skeletons",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "mask_excluded_app_events",
-        "match_app_episodes",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 552,
-        "maskedCount": 715,
-        "introducedDigest": "sha256:079aad17bffc2bdaadcd056b64bda03d7e167dfe889b16fdb3215accabab48bb",
-        "maskedDigest": "sha256:a5efdc28a8506b27f3876f5c9495c5cd404a3072b7990722367b43fa1313e5d6"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 7,
-        "maskedCount": 2439,
-        "introducedDigest": "sha256:4b5246fcbba458ff7e9ca1d37b710698c67cbe2b9ca247cd85e369ea5128b881",
-        "maskedDigest": "sha256:2a82732738032404e74223d4bb0a2cb69b06856814f04140707ab793931ee2a7"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:954e8e5f21344afe906ab3f0678b400b564e834ba96ca8aa20d1202724d28c43",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -2430,16 +1335,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 32,
-        "introducedDigest": "sha256:5e89b50b2841e803642925e38cdb2084145cf6366cacd1a698dbe2d5c2747150",
-        "maskedDigest": "sha256:893f49c0eb76f2bf26d63c8f3b73706a49d687d48de799ac5dfda93abc96ac63"
+        "introducedCount": 2,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:33bb9593440f872a28c8815e622119fec0030196d0ba9528b502209593c9d4ca",
+        "maskedDigest": "sha256:16e9a8e21b25281ae799dd123dab51d1f107ca9e133e0ffe78c47a9e68ef95b2"
       },
       "dataCellConditioning": {
-        "introducedCount": 15,
-        "maskedCount": 27,
-        "introducedDigest": "sha256:3ef809c1f451284a12a4c76902c8423d5cf2a5ccbbbcfe7867e827a03be5ef2b",
-        "maskedDigest": "sha256:3103e33e08aa519a9684aeb71699a237e2690f81dd658ed728e5e63560f518c7"
+        "introducedCount": 5,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:4147695ce7bdde8fba36c220d5f0cc5010eee1c31e253f77f620b68734ee2d40",
+        "maskedDigest": "sha256:49b2322399ecdff5f8178e5f88b5aa64db6d38e4b224a8a55ae620f771d8673e"
       }
     },
     {
@@ -2549,16 +1454,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 549,
-        "maskedCount": 549,
-        "introducedDigest": "sha256:6044438ce26b1cd1d5c0a1dd8d88a573b73db61ae2cd74982a4a105c69225a17",
-        "maskedDigest": "sha256:2ac4758665d3bbe928ca32b8f491de0f4b9cde062ba10508861b7620561c7a47"
+        "introducedCount": 1,
+        "maskedCount": 6,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:9f08f2cee3f78df33bfb01273a0ebf92e4cd85ccaf275f2466127a1df6aeafbb"
       },
       "dataCellConditioning": {
-        "introducedCount": 532,
-        "maskedCount": 1783,
-        "introducedDigest": "sha256:97ef3ebc5c7465fad3d15c74ddd120244b51ea18851a4ec539925791fe7a888d",
-        "maskedDigest": "sha256:dd282d7c18ac338f56141178abd5ce23d130ded7409b6f0c851d30c8003ff1dd"
+        "introducedCount": 3,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:352747f67df5a5d2f96601b090dcb1211d2a717b0630db00860f5dd9d34f591a",
+        "maskedDigest": "sha256:a0cdc07653e0a7eea271346d807f945da949f94c31362ad87dafd824d4f5b5c9"
       }
     },
     {
@@ -2668,16 +1573,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 549,
-        "maskedCount": 549,
-        "introducedDigest": "sha256:6044438ce26b1cd1d5c0a1dd8d88a573b73db61ae2cd74982a4a105c69225a17",
-        "maskedDigest": "sha256:2ac4758665d3bbe928ca32b8f491de0f4b9cde062ba10508861b7620561c7a47"
+        "introducedCount": 1,
+        "maskedCount": 6,
+        "introducedDigest": "sha256:5bda84ecd6bbbc28bbcf515b04ad9b8566d1945f93693a088934730d20a08e48",
+        "maskedDigest": "sha256:9f08f2cee3f78df33bfb01273a0ebf92e4cd85ccaf275f2466127a1df6aeafbb"
       },
       "dataCellConditioning": {
-        "introducedCount": 532,
-        "maskedCount": 1783,
-        "introducedDigest": "sha256:97ef3ebc5c7465fad3d15c74ddd120244b51ea18851a4ec539925791fe7a888d",
-        "maskedDigest": "sha256:dd282d7c18ac338f56141178abd5ce23d130ded7409b6f0c851d30c8003ff1dd"
+        "introducedCount": 3,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:352747f67df5a5d2f96601b090dcb1211d2a717b0630db00860f5dd9d34f591a",
+        "maskedDigest": "sha256:a0cdc07653e0a7eea271346d807f945da949f94c31362ad87dafd824d4f5b5c9"
       }
     },
     {
@@ -2756,16 +1661,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 618,
-        "maskedCount": 354,
-        "introducedDigest": "sha256:dfac2f49fc944b18c555972325191e01c8ab1d2ba77d6a28a47e3fd7e79c351e",
-        "maskedDigest": "sha256:e3441eb157efda66dfbe59d4f57c368b63a292b6cc8090de7b90281f8302361e"
+        "introducedCount": 8,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:4f1550688dabbcf8107407e46f01948b3aecfb99cb485caf4c3ac8241edec012",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2441,
+        "maskedCount": 9,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:582ebb0f6d633c8568db741cce6a1d0c50f35ddf31cde975e661c11fe93786b0"
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -2844,16 +1749,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 618,
-        "maskedCount": 354,
-        "introducedDigest": "sha256:dfac2f49fc944b18c555972325191e01c8ab1d2ba77d6a28a47e3fd7e79c351e",
-        "maskedDigest": "sha256:e3441eb157efda66dfbe59d4f57c368b63a292b6cc8090de7b90281f8302361e"
+        "introducedCount": 8,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:4f1550688dabbcf8107407e46f01948b3aecfb99cb485caf4c3ac8241edec012",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2441,
+        "maskedCount": 9,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:582ebb0f6d633c8568db741cce6a1d0c50f35ddf31cde975e661c11fe93786b0"
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -2946,16 +1851,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 743,
-        "maskedCount": 759,
-        "introducedDigest": "sha256:3d2d7efe341c05e7ecac7d957c7ab24847d8383365de935ad6b1156ac078439d",
-        "maskedDigest": "sha256:13992c212e7d6cc884a23c2093f526c632e63eea5c78d917a42817098cb380b6"
+        "introducedCount": 0,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 851,
-        "maskedCount": 1323,
-        "introducedDigest": "sha256:722f0c66921e5e6ff6a56c1236b7406a98cc884f1912b0b18eb1817e4af3822c",
-        "maskedDigest": "sha256:19ae237d05a35ca38ef40c6293209d5e2621a8857eca9d04c848ff400710f978"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:faa210847065327c8664e71c541ff05d47e3123af9b8190555e1977838a40d2b",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -3034,16 +1939,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 570,
-        "maskedCount": 389,
-        "introducedDigest": "sha256:2aa06851417933276894e8356580025122b79db13b4b51e7f70fac2c0be2bd62",
-        "maskedDigest": "sha256:5c95402c891d2773b30a5571eb7e4cb3098cc3eb0622cb4b81ed240b0954f256"
+        "introducedCount": 8,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:4f1550688dabbcf8107407e46f01948b3aecfb99cb485caf4c3ac8241edec012",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2441,
+        "maskedCount": 9,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:582ebb0f6d633c8568db741cce6a1d0c50f35ddf31cde975e661c11fe93786b0"
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -3137,324 +2042,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 616,
-        "maskedCount": 610,
-        "introducedDigest": "sha256:78bf7f96197d88840726a86a92fec5963316e6a7e38d929e5e3cc1980ff94aa0",
-        "maskedDigest": "sha256:66a8eae67d3ed0594be472d3695872e3cf49747eb8dc78d8c8b0009908c5ff01"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 802,
-        "maskedCount": 1721,
-        "introducedDigest": "sha256:f408a84df6acc39add15bcbc02891ca75ae70cf8086d48937e8a1c6dbcd1369e",
-        "maskedDigest": "sha256:dc61fb17640027cd02c0e16a57a78c7dee90512ea4b0ce675d356903a6de2bd1"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×useAppCodebook=false",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "useAppCodebook",
-      "alternate": {
-        "label": "false",
-        "value": false
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
         "introducedCount": 0,
         "maskedCount": 0,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 799,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e7f65b01908226e68140950645aa01c86547e6b092ed0f19d7bd758ab15568ae"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×includeCategoryColumn=false",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "includeCategoryColumn",
-      "alternate": {
-        "label": "false",
-        "value": false
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 47,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:c3b6b1cce75de5a994a4737aba641a4cc9611b64c859e6efbe4f063ffc72543d"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×includeAppUsageEndReason=false",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "includeAppUsageEndReason",
-      "alternate": {
-        "label": "false",
-        "value": false
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 33,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:b6f769fcabd3cfe2379c65b77f13e2a7bfcab700e49ee07013ca84dfe40bc6eb"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×enableAggregates=true",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "enableAggregates",
-      "alternate": {
-        "label": "true",
-        "value": true
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 11,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:3e8befcb51dd35c5ae6343ad9c470fc0a96e322bbf2b9a5c4465aaa06c8f7768"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 23,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:80625225eb9fdd2420c9a6a677f97daea5abfbf764a55e248dcd6abfc82ea728",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:3559be030e499600b5972a3c8e23820c7a3d28353cbc10728c86c373b81dacd9",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -3545,30 +2142,46 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 542,
-        "maskedCount": 517,
-        "introducedDigest": "sha256:057217a94bdb7c3afa00f4afe25a9b9ce2e4241705768202c2c039db89a6f675",
-        "maskedDigest": "sha256:1f565b487a49708d8a10afb5a787f7e10bed42426d99b3eaf992ea8082769df7"
+        "introducedCount": 2,
+        "maskedCount": 2,
+        "introducedDigest": "sha256:dbef649038779e05b800c6318e7aeccaef9b1e73d4ba5f1bc413e1ddba0d7b79",
+        "maskedDigest": "sha256:6ede6f33950135d66fd1154884260eeb9174d9907df0e07fe6b36b4ff9a1fd40"
       },
       "dataCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 2421,
-        "introducedDigest": "sha256:7f8fd09ba1e67c975a359cc8d165fac17af37d868c23230351466c814fc430f3",
-        "maskedDigest": "sha256:dad7f1115dd3b7df4f1a33c23a00c4cbe2a7ecfadfe268d8de84e127a4d0e1ed"
+        "introducedCount": 4,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:92a9039207483873f56654c1c814cf9eb666f969b41118d13fe62743db85733f",
+        "maskedDigest": "sha256:118b773ed73dcd1cf053b243153e17fbe44f2ee81efaaa78ddcd75316be352ff"
       }
     },
     {
-      "caseId": "filter_file:support:filter-activate-used-package×minimumDurationComparator=inclusivele",
+      "caseId": "filter_file:support:filter-activate-used-package×filterZeroDurationSessions=false",
       "roleId": "filter_file",
       "interventionId": "support:filter-activate-used-package",
-      "optionKey": "minimumDurationComparator",
+      "optionKey": "filterZeroDurationSessions",
       "alternate": {
-        "label": "inclusivele",
-        "value": "inclusive_le"
+        "label": "false",
+        "value": false
       },
       "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
         "assemble_result_manifest",
-        "classify_episode_durations"
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
       ],
       "configAfterDataDeactivatedSteps": [],
       "dataAfterConfigActualSteps": [
@@ -3617,232 +2230,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 2,
+        "maskedCount": 20,
+        "introducedDigest": "sha256:bd5a9125f54b1ef6979ff7d26042393315172e09c247ffc0a0a66644c521d0a9",
+        "maskedDigest": "sha256:4bbbb25e975f813de39055482eb6d246564d93d4eb6e4442ed149584104ffed9"
       },
       "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:503951b220dc1307c9905cee69f80fe147ac39ca7de89dd8238fe0fc63016d14",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×minimumDurationDisposition=retaincredit",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "minimumDurationDisposition",
-      "alternate": {
-        "label": "retaincredit",
-        "value": "retain_and_credit"
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest",
-        "classify_episode_durations"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:503951b220dc1307c9905cee69f80fe147ac39ca7de89dd8238fe0fc63016d14",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×minimumDurationDisposition=retainexclude",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "minimumDurationDisposition",
-      "alternate": {
-        "label": "retainexclude",
-        "value": "retain_but_exclude"
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest",
-        "classify_episode_durations"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:503951b220dc1307c9905cee69f80fe147ac39ca7de89dd8238fe0fc63016d14",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×minimumDurationDisposition=droprow",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "minimumDurationDisposition",
-      "alternate": {
-        "label": "droprow",
-        "value": "drop_row"
-      },
-      "configAfterDataActualSteps": [
-        "assemble_result_manifest",
-        "classify_episode_durations"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 62,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:503951b220dc1307c9905cee69f80fe147ac39ca7de89dd8238fe0fc63016d14",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 24,
+        "maskedCount": 3,
+        "introducedDigest": "sha256:fd1dc5f20ab19c7bae5d81d3055c6ef7431c589e59ece977e1221427ac39008e",
+        "maskedDigest": "sha256:d38c25d17b3b83e5ecde1f8f19f053e44afb9489f597a235c5f6e5dabf84b6cb"
       }
     },
     {
@@ -3924,364 +2321,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 548,
-        "maskedCount": 525,
-        "introducedDigest": "sha256:052d72b9c0ed81b23dace72e12424e5a6aaeba4819a7e4c8e3ecadc544b78b9e",
-        "maskedDigest": "sha256:b4987f24a8a62b238f878a77748dc842a190f363ffe5acf6d3add1fe96f6cc05"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 612,
-        "maskedCount": 682,
-        "introducedDigest": "sha256:93b9f93f8f84f30421377a4853ce4489f79c407219f4202560a5aa3ac060ccc3",
-        "maskedDigest": "sha256:8b66dc96c87627ba601c834c33bae8ba2b7ea98c7cc9a9db399fd913ae1b1145"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×sessionGroupingPolicy=zerrer60s",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "sessionGroupingPolicy",
-      "alternate": {
-        "label": "zerrer60s",
-        "value": "zerrer_60s"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "compute_attribution_completeness",
-        "derive_credited_intervals",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "materialize_credited_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
+        "introducedCount": 1,
         "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "introducedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:193ec6445b7083d88e25fca0d68bc519b3f20286cd4f6ab857b45d2c7b30ba53",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×sessionGroupingPolicy=smartphonewellbeinglt5s",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "sessionGroupingPolicy",
-      "alternate": {
-        "label": "smartphonewellbeinglt5s",
-        "value": "smartphone_wellbeing_strict_lt_5s"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "compute_attribution_completeness",
-        "derive_credited_intervals",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "materialize_credited_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 285,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:d2ac34046f0b81beeea7ef941a4341da0a258d354763341e2b28c270cabf4769",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×sessionGroupingPolicy=ross15s",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "sessionGroupingPolicy",
-      "alternate": {
-        "label": "ross15s",
-        "value": "ross_15s"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "compute_attribution_completeness",
-        "derive_credited_intervals",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "materialize_credited_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 283,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:53bd927e386dff18b6424e7dedf35a749285b4e4abf1ad842f1135d9a914000d",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×sessionGroupingPolicy=pengzhumedian",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "sessionGroupingPolicy",
-      "alternate": {
-        "label": "pengzhumedian",
-        "value": "peng_zhu_2020_participant_median"
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "compute_attribution_completeness",
-        "derive_credited_intervals",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "materialize_credited_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
-        "introducedCount": 195,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:38eecefbcbdb43d0e34e2f262d8faead7b8dc5db5960e4903e9f4aeb5ae07af7",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:13fa107c2344fe33bd58cda01f97771a932769fe57cf46d3b8140686deee6f01",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -4370,101 +2419,10 @@
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 196,
-        "maskedCount": 104,
-        "introducedDigest": "sha256:424a75271a2120b5867e51dcd0f4dbb70a116e6cb6172704beadc69b13922a60",
-        "maskedDigest": "sha256:5d449342de0ec2309798b2e0b978c2dcbe14eb6a83a4aa5b946bdf6eb7609c87"
-      }
-    },
-    {
-      "caseId": "filter_file:support:filter-activate-used-package×longUsageDurationThresholds=empty",
-      "roleId": "filter_file",
-      "interventionId": "support:filter-activate-used-package",
-      "optionKey": "longUsageDurationThresholds",
-      "alternate": {
-        "label": "empty",
-        "value": []
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "compute_attribution_completeness",
-        "derive_credited_intervals",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "materialize_credited_rows",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_raw_dates",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 7,
-        "maskedCount": 7,
-        "introducedDigest": "sha256:f8bb9775cf85bc1d44fbf25690682226e6fbf656047343aa433d2d0af4459e47",
-        "maskedDigest": "sha256:8055a17247eaf8fc9a4a4dde658d7f63252d0fe4a98e5d4026a0d2d648a57355"
-      },
-      "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 14,
+        "maskedCount": 2,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:b3c91e51538701d7a637d7f2ebb9db1954e5071832075ab16922cba9db07af38"
+        "maskedDigest": "sha256:2be455c331fad0650ac0c93efe63016df60e7e2208b5df2957e99dbbcee2927b"
       }
     },
     {
@@ -4558,9 +2516,9 @@
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2441,
+        "maskedCount": 9,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:582ebb0f6d633c8568db741cce6a1d0c50f35ddf31cde975e661c11fe93786b0"
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -4606,38 +2564,15 @@
       ],
       "configAfterDataDeactivatedSteps": [],
       "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
         "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
         "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
         "build_activity_witness_indexes",
-        "build_participant_day_coverage",
         "classify_episode_durations",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
         "index_raw_dates",
-        "join_app_codebook",
         "mark_app_policy_matches",
         "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
         "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
         "segment_concurrent_usage",
-        "summarize_daily_apps",
         "suppress_excluded_timing",
         "synthesize_placeholder_rows"
       ],
@@ -4647,35 +2582,37 @@
         "masked": []
       },
       "dataConditioning": {
-        "introduced": [
-          "attribute_person.rowMembershipDigest",
-          "attribute_person.rowOrderDigest",
-          "categorize_apps.rowMembershipDigest",
-          "categorize_apps.rowOrderDigest",
-          "day_coverage.rowMembershipDigest",
-          "day_coverage.rowOrderDigest",
-          "episode_annotations.rowMembershipDigest",
-          "episode_annotations.rowOrderDigest",
-          "interval_cleaning.rowMembershipDigest",
-          "interval_cleaning.rowOrderDigest",
-          "observation_window.rowMembershipDigest",
-          "observation_window.rowOrderDigest",
-          "reconstruct_episodes.rowMembershipDigest",
-          "reconstruct_episodes.rowOrderDigest"
-        ],
-        "masked": []
+        "introduced": [],
+        "masked": [
+          "attribute_person.classificationDigest",
+          "attribute_person.temporalStateDigest",
+          "categorize_apps.classificationDigest",
+          "categorize_apps.temporalStateDigest",
+          "day_coverage.classificationDigest",
+          "day_coverage.temporalStateDigest",
+          "effective_usage.payloadDigest",
+          "episode_annotations.classificationDigest",
+          "episode_annotations.temporalStateDigest",
+          "interval_cleaning.classificationDigest",
+          "interval_cleaning.temporalStateDigest",
+          "observation_window.classificationDigest",
+          "observation_window.temporalStateDigest",
+          "outputs.payloadDigest",
+          "reconstruct_episodes.classificationDigest",
+          "reconstruct_episodes.temporalStateDigest"
+        ]
       },
       "configCellConditioning": {
-        "introducedCount": 1132,
-        "maskedCount": 916,
-        "introducedDigest": "sha256:c1fff58b2e411a3ee3f7ad5c7a3e1660a0a446d3123ef69abb0ef0502342f4ac",
-        "maskedDigest": "sha256:f0b1d5c6c542ac8899be2991c3d7c8c383417e75f25d03c5b13aee2cc8b4b58d"
+        "introducedCount": 1,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:6b5bc5c33ec1c5cfd83aa74ee3f2b32fba81e6730915bdbbdeb2ed31fbab65ef",
+        "maskedDigest": "sha256:6972c4208f9db7d7f33700c07a5afd42b7876e22126caff95a0df1f1f0761035"
       },
       "dataCellConditioning": {
-        "introducedCount": 3601,
-        "maskedCount": 1573,
-        "introducedDigest": "sha256:51cf9c33fbd5523805142adec84db89c8272b33d74381f87bebac7ade6e5207c",
-        "maskedDigest": "sha256:ab1100cdd8b62f735dbfb09041e5edd55afb50cece59a5e52841acf08a959b5a"
+        "introducedCount": 0,
+        "maskedCount": 9,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:6c1c906eb9a35751dceb1cbdb54550bc8e97b81de435bb3f5f58676fab426420"
       }
     },
     {
@@ -4770,16 +2707,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 835,
-        "maskedCount": 840,
-        "introducedDigest": "sha256:7ff7d78242f276f592218360f6f7379561165433ce2c7814a07c823a4fb6266d",
-        "maskedDigest": "sha256:d56b6a3759b58c20f1758abb5837fc1752551b7437d81a19e968f92f394dc635"
+        "introducedCount": 2,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:4c1fa4e7838109662e1cc53b57bc9cdfd49c917d85778c8e4b5451e1ea1c422e",
+        "maskedDigest": "sha256:93340fcadbd587723f34e8f816698e51be4db386976d6e13204ffb0dd695d71b"
       },
       "dataCellConditioning": {
-        "introducedCount": 959,
-        "maskedCount": 1500,
-        "introducedDigest": "sha256:70be3c258b3c165183145a263fa10f7e7018cc821fd44179efefd63728c42956",
-        "maskedDigest": "sha256:e8243a2275ac60f9354f441025029cafb4cb57d14a2c542f8c91a363ad492850"
+        "introducedCount": 3,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:85ccd2832e0bdb12e32e358a504006abc100b13e90dcdcf0b02020b1d4e79a08",
+        "maskedDigest": "sha256:a0cdc07653e0a7eea271346d807f945da949f94c31362ad87dafd824d4f5b5c9"
       }
     },
     {
@@ -4861,14 +2798,14 @@
       "configCellConditioning": {
         "introducedCount": 2,
         "maskedCount": 4,
-        "introducedDigest": "sha256:af9dfd7c7aea6a2e71a6fec3235888a9f94c53f28331502ac0dd5d3cd5cb6608",
-        "maskedDigest": "sha256:a75d71cc416a4dd287b586bac80dd9694be51e388fd6f497d0be9c14b2228a74"
+        "introducedDigest": "sha256:bd5a9125f54b1ef6979ff7d26042393315172e09c247ffc0a0a66644c521d0a9",
+        "maskedDigest": "sha256:60621c24a1e5a09ad35cc51b2a59d0923c63e9a8b15f0ef2b80d769510b5294a"
       },
       "dataCellConditioning": {
         "introducedCount": 3,
         "maskedCount": 3,
-        "introducedDigest": "sha256:987006650246d5493fd08947205ebe0129983571a542ed6116b7077c508aea6e",
-        "maskedDigest": "sha256:ee12ce189e758adc5ef5cceb0e6a7752c9823e76b41afa61d9089a4bf8e2f180"
+        "introducedDigest": "sha256:ee12ce189e758adc5ef5cceb0e6a7752c9823e76b41afa61d9089a4bf8e2f180",
+        "maskedDigest": "sha256:d38c25d17b3b83e5ecde1f8f19f053e44afb9489f597a235c5f6e5dabf84b6cb"
       }
     },
     {
@@ -4985,16 +2922,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 542,
-        "maskedCount": 525,
-        "introducedDigest": "sha256:d369ce35ece002a8423b711f8a433675a83a7f797191f342a2bb7ecbafe97d24",
-        "maskedDigest": "sha256:3363a22ff413ac37fa15e56ffa944bea38aed586c1219004339bdcae013bea1e"
+        "introducedCount": 0,
+        "maskedCount": 3,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:fdb59cba5b7789f4b1866f936afd3fbd38190caa949e77443752e8245d73ddd9"
       },
       "dataCellConditioning": {
-        "introducedCount": 723,
-        "maskedCount": 596,
-        "introducedDigest": "sha256:18e0c1ed7885483a46fffb5d2368ba270c158c40224d9b3776cb8cbd7ad29d5a",
-        "maskedDigest": "sha256:4c52afcab21a35ebafbd1713f4c6d171b1048d14d8948d7190d67d1fa6a0e2da"
+        "introducedCount": 4,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:39529193c49aca3d609450a7dfcac75166446effd866cdba08d1109ab83b34d8",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     },
     {
@@ -5061,15 +2998,15 @@
       },
       "configCellConditioning": {
         "introducedCount": 2,
-        "maskedCount": 22,
-        "introducedDigest": "sha256:bd5a9125f54b1ef6979ff7d26042393315172e09c247ffc0a0a66644c521d0a9",
-        "maskedDigest": "sha256:5310037d8f68bcf622818ca499bd10d3fed0388851a562f718051c6afef71721"
+        "maskedCount": 4,
+        "introducedDigest": "sha256:33bb9593440f872a28c8815e622119fec0030196d0ba9528b502209593c9d4ca",
+        "maskedDigest": "sha256:16e9a8e21b25281ae799dd123dab51d1f107ca9e133e0ffe78c47a9e68ef95b2"
       },
       "dataCellConditioning": {
-        "introducedCount": 14,
-        "maskedCount": 14,
-        "introducedDigest": "sha256:2808940346d138f00eeca306a5ed098ceee998a189715d8fd2eac99e2d001538",
-        "maskedDigest": "sha256:768ee2b5053d5ecbc09c296dd4de4d36fc8979ae72488c98fec069d63bc28b1a"
+        "introducedCount": 5,
+        "maskedCount": 5,
+        "introducedDigest": "sha256:4147695ce7bdde8fba36c220d5f0cc5010eee1c31e253f77f620b68734ee2d40",
+        "maskedDigest": "sha256:49b2322399ecdff5f8178e5f88b5aa64db6d38e4b224a8a55ae620f771d8673e"
       }
     },
     {
@@ -5141,9 +3078,9 @@
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 2423,
+        "maskedCount": 4,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:f08b546179ada39d4ea0490bf1e96a18523dbd5788d143387dbaca78f5d816e5"
+        "maskedDigest": "sha256:118b773ed73dcd1cf053b243153e17fbe44f2ee81efaaa78ddcd75316be352ff"
       }
     },
     {
@@ -5208,16 +3145,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 410,
-        "maskedCount": 451,
-        "introducedDigest": "sha256:0ac4d4e72e082aea19164904873164ab06a97f793c9c5adc2532b95f1ee43732",
-        "maskedDigest": "sha256:152b9ce154416ddc4f66c26d67e8eda487e213dd72ab5cc82555118dbefa91b6"
+        "introducedCount": 1,
+        "maskedCount": 2,
+        "introducedDigest": "sha256:4d53ac820ed76f4560f817246391d4e5a906a56f74813904f2706bb2eaa5037f",
+        "maskedDigest": "sha256:bffeb523d64116b9ff2e0797d86ef5c1ba323eaf77a0041c12e2e8b619bb6df1"
       },
       "dataCellConditioning": {
-        "introducedCount": 895,
-        "maskedCount": 2071,
-        "introducedDigest": "sha256:453991365d5f5803103c2a50aeaa54aee753a3743ec4e11e009b5fd6f553988e",
-        "maskedDigest": "sha256:079495cb67b27ad91e68a5149d5581ec917f6e96693f1d3fa3e648d8399feac6"
+        "introducedCount": 1,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:35f0a2ec290e3debd06c5b13c39b7004f2857942a2d687f08daad1b13a39191f",
+        "maskedDigest": "sha256:118b773ed73dcd1cf053b243153e17fbe44f2ee81efaaa78ddcd75316be352ff"
       }
     },
     {
@@ -5282,16 +3219,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 410,
-        "maskedCount": 451,
-        "introducedDigest": "sha256:0ac4d4e72e082aea19164904873164ab06a97f793c9c5adc2532b95f1ee43732",
-        "maskedDigest": "sha256:152b9ce154416ddc4f66c26d67e8eda487e213dd72ab5cc82555118dbefa91b6"
+        "introducedCount": 1,
+        "maskedCount": 2,
+        "introducedDigest": "sha256:4d53ac820ed76f4560f817246391d4e5a906a56f74813904f2706bb2eaa5037f",
+        "maskedDigest": "sha256:bffeb523d64116b9ff2e0797d86ef5c1ba323eaf77a0041c12e2e8b619bb6df1"
       },
       "dataCellConditioning": {
-        "introducedCount": 895,
-        "maskedCount": 2071,
-        "introducedDigest": "sha256:453991365d5f5803103c2a50aeaa54aee753a3743ec4e11e009b5fd6f553988e",
-        "maskedDigest": "sha256:079495cb67b27ad91e68a5149d5581ec917f6e96693f1d3fa3e648d8399feac6"
+        "introducedCount": 1,
+        "maskedCount": 4,
+        "introducedDigest": "sha256:35f0a2ec290e3debd06c5b13c39b7004f2857942a2d687f08daad1b13a39191f",
+        "maskedDigest": "sha256:118b773ed73dcd1cf053b243153e17fbe44f2ee81efaaa78ddcd75316be352ff"
       }
     },
     {
@@ -5356,18 +3293,18 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 589,
-        "maskedCount": 590,
-        "introducedDigest": "sha256:2c97a15909fb1f290a47626605a4d13a263390bc4fc74df26da6764d96ed6940",
-        "maskedDigest": "sha256:5ff38f7e060cb59c43844a71c08619eb5dab51bcfc27a21c0419e7d15dd6ffc2"
+        "introducedCount": 0,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 658,
-        "maskedCount": 623,
-        "introducedDigest": "sha256:84037855839d14ce954a07414e6c23ede76455b6ded3b986ac565ab2bfda171d",
-        "maskedDigest": "sha256:a24a3a1256d85b62ab567990577d2d8adf54f9bbe044a110093765086822c4eb"
+        "introducedCount": 1,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:bf9855409c23b0bdff0aa45a16750aa6801b1a8cba81d77b8d7a97f14619d625",
+        "maskedDigest": "sha256:c235e0e0d25446d7fc2631443425e47ac52810d8e319448fbe7b7a9889c8daeb"
       }
     }
   ],
-  "caseSetDigest": "sha256:a59eb7d07206d2b1b33865c2d5483045d5840b4d1dfb3a0da7a72607d6c324d7"
+  "caseSetDigest": "sha256:c1ee4536db50e44a374e9cb783330f8eefb5f43a6271b88f4e0735d15880ff83"
 }

@@ -1,5 +1,6 @@
 use crate::pipeline_v2::support::AppFilterRules;
 use crate::pipeline_v2::{
+    TimelineKey, phone_timeline, phone_timeline_key,
     ACTIVITY_PAUSED, ACTIVITY_RESUMED, ACTIVITY_STOPPED, AHashMap, AHashSet,
     ANDROID_PSEUDO_PACKAGE, APP_USAGE, Arc, BTreeMap, BTreeSet, CheckpointHasher,
     DRAXLER_INACTIVITY_NS, END_OF_USAGE_MISSING, EpisodeCloseReason, EpisodeReconstructionStrategy,
@@ -561,8 +562,11 @@ pub(crate) fn decode_matcher_payload(bytes: &[u8]) -> Result<MatcherOutput, Stri
 ///
 /// So the participant boundary is enforced here, once, rather than in each
 /// rule: every rule already answers correctly for a single-participant stream,
-/// and that is exactly what each gets. A single-participant input takes the
-/// unpartitioned path untouched, which is why the goldens do not move.
+/// and that is exactly what each gets. The stream is one phone's timeline
+/// ([`phone_timeline`]): study, participant and enrolled device, a device-less
+/// row joining its participant's only device, so a participant with two phones
+/// gets two streams (`an_episode_never_closes_on_another_devices_event`).
+/// A single-stream input takes the unpartitioned path untouched.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn match_app_episodes_with_strategy(
     input: &MatcherInput,
@@ -658,10 +662,14 @@ pub(crate) fn match_app_episodes_with_strategy(
         materialized_opener_type_counts: BTreeMap::new(),
     };
 
-    let mut order: Vec<&str> = Vec::new();
-    let mut groups: AHashMap<&str, Vec<usize>> = AHashMap::new();
+    // One phone's stream: its timeline (study, participant, device; a
+    // device-less row joins its participant's only phone). A resume on one
+    // phone never closes on another phone's pause, even for one participant;
+    // exports without the device column have one stream per participant.
+    let mut order: Vec<(&str, &str, &str)> = Vec::new();
+    let mut groups: AHashMap<(&str, &str, &str), Vec<usize>> = AHashMap::new();
     for (index, row) in rows.iter().enumerate() {
-        let participant = row.participant_id.as_str();
+        let participant = phone_timeline(row);
         groups
             .entry(participant)
             .or_insert_with(|| {
@@ -689,7 +697,7 @@ pub(crate) fn match_app_episodes_with_strategy(
 
     let mut merged = MergedMatcherOutput::default();
     for participant in order {
-        let indices = &groups[participant];
+        let indices = &groups[&participant];
         let sub_input = MatcherInput {
             app_codes: gather(&input.app_codes, indices),
             timestamps: gather(&input.timestamps, indices),
@@ -1984,22 +1992,23 @@ pub(crate) fn segment_concurrent_usage(
     if !model_concurrent_usage && background_apps.is_empty() {
         return Ok(order_app_episodes(rows));
     }
-    // Concurrency is a within-participant construct. One global sweep would
-    // let an interval for participant B demote participant A to the secondary
-    // layer, leaking state across participants.
-    let mut app_usage_indices_by_participant = BTreeMap::<SharedString, Vec<usize>>::new();
+    // Concurrency is a within-phone construct: two apps in the foreground of
+    // one phone's timeline. One global sweep would let another participant's,
+    // another study's or another phone's interval demote this one to the
+    // secondary layer.
+    let mut app_usage_indices_by_timeline = BTreeMap::<TimelineKey, Vec<usize>>::new();
     for (index, row) in rows.iter().enumerate() {
         if row.interaction_type == APP_USAGE
             && !filtered_packages.contains(row.app_package_name.as_str())
         {
-            app_usage_indices_by_participant
-                .entry(row.participant_id.clone())
+            app_usage_indices_by_timeline
+                .entry(phone_timeline_key(row))
                 .or_default()
                 .push(index);
         }
     }
     let mut layered = Vec::new();
-    for app_usage_indices in app_usage_indices_by_participant.values() {
+    for app_usage_indices in app_usage_indices_by_timeline.values() {
         let starts = app_usage_indices
             .iter()
             .map(|&index| rows[index].start_timestamp_ns.unwrap_or(0))

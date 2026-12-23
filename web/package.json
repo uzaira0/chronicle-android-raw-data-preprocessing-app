@@ -123,6 +123,9 @@
     "@stryker-mutator/core": {
       "minimatch": "^11.0.1"
     },
+    "@stryker-mutator/instrumenter": {
+      "semver": "^7.8.6"
+    },
     "@sentry/bundler-plugins": {
       "glob": "^14.0.3"
     }

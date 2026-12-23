@@ -25,7 +25,7 @@
         "process_screen_usage": true,
         "screen_session_construction_strategy": "chronicle_screen_interactive_v1"
       },
-      "result_digest": "sha256:898912712a7fe57a486afabc0d5e5b18cc2f5dc5fc6cd529848eeffae897b3b6"
+      "result_digest": "sha256:bde1c52dc0d99614b8e705424862bc5dd5510bb238eaf181b23913e9e5717bb2"
     },
     {
       "fixture_id": "reconstruction.session-gap-strict-45s.v1",
@@ -39,7 +39,7 @@
         "session_gap_basis": "previous_episode_stop_v1",
         "session_boundary_scope": "participant_v1"
       },
-      "result_digest": "sha256:e27b5d0aa84aa3b3702db8a62dd654e00c842e1071ceaf2f7b9da902aee1ace8"
+      "result_digest": "sha256:342e5d6a1ee310a270b7e6d395c780cf4c3ddaf1e1d91e08f7640ba2346d688d"
     },
     {
       "fixture_id": "extension.session-gap-strict-lt5s.v1",
@@ -49,7 +49,7 @@
         "session_gap_basis": "previous_episode_stop_v1",
         "session_boundary_scope": "participant_v1"
       },
-      "result_digest": "sha256:c985ccf4ff25a962275b58295a94fdb5bf2b5384745c7c8053a169b0a2701261"
+      "result_digest": "sha256:836c858495c82842e0f6ef100fe71ba56fbe7eb2ae7f6d05698430b475330a4b"
     },
     {
       "fixture_id": "reconstruction.minimum-foreground-strict-gt5s.v1",
@@ -59,7 +59,7 @@
         "minimum_duration_comparator": "inclusive_le",
         "minimum_duration_disposition": "drop_row"
       },
-      "result_digest": "sha256:7552b4e6311fc39312dce3a81a0c6be034ed12c0fee700b2d12e68eb310fd3e0"
+      "result_digest": "sha256:f801d344a7d1862fd02a5bf536c183bc1ee9616de0193e03cfb62843a356237d"
     },
     {
       "fixture_id": "reconstruction.foreground-background-pair.v1",
@@ -106,7 +106,7 @@
         "minimum_duration_comparator": "strict_lt",
         "minimum_duration_disposition": "drop_row"
       },
-      "result_digest": "sha256:994e704a3dacb2afd5018d0b584c036df8264b6bdce0a0520d282284bd5cf312"
+      "result_digest": "sha256:19e222158c723f90cacadfbed20282e239a602597e276b79ef3606219eab9393"
     },
     {
       "fixture_id": "quality.maximum-duration-strict-gt-6h.v1",
@@ -117,7 +117,7 @@
         "maximum_duration_threshold_source": "fixed_parameter",
         "maximum_duration_threshold_ns": "21600000000000"
       },
-      "result_digest": "sha256:b9786c77ae0b767c1ea0d594ad045a05174137aa17d7afc037a33fb26560fdbf"
+      "result_digest": "sha256:e3904d749cd8e62d2e601a891ec591b6437ab71b13f88c5f4b294ca48c8d46fe"
     },
     {
       "fixture_id": "quality.zero-duration-exact-cleanup.v1",
@@ -154,7 +154,7 @@
       "browser_contract_bindings": {
         "enable_aggregates": true
       },
-      "result_digest": "sha256:f02cf37c2124988be0d263b57b1bb00d242c269569485a171537900ea05960c1"
+      "result_digest": "sha256:c095edfd8b34bc006ddf45bfa56ad9021f80e7a907d8012d6671b9900e33e26a"
     },
     {
       "fixture_id": "extension.behapp-half-open-1s.v1",
@@ -162,7 +162,7 @@
       "browser_contract_bindings": {
         "interval_expansion_method": "behapp_start_anchored_half_open_1s_v1"
       },
-      "result_digest": "sha256:ef15464bb9b4d80de6607cc9389ae79bc5d0ba18860972d7187271536043a235"
+      "result_digest": "sha256:b241f57503a65302b085f72c329d1e5b8bd25edd218cefa573521ae9c482a381"
     },
     {
       "fixture_id": "extension.application-label-exclusion.v1",
@@ -200,7 +200,7 @@
         "screen_gating_rule": "strict_visual_only",
         "auto_lock_bridge_seconds": 0
       },
-      "result_digest": "sha256:17677071177a65f792f5833a054fe1a887c1a2c06030dcd9253556ca4102d077"
+      "result_digest": "sha256:7ba205e5e9ce4ad9105b61ff31c2a7f7c7d407d38104c94e905da5ec4091a115"
     },
     {
       "fixture_id": "extension.unlock-to-lock-boundaries.v1",
@@ -216,7 +216,7 @@
         "process_screen_usage": true,
         "screen_session_construction_strategy": "unlock_to_lock_v1"
       },
-      "result_digest": "sha256:f17268691dc7feb4ab09d06f8d54f1695d3fce2f691346c2968e933c41512ba3"
+      "result_digest": "sha256:3c87c01151e602661be326370b7bfe67d9fc416735af821b534d9dcd349cef30"
     },
     {
       "fixture_id": "extension.unlock-to-off-or-lock-boundaries.v1",
@@ -232,7 +232,7 @@
         "process_screen_usage": true,
         "screen_session_construction_strategy": "unlock_to_off_or_lock_v1"
       },
-      "result_digest": "sha256:01826e75d754ea29e590f3297c01dbf061c6921f6a767ae036c893c0728baa0c"
+      "result_digest": "sha256:90e57e09ed68a0768516071c5d7fffaa9343e4b6f7cd7e0ee4aad6213b0ad026"
     },
     {
       "fixture_id": "extension.drop-out-of-source-order-events.v1",
@@ -248,7 +248,7 @@
       "browser_contract_bindings": {
         "screen_session_classification_policy": "phone_check_inclusive_15s"
       },
-      "result_digest": "sha256:443937fc1378896d4b1b9092f985415ea9f907fb5fafb4d27da8054ac1b880a0"
+      "result_digest": "sha256:6acce54750ba4421dffba0f4d8dc86d04a2c3d530bd179396f90e485994f363f"
     },
     {
       "fixture_id": "extension.screen-session-null-app-15s.v1",
@@ -260,7 +260,7 @@
       "browser_contract_bindings": {
         "screen_session_classification_policy": "null_no_app_strict_gt15s_vs_app"
       },
-      "result_digest": "sha256:f22d9b928da421ee76ed3cf067d9f1002dad7e4577d1649b9b28b1633a6a64af"
+      "result_digest": "sha256:4fb728f3c0d5dee0c3c4e6aa13d93d736cbad894d6b8fffdbc4333ec5232c25b"
     },
     {
       "fixture_id": "extension.screen-session-cap-60m.v1",
@@ -269,7 +269,7 @@
         "screen_session_maximum_duration_minutes": 60,
         "screen_session_maximum_duration_disposition": "truncate"
       },
-      "result_digest": "sha256:f34dce65e4758102716da9dc14bb3f48856295371c692dab50c792e84c301e15"
+      "result_digest": "sha256:806cc69ea503a4387e0b5ef68201bee6bb2be73b4deb5f654d84fa1126816ec4"
     },
     {
       "fixture_id": "extension.locked-screen-audio-exclusion.v1",
@@ -277,7 +277,7 @@
       "browser_contract_bindings": {
         "locked_screen_audio_disposition": "exclude_from_phone_and_app_sessions"
       },
-      "result_digest": "sha256:7457b09466d0a0928b6adca1c40e42a78f2ffdda1de07868cfa5dd7b140ead07"
+      "result_digest": "sha256:3ba70e77fd0d665e9ab1d55de748d9f5ab24309befcf4dcfdbcbe215bac2347a"
     },
     {
       "fixture_id": "extension.exclude-participant-screen-interval-strict-gt-10h.v1",
@@ -286,7 +286,7 @@
         "screen_session_maximum_duration_minutes": 600,
         "screen_session_maximum_duration_disposition": "exclude_participant"
       },
-      "result_digest": "sha256:deb0765faa4ff7182e0eeb6b8591f95519f4eb5286256a9659087dedb8a49598"
+      "result_digest": "sha256:9d6d5aedaa6eab6e21986fad1a0e2268d0fdb62c332103c04b527813848d2e28"
     },
     {
       "fixture_id": "output-schema.phone-app-session-tuple.v1",
@@ -364,7 +364,7 @@
           "source_output_position": 2
         }
       ],
-      "result_digest": "sha256:b5c42281e7dfefc1ce2bd96e16477a856de576403b9e14443d372cbdea64dca6"
+      "result_digest": "sha256:6fe638b0c819eb1f144b41485341ed50c2a3fccdfa0e4a4b71183c6cfaac4923"
     }
   ]
 }

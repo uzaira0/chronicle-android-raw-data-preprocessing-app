@@ -35,6 +35,10 @@ export type CleaningCounts = {
   culverhouseFlaggedDays: number;
   screenSessionsCapped: number;
   screenDurationExcludedParticipants: number;
+  producerReceiptConflicts: number;
+  uncertainRereadRowsKept: number;
+  producerReceiptConflictPairs: ReceiptConflictPair[];
+  deviceLessRowsApart: number;
 };
 
 export type ConcurrentSubintervalFloorReceipt = {
@@ -175,7 +179,7 @@ export type MaximumDurationReceipt = {
   excludedLineageDigest: string;
 };
 
-export type MaximumDurationRefusalReason = "request_shape_invalid" | "threshold_malformed" | "policy_incompatible_with_reconstruction_strategy" | "adaptive_maximum_threshold_provider_unavailable" | "legacy_threshold_nonpositive" | "legacy_threshold_not_integer_ns" | "legacy_threshold_overflow" | "legacy_threshold_binary64_mapping_mismatch" | "legacy_threshold_canonicalization_mismatch" | "raw_duration_unrepresentable" | "effective_endpoint_unrepresentable" | "duplicate_timestamp_adjustment_unrepresentable";
+export type MaximumDurationRefusalReason = "request_shape_invalid" | "threshold_malformed" | "policy_incompatible_with_reconstruction_strategy" | "adaptive_maximum_threshold_provider_unavailable" | "legacy_threshold_nonpositive" | "legacy_threshold_not_integer_ns" | "legacy_threshold_overflow" | "legacy_threshold_binary64_mapping_mismatch" | "legacy_threshold_canonicalization_mismatch" | "raw_duration_unrepresentable" | "effective_endpoint_unrepresentable";
 
 export type MaximumDurationRelation = "baseline_native" | "baseline_equivalent" | "controlled_derivative" | "refused";
 
@@ -291,6 +295,11 @@ export type RawFileInspection = {
   unrecognizedInteractionTypes: string[];
   screenStartEventCount: number;
   warnings: string[];
+};
+
+export type ReceiptConflictPair = {
+  firstDataRow: number;
+  secondDataRow: number;
 };
 
 export type ReviewRuntimeManifest = {
@@ -807,6 +816,38 @@ export const RUNTIME_BOUNDARY_MODEL: BoundaryModel = {
         {
           "name": "screenDurationExcludedParticipants",
           "rustName": "screen_duration_excluded_participants",
+          "value": {
+            "kind": "integer"
+          }
+        },
+        {
+          "name": "producerReceiptConflicts",
+          "rustName": "producer_receipt_conflicts",
+          "value": {
+            "kind": "integer"
+          }
+        },
+        {
+          "name": "uncertainRereadRowsKept",
+          "rustName": "uncertain_reread_rows_kept",
+          "value": {
+            "kind": "integer"
+          }
+        },
+        {
+          "name": "producerReceiptConflictPairs",
+          "rustName": "producer_receipt_conflict_pairs",
+          "value": {
+            "items": {
+              "kind": "struct",
+              "name": "ReceiptConflictPair"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "name": "deviceLessRowsApart",
+          "rustName": "device_less_rows_apart",
           "value": {
             "kind": "integer"
           }
@@ -1682,8 +1723,7 @@ export const RUNTIME_BOUNDARY_MODEL: BoundaryModel = {
         "legacy_threshold_binary64_mapping_mismatch",
         "legacy_threshold_canonicalization_mismatch",
         "raw_duration_unrepresentable",
-        "effective_endpoint_unrepresentable",
-        "duplicate_timestamp_adjustment_unrepresentable"
+        "effective_endpoint_unrepresentable"
       ]
     },
     "MaximumDurationRelation": {
@@ -2377,6 +2417,25 @@ export const RUNTIME_BOUNDARY_MODEL: BoundaryModel = {
               "kind": "string"
             },
             "kind": "array"
+          }
+        }
+      ],
+      "kind": "struct"
+    },
+    "ReceiptConflictPair": {
+      "fields": [
+        {
+          "name": "firstDataRow",
+          "rustName": "first_data_row",
+          "value": {
+            "kind": "integer"
+          }
+        },
+        {
+          "name": "secondDataRow",
+          "rustName": "second_data_row",
+          "value": {
+            "kind": "integer"
           }
         }
       ],

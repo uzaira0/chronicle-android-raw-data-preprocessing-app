@@ -20,6 +20,8 @@ fn event(
 ) -> RawB05Event {
     RawB05Event {
         participant_id: Arc::new("P01".to_owned()),
+        study_id: Arc::default(),
+        timeline_device_id: Arc::default(),
         timestamp_ns: Some(timestamp_ms * 1_000_000),
         source_data_row,
         source_data_rows: vec![source_data_row],

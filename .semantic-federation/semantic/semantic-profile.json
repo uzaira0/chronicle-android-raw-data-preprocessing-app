@@ -74,7 +74,7 @@
       "path": "capability-bindings.json",
       "media_type": "application/json",
       "role": "binding-source",
-      "digest": "sha256:11454a369a279fdd1ba56042dc329fc44b0cc3bbcbe7e2a1f68ea3c6c3655150"
+      "digest": "sha256:99cd5d46a9698869fb0bec899c58f0a39656ce692473f23e664a252a7b0a1155"
     },
     {
       "path": "families/incremental-dataflow/contract.json",
@@ -86,7 +86,7 @@
       "path": "resources/chronicle.plan.json",
       "media_type": "application/json",
       "role": "binding-source",
-      "digest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4"
+      "digest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80"
     },
     {
       "path": "resources/runtime-authority.json",
@@ -98,13 +98,13 @@
       "path": "resources/chronicle-research-ontology.linkml.yaml",
       "media_type": "application/yaml",
       "role": "ontology",
-      "digest": "sha256:b20c8301e469ad5736effe3f7be35fd1a04990f10d58f1c1b282d09e50334f32"
+      "digest": "sha256:15f2f543522fabae38b08864f111b446ed6fe209fbc61afe5f1faebf20ad20dc"
     },
     {
       "path": "resources/chronicle-research-ontology.merged.shacl.ttl",
       "media_type": "text/turtle",
       "role": "shape",
-      "digest": "sha256:b7868e9d217690ec78fadb3db3022e65f4ab01bfe91680fa303c6c19bc815166"
+      "digest": "sha256:731166bbacb60c8d23df353a22bd9e80d8954dfce18d9b8572c9124540e3804f"
     },
     {
       "path": "resources/registered-queries.json",

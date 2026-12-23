@@ -8,14 +8,14 @@
   "sources": {
     "rust_workflow_contract": {
       "path": "rust/chronicle_chrono_kernel_wasm/src/workflow_contract.rs",
-      "digest": "sha256:5f22ae91f0786bb93196edc90bbc164d2491afbd81c4058b9b2caef1fa4c4a26",
+      "digest": "sha256:2c25e332d181c6f11759182a466bc89b14f066547771cc0b7411be8d65c0fcc2",
       "executable": false,
       "production_authority": true,
       "purpose": "declares the Rust query registry and dependency edges"
     },
     "structural_projection": {
       "path": "web/schema/chronicle-workflow.yaml",
-      "digest": "sha256:4cea54c6606e148daa218ee83a32c19482dcd9c4c992534a98b5359a1c023ec3",
+      "digest": "sha256:486e345de00f45845c9309c628cc9b86696522111f486a061cef22a939471a65",
       "executable": false
     },
     "rust_migration_base": {
@@ -49,7 +49,7 @@
         "rust/chronicle_chrono_kernel_wasm/src/pipeline_v2_incremental.rs",
         "rust/chronicle_chrono_kernel_wasm/src/workflow_contract.rs"
       ],
-      "digest": "sha256:e1b44544695fce4ef884349f115b296fe9934bd17771fbdf478bf463b148e2d2",
+      "digest": "sha256:9bf005c4943862a0bcb48553d973ef273f023a89cee7832495595114a4c2cc9f",
       "coverage": "active-query-registry-plus-fused-cold-test-oracle"
     },
     "rust_product_runtime": {
@@ -60,7 +60,7 @@
         "rust/chronicle_preprocessing_runtime_wasm/src/execution/state.rs",
         "rust/chronicle_preprocessing_runtime_wasm/src/lib.rs"
       ],
-      "digest": "sha256:65b269aecca3e28444a62a26df8cc98b361e448b8d7aad3d5199e4fe9de19470",
+      "digest": "sha256:cbfb0560e0db11348f9a2281c2f8878aa0a20150af6bfcb79f8f2054e9dbb031",
       "coverage": "production-worker-authority"
     }
   },
@@ -420,7 +420,7 @@
   "runtime_authority_surface_count": 24,
   "dependency_certificate": {
     "path": ".semantic-federation/proofs/dependency-certificate.json",
-    "digest": "sha256:4ee38ad3c4b26e85b14042830a3d3fd910829cbe7a45954f739f43a1aafd699b",
+    "digest": "sha256:7fca73d9bd46dafac96103b9b752f1e9d1a8fe1bb3edfb16bd17f60e7004c78e",
     "fallback": "full-logical-recompute"
   },
   "resolved_baseline_findings": [

@@ -457,9 +457,13 @@ async function refreshDependencyEvidence() {
         }
       }
     }
+    // wasm-pack links into Cargo's target directory, which CARGO_TARGET_DIR
+    // moves (a worktree sharing the canonical checkout's build target).
     const linkedBootstrapWasm = path.join(
-      runtimeCrate,
-      "target/wasm32-unknown-unknown/release/chronicle_preprocessing_runtime_wasm.wasm",
+      process.env.CARGO_TARGET_DIR
+        ? path.resolve(repositoryRoot, process.env.CARGO_TARGET_DIR)
+        : path.join(runtimeCrate, "target"),
+      "wasm32-unknown-unknown/release/chronicle_preprocessing_runtime_wasm.wasm",
     );
     for (const campaign of rerunCampaigns) {
       if (!existsSync(linkedBootstrapWasm)) {

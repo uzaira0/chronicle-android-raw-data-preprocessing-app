@@ -65,11 +65,20 @@ Current desktop-compatible output uses different string formats for different
 screen columns:
 
 - `event_timestamp`: `YYYY-MM-DD HH:MM:SS-06:00`
-- `start_timestamp` / `stop_timestamp`: `YYYY-MM-DD HH:MM:SS.000000-06:00`
-- `screen_usage_last_activity_timestamp`: `YYYY-MM-DDTHH:MM:SS.000000-0600`
+- `start_timestamp` / `stop_timestamp`: `YYYY-MM-DD HH:MM:SS.ffffff-06:00`
+- `screen_usage_last_activity_timestamp`: `YYYY-MM-DDTHH:MM:SS.ffffff-0600`
 
 This is now mirrored intentionally for parity, but it is not a particularly clean
 contract.
+
+Every written timestamp keeps the fraction of a second the phone captured
+(7 Dec 2026). `event_timestamp` and the app columns `start_timestamp` /
+`stop_timestamp` (`MM-DD-YYYY HH:MM:SS`) add `.fff`, `.ffffff` or `.fffffffff`,
+the fewest digits that keep the fraction exact, and nothing for a whole
+second. The screen columns always print six digits, nine when the instant has
+sub-microsecond digits. The app session columns carry no offset except inside
+the hour a clock change repeats, where they add the offset (`-03:00`) because
+the wall time alone names two instants.
 
 ### Numeric serialization follows desktop string conventions, not a normalized schema
 

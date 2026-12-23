@@ -907,7 +907,7 @@ function applyExistingAggregateConformance(assertions, profiles) {
   ]);
   const expectedDigests = new Map([
     ["aggregate.daily-event-count-and-window.v1", "sha256:4dfc6eb5417f502f55d62f3e26fda83f1a2a7f3abee31e2f66cf61126785498b"],
-    ["aggregate.daily-screen-time-sum.v1", "sha256:f02cf37c2124988be0d263b57b1bb00d242c269569485a171537900ea05960c1"],
+    ["aggregate.daily-screen-time-sum.v1", "sha256:c095edfd8b34bc006ddf45bfa56ad9021f80e7a907d8012d6671b9900e33e26a"],
   ]);
   for (const [fixtureId, digest] of expectedDigests) {
     const fixture = fixtures.get(fixtureId);
@@ -1022,7 +1022,7 @@ function applyPublishedSessionOutputSchemaConformance(assertions, profiles) {
       source_value_sha256: "0e66606d1f0c548673276a83652d1c77fa65243556e057019315075463a7eb7b",
       source_clause_text: "User-ID", method_parameter_key: "phone_session_output_field.user_id", method_value_json: "\"User-ID\"",
       method_target_layer: "device_session", chronicle_output_kind: "screen-csv", chronicle_output_column: "participant_id", source_output_position: 0,
-      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:b5c42281e7dfefc1ce2bd96e16477a856de576403b9e14443d372cbdea64dca6",
+      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:6fe638b0c819eb1f144b41485341ed50c2a3fccdfa0e4a4b71183c6cfaac4923",
       contract_bindings: [{ contract_slot: "process_screen_usage", contract_value_json: "true" }],
     }],
     ["method-setting-c3673c2db80ff230a7368f0f", {
@@ -1030,7 +1030,7 @@ function applyPublishedSessionOutputSchemaConformance(assertions, profiles) {
       source_value_sha256: "0e66606d1f0c548673276a83652d1c77fa65243556e057019315075463a7eb7b",
       source_clause_text: "stop-time", method_parameter_key: "phone_session_output_field.stop_time", method_value_json: "\"stop-time\"",
       method_target_layer: "device_session", chronicle_output_kind: "screen-csv", chronicle_output_column: "stop_timestamp", source_output_position: 2,
-      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:b5c42281e7dfefc1ce2bd96e16477a856de576403b9e14443d372cbdea64dca6",
+      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:6fe638b0c819eb1f144b41485341ed50c2a3fccdfa0e4a4b71183c6cfaac4923",
       contract_bindings: [{ contract_slot: "process_screen_usage", contract_value_json: "true" }],
     }],
     ["method-setting-fb1c5e5a511cefee50e4e5b6", {
@@ -1038,7 +1038,7 @@ function applyPublishedSessionOutputSchemaConformance(assertions, profiles) {
       source_value_sha256: "0e66606d1f0c548673276a83652d1c77fa65243556e057019315075463a7eb7b",
       source_clause_text: "start-time", method_parameter_key: "phone_session_output_field.start_time", method_value_json: "\"start-time\"",
       method_target_layer: "device_session", chronicle_output_kind: "screen-csv", chronicle_output_column: "start_timestamp", source_output_position: 1,
-      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:b5c42281e7dfefc1ce2bd96e16477a856de576403b9e14443d372cbdea64dca6",
+      fixture_id: "output-schema.phone-session-tuple.v1", conformance_result_digest: "sha256:6fe638b0c819eb1f144b41485341ed50c2a3fccdfa0e4a4b71183c6cfaac4923",
       contract_bindings: [{ contract_slot: "process_screen_usage", contract_value_json: "true" }],
     }],
   ]);
@@ -1063,7 +1063,7 @@ function applyPublishedSessionOutputSchemaConformance(assertions, profiles) {
     .map((fixture) => [fixture.fixture_id, fixture]));
   for (const [fixtureId, slot, digest] of [
     ["output-schema.phone-app-session-tuple.v1", "process_app_usage", "sha256:3803f20b10ea9e2f6a7b45d13d2fa579ab8f1324023bfc16788ac1b61222f94e"],
-    ["output-schema.phone-session-tuple.v1", "process_screen_usage", "sha256:b5c42281e7dfefc1ce2bd96e16477a856de576403b9e14443d372cbdea64dca6"],
+    ["output-schema.phone-session-tuple.v1", "process_screen_usage", "sha256:6fe638b0c819eb1f144b41485341ed50c2a3fccdfa0e4a4b71183c6cfaac4923"],
   ]) {
     const fixture = fixtures.get(fixtureId);
     const fixtureRows = rows.filter((row) => row.fixture_id === fixtureId);

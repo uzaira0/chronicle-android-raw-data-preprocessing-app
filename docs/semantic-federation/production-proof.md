@@ -298,29 +298,23 @@ execution. The campaign performs 5,878 Rust/WASM executions and identifies
 non-additive and qualification-enabled interactions without collapsing
 multi-valued axes to booleans.
 
-The mixed artifact×configuration proof closes the next stale-result gap. It
-selects one empirically branch-activating intervention for each of the nine
-raw/support source roles from the six existing deterministic corpora, then
-crosses that role intervention with all 63 valid alternate configuration
-values across the 52 computational axes. All 567 role/value pairs execute in
-both orders—data then configuration and configuration then data—and both paths
-must equal an independent cold Rust/WASM target at every workflow checkpoint,
-output artifact, and canonical output cell. The nine process-recycled shards
-perform 4,556 executions, 3,402 warm/cold comparisons, and 1,134
-justified-execution comparisons (one per pair per transition order). They
-identify 212 pairs where context introduces or masks a
-checkpoint or cell effect. Those are the measured wide/narrow sections of the
-configuration–data funnel; they are retained as exact counterexamples rather
-than flattened into a binary dependency edge. One representative mutation per
-role does not by itself exhaust every record/field×configuration interaction;
-the per-field campaign described below narrows it to one activating
-intervention per supplied source column.
+The mixed artifact×configuration campaign selected one intervention for
+each of ten raw and support roles. It crossed those interventions with valid
+alternate values across 84 computational axes. For each of 1,234 role/value
+pairs, both transition orders had to match an independent cold Rust/WASM
+result at every workflow checkpoint, output artifact and canonical output
+cell. The ten shards performed 9,910 executions and 7,404 warm/cold
+comparisons. Context introduced or masked a checkpoint or cell effect in 317
+pairs. The [role ledger](../../web/src/lib/pipelineGraph/golden/family-expected/mixed-artifact-configuration-ledger.json)
+lists five raw variants separately because changing the raw source also
+requires changing the capability evidence. The campaign measures one
+representative mutation per role and leaves other interactions open.
 
 The artifact dependency tomography applies the same falsification protocol to
-source changes. It covers all eleven supplied raw columns, row
-addition/removal/duplication/reordering, one activated mutation for every
-support role, and byte-different representation controls. Across 34
-intervention kinds applied to all six synthetic corpora (204 cases and 816
+source changes. It covers the eleven baseline raw columns, five phone identity
+tests, row addition/removal/duplication/reordering, one activated mutation for every
+support role, and byte-different representation controls. Across 39
+intervention kinds applied to all six synthetic corpora (234 cases and 936
 Rust/WASM executions), every warm stage and output equals an independent cold
 target, every query observed to execute in a warm target is justified by
 plan-declared role ownership or a changed upstream checkpoint, and no query is
@@ -331,7 +325,7 @@ gap values and six calendar/DST joints; it also proved and fixed false coupling
 between row order, membership, and classification checkpoint components. See
 [the artifact dependency tomography proof](artifact-dependency-tomography.md).
 The two campaigns additionally compare canonical output cells on every warm
-and cold run. Digest-bound compressed sidecars retain 978,057 exact changed-cell
+and cold run. Digest-bound compressed sidecars retain 1,002,633 exact changed-cell
 addresses, yielding an empirical forward correspondence from each named
 raw/support mutation to affected CSV/JSON coordinates without turning large
 row/cell evidence into RDF or bloating the review ledger.
@@ -363,7 +357,7 @@ declared-transitive.
 
 `source-result-influence-arrow` makes those precision boundaries executable.
 Its protocol is now `chronicle-source-result-influence/v3` and it contains 1,376
-normalized witness rows in 79,802 bytes on the same fixture. The first
+normalized witness rows in 79,738 bytes on the same fixture. The first
 Cartesian prototype (measured on the development fixture during design) emitted
 240,540 rows and 13,759,858 bytes; normalization reduces the bridge by two
 orders of magnitude while preserving lossless joins into the source-coordinate,
@@ -438,11 +432,11 @@ made every raw column reach every downstream field; and the aggregate
 omitted the grouping keys that decide which rows and participants exist.
 
 `web/src/lib/pipelineGraph/golden/fieldMixedTomography.test.ts` then crosses
-each supplied source column with configuration. Twenty columns each get one
+26 supplied source columns with configuration. Each column gets one
 empirically branch-activating intervention crossed with every computational
 axis the field contract predicts can interact with that column plus a
-deterministic control sample of axes it predicts cannot — 869 predicted axis
-crossings, 65 control axes, and 1,962 Rust/WASM executions across twenty
+control sample of axes it predicts cannot. The campaign covered 2,121 axis
+crossings, 52 control axes and 4,468 Rust/WASM executions across 26
 process-recycled shards. Under every executed configuration, every canonical
 cell the column moved belonged to a declared output-cell family of that column,
 and no control axis introduced a family the base configuration did not move.
