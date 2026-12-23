@@ -799,11 +799,12 @@
       {
         "id": "quality.coalesce_duplicate_event_keys",
         "label": "Merge repeated events",
-        "description": "Keep the first copy of each repeated event.",
+        "description": "Merge copies of one Chronicle receipt that record the same event, and rows without a receipt that share an event key, keeping one row with the lineage of all.",
         "phaseId": "standardize_timeline",
         "role": "standardize_repair",
         "epistemicRole": "derived",
         "inputArtifacts": [
+          "artifact.quality.remove_missing_timestamps",
           "artifact.time.standardize_event_clock",
           "config.processing_options"
         ],
@@ -831,8 +832,8 @@
         "applicability": {
           "kind": "always"
         },
-        "definitionDigest": "sha256:a4179a9578f235591e27591666a0adc4d397196d004bff5bf19d27652a76224a",
-        "closureDigest": "sha256:2e1f9ba0d461e824a67ddb847f777290e528083949dec21e19d277443282707d"
+        "definitionDigest": "sha256:cc4c4f25b69b5d1ffdcde38d8e962054213ab0b437937a4535dfe839251bc91b",
+        "closureDigest": "sha256:7e6882d4f0ad2c762a46290529b0dd0bfb31b2c9fae90b681050e18eb583d456"
       },
       {
         "id": "evidence.summarize_duplicate_groups",
@@ -862,17 +863,18 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:f017ca614beb1b007c94113ce3e11036d9bb3ebdb93b3d2b2d8420c7de98f65b",
-        "closureDigest": "sha256:d627ad18da09cbcc297ea731ed6f22941aab9c5871036e36e1f615d7e5fff4c5"
+        "closureDigest": "sha256:b785d51abf3c7cc4d6b57357459a3dbbe66b2047d1fe7d50026c7afbfc6ba233"
       },
       {
         "id": "quality.disambiguate_duplicate_timestamps",
         "label": "Order events logged at the same time",
-        "description": "Decide the order of events logged at the same moment, using a fixed rule.",
+        "description": "Order one phone's same-instant events by versioned event precedence, leaving timestamps as captured.",
         "phaseId": "standardize_timeline",
         "role": "standardize_repair",
         "epistemicRole": "policy_applied",
         "inputArtifacts": [
           "artifact.quality.coalesce_duplicate_event_keys",
+          "artifact.quality.remove_missing_timestamps",
           "config.processing_options"
         ],
         "outputArtifacts": [
@@ -899,7 +901,7 @@
           }
         ],
         "dataEffects": [
-          "rewrites_values"
+          "preserves"
         ],
         "audienceTags": [
           "lineage",
@@ -908,8 +910,8 @@
         "applicability": {
           "kind": "always"
         },
-        "definitionDigest": "sha256:31a1172aab43d9f52701d4e2712148d9fa414be218060844c45a3259b1b0ef1a",
-        "closureDigest": "sha256:3e14e13249bc515d6f579c215a03aaa9c517697e794c98449c413a943a2a3608"
+        "definitionDigest": "sha256:e05e6f2114d478ffc02d3110dc4f9ef8a507ef6c38543c4c76cf7d2a49e94ca1",
+        "closureDigest": "sha256:43e04b6c2a85596192919bbe9a6be4230dc17f96e15faa7b2fa7f752b8328d6e"
       },
       {
         "id": "evidence.derive_time_gaps",
@@ -939,7 +941,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:58c7b04545c44fc0621bec82d14bed0e6eafa1e5332c81ec0d823519422c093e",
-        "closureDigest": "sha256:49a09aa57d35b320f4dc76bfcbde68c562aff288ee655e80e14cfb0092874271"
+        "closureDigest": "sha256:24fc2caea270dcaf40eaff52d2705df93a82104a0f623c5a92fc7e90ac66255d"
       },
       {
         "id": "policy.match_app_exclusion_rows",
@@ -993,7 +995,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:8e042743d496ef22481de78ac9793b45e25a68bd6ea1b26441b06b0159de8805",
-        "closureDigest": "sha256:6bdac67f43297009e3b79faa30235133e9ef664ccb1778e8cb6190c90588bfb4"
+        "closureDigest": "sha256:84e59f36437b70bfd9a261f16c2b385951eecfdbb5f2c804532d48d018d34854"
       },
       {
         "id": "evidence.index_keyguard_events",
@@ -1061,7 +1063,7 @@
           ]
         },
         "definitionDigest": "sha256:7803157f6a11c1e7e1e2295668f10c079507572ecadb02d304ee2bcc91290c38",
-        "closureDigest": "sha256:739da263d7f3e22aa7ff81c2a89bdcdb9f729470c900ca82677163c3e4a9c7b2"
+        "closureDigest": "sha256:9126684bb5998ec2d41284d866bc03e6597270579d3471a7e4454fb110bab0f7"
       },
       {
         "id": "reconstruct.infer_screen_session_skeletons",
@@ -1163,7 +1165,7 @@
           ]
         },
         "definitionDigest": "sha256:8d6cf560f2ef94a719831c4f93801feee1ceb552f1c48620530eb2c80f9f5bd5",
-        "closureDigest": "sha256:c7875a49b2f9d33fc753aaf1b386e0dfd4f11fb9fdea470659fd9188c1041dcc"
+        "closureDigest": "sha256:3f97c4de7fc6bd3fc551ed7c2e85c19566c4f81adbe8762ca5efd6a5bad80396"
       },
       {
         "id": "reconstruct.construct_screen_intervals",
@@ -1259,7 +1261,7 @@
           ]
         },
         "definitionDigest": "sha256:ee7ed99bd8a46888d6686b6b3153ad145f062691b7e1c471987c0cc8395c0b2f",
-        "closureDigest": "sha256:aed23e904d8a12d42b57d0d4fe261f11ed86c0f57c6c6250e3bcb623b937c2d3"
+        "closureDigest": "sha256:ccd616902ae42a56d018f097e9949bb30102e0fab4ec5f46a322e056f9d61f91"
       },
       {
         "id": "evidence.derive_screen_session_features",
@@ -1316,7 +1318,7 @@
           ]
         },
         "definitionDigest": "sha256:0fe9c77df8263cea886561c2915b72c460c9d6fe01a5968d1b7486c8c689357d",
-        "closureDigest": "sha256:c081ebd7da4700eddbbc5dec0cde4c58b485e610d6c64bb6bb7e9389a76fbd35"
+        "closureDigest": "sha256:d0da3c5b221124dcfb7527bcc19d2f8d8dcda5f6724880c4a667793901e91148"
       },
       {
         "id": "policy.classify_screen_end_reasons",
@@ -1411,7 +1413,7 @@
           ]
         },
         "definitionDigest": "sha256:61cfa065211acaf008e1c121ccf36605457206cacc6ab871279cf7787a0ee9cd",
-        "closureDigest": "sha256:e574b25e5df7cf334ebd4d832cc0add9269e12a946b217cd825fa077c6b08521"
+        "closureDigest": "sha256:17640f5f0c6910a697ebd2baff91347ef039283d92af4e52751abfd33d1a0a4f"
       },
       {
         "id": "reconstruct.materialize_screen_sessions",
@@ -1464,7 +1466,7 @@
           ]
         },
         "definitionDigest": "sha256:088fe6cdfda996f924f745bf97656ca452f4f64b7d84b2981a19f8631f753270",
-        "closureDigest": "sha256:135ea1c9f6f80ee55666132cdf296a83f52c99ed9f634b5ced0ba5ae9d611b9e"
+        "closureDigest": "sha256:36d1ca8304eceab7e08fa161e335fb1a887dda15d234660a4eb35dbeebe8dabc"
       },
       {
         "id": "policy.resolve_effective_app_exclusions",
@@ -1503,7 +1505,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:deb401a7a8dbbeed53bf7897728204e1ba19147306de414a1010d0215999ffc0",
-        "closureDigest": "sha256:c80b4a4eeb9649c4d1f5f8fd812d3c54cf9d28c030837c1971e455bc8ed6b420"
+        "closureDigest": "sha256:ed01277aa2b2684f053c2b096c678db333c7213492e0a757e4f0c2721ee1ee69"
       },
       {
         "id": "policy.mask_excluded_app_events",
@@ -1548,7 +1550,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:57da7326388f5fdf530e20fdab1ed74600f37fc27d4767e955f35fc83cf687dd",
-        "closureDigest": "sha256:9c9096ef86992f338e0f911dceb83a4c4c0b5b5c04b8e6d2a9a883af84143009"
+        "closureDigest": "sha256:d0c90357cd68699762155aaa1aa8be1159ee9a140f9e67d790e1912380762752"
       },
       {
         "id": "policy.resolve_matcher_masks",
@@ -1608,7 +1610,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:639aa254851f0094ec43551e4a21c25c6d7a01181042a247a7fedfcfb8dd1a86",
-        "closureDigest": "sha256:ea8e3f9b6aa4bf821f5707e468573015f538be4d23c24338403e654d9259a660"
+        "closureDigest": "sha256:4de149576d3d91a20bf6a281be60befb9c02718e24dac595408e0edf4540d19d"
       },
       {
         "id": "reconstruct.index_app_events",
@@ -1646,7 +1648,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:359fded6507513e19f2d316ff74add76283d27e09883c7e7d5857b61d453fc34",
-        "closureDigest": "sha256:cbba32f0b6fdc42807d78c0d186945455c0d6cbdd8c22b3d07b799d2f39abfe8"
+        "closureDigest": "sha256:d1544b50bb9899332366256f35cc8aeb1981d7656b06dea4148227cf2c559490"
       },
       {
         "id": "reconstruct.match_app_episodes",
@@ -1730,7 +1732,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:66d5784bcc4c1cad4daef1df293489acdb23e91c8f558e6d248e64a8a593db26",
-        "closureDigest": "sha256:bba7931d36025202cdca36dfc00e4bb2a8c696a1df262357a21c93a79858abb9"
+        "closureDigest": "sha256:40458f4c00700b43adcdde88725956262984b5d307591d2789d661178f9e55eb"
       },
       {
         "id": "reconstruct.materialize_candidate_episodes",
@@ -1775,7 +1777,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:c8e57e8e3b233a2c2472eb81792e0c03872eb4f823167c370b34b01af5fa2254",
-        "closureDigest": "sha256:2d1e5516e5b88bf9f54a26cacc07210cc9057aceb34ce8802eaa423228457dd2"
+        "closureDigest": "sha256:3e741fa95798c403de2ec34dda44083064956e4bd7d2142a044d89faca378141"
       },
       {
         "id": "reconstruct.discard_structural_events",
@@ -1815,7 +1817,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:f9854fc9b5cb70e03dd08823d8a827bfc1b90da5c4fef15012d9be2dcc3998ab",
-        "closureDigest": "sha256:2db591ebbd8b6e9a2996cf62b3b61466f18e470fd8c9e13002149d923f582173"
+        "closureDigest": "sha256:a69bd46e73a743ec277a166ea5a0505bf2ed290883a2b6b51d49e7fe97a807db"
       },
       {
         "id": "reconstruct.classify_app_episodes",
@@ -1858,7 +1860,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:b3be8f9d07d64188ff6bf7c084f0f2ff2c758fc25d92f38e9e135dd53f8fea12",
-        "closureDigest": "sha256:d9bd1a896c122f09fd9b55f038b4e77360b92f25c8b0d25877cb8682fd8203dc"
+        "closureDigest": "sha256:ccfc18c44edfd8d3d587c77bd0340d263f5bfce19d31b44eef5d08087b8888d3"
       },
       {
         "id": "policy.suppress_short_durations",
@@ -1917,7 +1919,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:5662fd9ed8fae700404ad70d1c8a1617bb268398bf2e8cbce3b85354b869c716",
-        "closureDigest": "sha256:db43f0e76d29752c4f8424b119dc0dae9e8c6161ad926d608ed58976ed4a17c4"
+        "closureDigest": "sha256:cca1afa937b20d82d314d985174f2b2cd2e5c9a254a88bbcab2db6ba76822125"
       },
       {
         "id": "policy.apply_maximum_duration",
@@ -1976,7 +1978,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:231a2b168b5edd707c4edb0299aa533b1e40960fb058e9ccd288e4767e27d428",
-        "closureDigest": "sha256:85a2ee94f4671c398f37f980a45cc603ee7f3b4378e6abc53d3154fd0aafde37"
+        "closureDigest": "sha256:1adec6baa2957c278a6b1596944cbfd4a583cd2789f69c23505a5c3a6996c243"
       },
       {
         "id": "policy.apply_app_inclusion",
@@ -2066,7 +2068,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:f4fc616482e0e6bedf7ee4dd1169245b6ca52556951a787302e8b99628be9872",
-        "closureDigest": "sha256:ceae753f9d2df3cffb90086ac6bb3b05cbadda6ff8d92a36891353bb4e9e318d"
+        "closureDigest": "sha256:cb343e64657577f6471c14663f858e12431b56713142c9332ab4fd3988562c04"
       },
       {
         "id": "reconstruct.order_app_episodes",
@@ -2104,7 +2106,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:7915cc4c2c89820dd89a62405f6743a541734ed13fb505c68ed5ef33a68cb09d",
-        "closureDigest": "sha256:0ca7cc6deb9986c67948cc1420b27eba84cc967c447e3b9dd27aee7eaf20bb81"
+        "closureDigest": "sha256:4cba5bf14089beefd12986642b63f7abfc9d757dbf02169bfe2130f6a3f506f9"
       },
       {
         "id": "reconstruct.segment_concurrent_usage",
@@ -2154,7 +2156,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:bd5508a377b326dab563baf54d631414b67c0b84794c7e25a6f17dd01ad502b3",
-        "closureDigest": "sha256:4081d3d6871657b1b1f3586f447716c0419b2f6452ca5eb8eb178818a50f22af"
+        "closureDigest": "sha256:9ab5fe5e7aa9b52a7e3791c7e036953078e9133a0feb8195f0009e002728f779"
       },
       {
         "id": "policy.apply_concurrent_segment_floor",
@@ -2203,7 +2205,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:8904013bf6f69d28b97aa9c2337d844b28290b7af29e6ca70b411b8b5c34fcb8",
-        "closureDigest": "sha256:3597d4dd6d356124e20a3a511f968e89329cb373827b3e5d6afd26508e5871f0"
+        "closureDigest": "sha256:aa3e52d7b66ae37a5f9fc6a5b666f7296bd4df02880fdb1bac95869008e3cbc5"
       },
       {
         "id": "context.join_app_codebook",
@@ -2249,7 +2251,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:9b292825ad4db92e40f36d47acb840cee8a468c9d510992258b1040c757f6d31",
-        "closureDigest": "sha256:86a971314876872c37c3713b2452da95f1c5b00b5cc77adbc8a6706b29bd0041"
+        "closureDigest": "sha256:5420f85b4fcfa11d9d13c460f7f94518cacae683153f2e1ae48e4e41ff3ca50a"
       },
       {
         "id": "context.derive_broad_category",
@@ -2293,7 +2295,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:1eabb19b8d882c863c665e1416e1d52be30da4148f6b9ffa23abe397e4351000",
-        "closureDigest": "sha256:d2adbba13d683ccb650b3a48c1eb4e7eaf5a1bc2e32bf2cd290f27b50bfd3b9d"
+        "closureDigest": "sha256:d62e06d9b68c0ed646f5ad53908bc3a649bf1e71fdfa9b9d4c606b84e9ad7015"
       },
       {
         "id": "context.collapse_app_genre",
@@ -2337,7 +2339,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:50b9d1f46cb68284d8b60d1623df4520448bb26a0ca29433cf0540dfa6120dc9",
-        "closureDigest": "sha256:33bedcaa2b35ca8fb3fadd8c602159cecfc8dd378306537abeb4439f8d989b02"
+        "closureDigest": "sha256:e056d444abb59860a86395ec4ca191deaf1a1b897204d7aba0a84b41d53ac9c9"
       },
       {
         "id": "reconstruct.derive_engagement_basis",
@@ -2375,7 +2377,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:716e137d9ce309934b799c6401613a80151613b4b7d758584747be5b20c2597b",
-        "closureDigest": "sha256:ec79616e75f06f176b162e69c3369107a8ae7fb1c59010864cad6444c3e08cd1"
+        "closureDigest": "sha256:027edaaba4e20f5866e2c59009ba099d710f11e389a80eaf26395a00af5711bc"
       },
       {
         "id": "policy.classify_engagement",
@@ -2419,7 +2421,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:51cfbfbecfee52cce5ad0c66f1eec56062b5f45aa180af335bc1fcc60f74d532",
-        "closureDigest": "sha256:cd1eef69f2d5cae600634be1291f7bcbf7e053b0831a0bc646ac42ab27f74605"
+        "closureDigest": "sha256:2d9d7da5700929f67e4b174a6c6062f77333e6dce049bd6895102df0cede5978"
       },
       {
         "id": "policy.flag_long_usage",
@@ -2464,7 +2466,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:7f68f489a8948d122962c76c59f5e872c75e103c589d2c6fdb2e4286add9e67d",
-        "closureDigest": "sha256:51e39c86888a34df3c6460ece3797e64a94ddd94e7d5829eb3f4d27fe7cfb4ad"
+        "closureDigest": "sha256:78a5d5a66a43a6fc8142edf8f7db319912c41dcd62837ab90a466048cee9db5d"
       },
       {
         "id": "policy.flag_long_gaps",
@@ -2509,7 +2511,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:940f032df929e8fd2174325fde14212aa6d94b2f4bef906d49a0b774c164ebc7",
-        "closureDigest": "sha256:46cc8042c25a52e98e394aed48c5cb7363c1dd78782e30c92aa5730e5ac051dc"
+        "closureDigest": "sha256:c163c13dec36adbbd261c168d294ea6e09b380e90f6479e9b6a321f71b17c948"
       },
       {
         "id": "policy.suppress_excluded_timing",
@@ -2556,7 +2558,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:57fe064757a75d42121c2762056df167e16cee4d0ea73f1a4476caad5cccb329",
-        "closureDigest": "sha256:5decf49195ec9097ade396440b8d21285f32cea921d537b786e7d29ed4b1771f"
+        "closureDigest": "sha256:b2691792171a271c0241ef43ba0292b32bf7dc6831a755b7924f9455c0085386"
       },
       {
         "id": "policy.remove_selected_interaction_types",
@@ -2610,7 +2612,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:2b6a81f5b6c0c58797014db7e9431b0a046768190965a733ab5a5a4b3653d264",
-        "closureDigest": "sha256:cd1bc7a07e0037d6cbfa596e317ec02d7b3cd43137ee234fc44c906348c6fbe6"
+        "closureDigest": "sha256:5a7b78fd4d8f450715ae9ed0095653fb7f311fb9b54d1d8097af3f528fd99b9d"
       },
       {
         "id": "quality.remove_zero_duration_rows",
@@ -2653,7 +2655,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:a2d0e043bf8383d7cea4a7d95878fda317177a16d3bac4df89006546992d857b",
-        "closureDigest": "sha256:968f8bf0c82ae2960fdb48e10d467575a9891939609bed4c781f36a643a30004"
+        "closureDigest": "sha256:83d5e796a79cc3b6a47b570cb912353a7b16e3fdb435d073b52a38be4f7ed4d5"
       },
       {
         "id": "policy.assign_usage_session_ids",
@@ -2712,7 +2714,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:171c66a6a5d63640ea41ee7ae43323899a179eb85a89da420b942748736b2aa0",
-        "closureDigest": "sha256:8c0eb3664171ac1a4b76944ba9a99db723cb37f18c1f5a5cd133734001aa0b3f"
+        "closureDigest": "sha256:c98938fec3ec88d0987d8b3a4ec5e4146d93e0688f635edccfeefd94d655bda3"
       },
       {
         "id": "credit.identify_eligible_sessions",
@@ -2765,7 +2767,7 @@
           ]
         },
         "definitionDigest": "sha256:596a896936447dfd27401eae6296d79514c85caba537e50c5e9486ff420e89c0",
-        "closureDigest": "sha256:873647eb1a0fbf0343070dd4b9c0b9713738ab75c71ce878337fac5f6f74ea3a"
+        "closureDigest": "sha256:b65bdf546f54cec4a4c469cf7236323fd5ee3409458e1c7bd18dcb691f9fc482"
       },
       {
         "id": "evidence.index_device_activity",
@@ -2818,7 +2820,7 @@
           ]
         },
         "definitionDigest": "sha256:c984f397b78447d6e76b607d5511784139a429e91b383444f7df8c8874ff4057",
-        "closureDigest": "sha256:67f15658c940912e39de65caf2b79b9a776d04e01d5955691367ef3de5d63daf"
+        "closureDigest": "sha256:5220f49c74aa3bc63fa80c06789537e643773dea610d9a2a24df84cfa1b18d06"
       },
       {
         "id": "evidence.index_reboots",
@@ -2871,7 +2873,7 @@
           ]
         },
         "definitionDigest": "sha256:666c70941b2873f8aeb8d61aed636a0bc312d3624af7eaa535136fd293e90514",
-        "closureDigest": "sha256:b801c34fec9271204f48d04095ba3060ab88d7d9f815ac9a7bd4da806bcb8116"
+        "closureDigest": "sha256:a984ea70958c2c139e050d763bbb2474e8390e433346e3edfa10e6e0b2b2557c"
       },
       {
         "id": "evidence.index_screen_witnesses",
@@ -2924,7 +2926,7 @@
           ]
         },
         "definitionDigest": "sha256:8ce73446220bbfac3021221e2b27846881ddc3073e7cf0e4509c686a2bf15252",
-        "closureDigest": "sha256:62503224477948ffbf16e1fffc2a77103cfddb11ab1e6920c2595ab60b791d85"
+        "closureDigest": "sha256:92a1511cabdbeffc6ccb6241c064c42bda7b4fc78fca3c2c687cb498df6f307a"
       },
       {
         "id": "assessment.report_screen_evidence_capability",
@@ -2979,7 +2981,7 @@
           ]
         },
         "definitionDigest": "sha256:a77446710b2a318bc0cfc2c3ba98643caeb9db01e036499570111d2fb723b9d6",
-        "closureDigest": "sha256:174e7d6f000f7b346a4a2ff29e7f9c98962131e1f945e60b06699db9ad0e60ff"
+        "closureDigest": "sha256:9bb4ca08d14b47c12f418ba13152853f641792020b9fa88296da12316bdc6132"
       },
       {
         "id": "evidence.summarize_daily_apps",
@@ -3031,7 +3033,7 @@
           ]
         },
         "definitionDigest": "sha256:b3db1ec7bded8373c84deacbea7d7cceb399d89e4eb1fe7c8dc4c9092f7c83db",
-        "closureDigest": "sha256:9932ad9fd0e9979fdc9978315e51822d10dae6e9bf47d10192edc5ecadc80636"
+        "closureDigest": "sha256:5efe5e529f89f50d6fc02783b8213c3ecb629b03956fc4d070341e174ed63610"
       },
       {
         "id": "credit.cap_candidate_intervals",
@@ -3093,7 +3095,7 @@
           ]
         },
         "definitionDigest": "sha256:1290d2f563cf3abbf11676fbbcf3bd58a9c0b4562807b07c30bc4f2096eef1b4",
-        "closureDigest": "sha256:5a7334bcde09c06909d3d0dc9da3f9f292fc506ffee8ff0baa88e3461cf9b0d3"
+        "closureDigest": "sha256:6c4f24dcf58588e8766b58d3857d267c5fea804ab5230e0311b5f4beba12c0eb"
       },
       {
         "id": "credit.derive_device_live_spans",
@@ -3150,7 +3152,7 @@
           ]
         },
         "definitionDigest": "sha256:faaa169389d9a59251546d0481a7144ba6083a9df030a4e12de5ba47ba0fa25e",
-        "closureDigest": "sha256:1f458a663b2db3fc115fdfaadf1cb2b4e805664166e144b3f244553f33d47c38"
+        "closureDigest": "sha256:2b42468d906c9722212462a9cd609a4924c61ef9a264175f246d06821b4741eb"
       },
       {
         "id": "credit.derive_screen_creditable_spans",
@@ -3212,7 +3214,7 @@
           ]
         },
         "definitionDigest": "sha256:e562c34567789534f7b600000cef6f3cbc37d2b4b05c1060767f7ad96a327bd4",
-        "closureDigest": "sha256:1a7b9bd179ada8e9bedcd5acefb1626ad668ea0f9ca016d87f619eaa408c9c3d"
+        "closureDigest": "sha256:6cffd259b45b639ef08641591373241e78af29003b46afbcb0031b150b27d8e9"
       },
       {
         "id": "credit.intersect_evidence",
@@ -3270,7 +3272,7 @@
           ]
         },
         "definitionDigest": "sha256:1ff1209a640fdaf4da1bf260649f01a0bc70a8a415346a17be62c5175caee68b",
-        "closureDigest": "sha256:634f32e64cefe4131f565fd518b5e7c0473b7aee5e2e0e8c87ead63ea0bcb33c"
+        "closureDigest": "sha256:e9244bcccd2dabc6f00d39ffa5cfc27c46258bbdc1fd56a249532aa8ee8c0452"
       },
       {
         "id": "credit.apply_no_witness_fallback",
@@ -3328,7 +3330,7 @@
           ]
         },
         "definitionDigest": "sha256:39c910281c315aca853319c05360fe51d6fb104cbdf2461332d68888134f15b6",
-        "closureDigest": "sha256:022d7b16c23404063878332b4dddcf9c5794b8f1cd17627b2e85abe9e6bcbcd1"
+        "closureDigest": "sha256:ec5b8624e44ce3286589592ed29dfbf61144d3eaa87642d5cf11c1ddaaca305b"
       },
       {
         "id": "credit.materialize_credited_rows",
@@ -3388,7 +3390,7 @@
           ]
         },
         "definitionDigest": "sha256:d66806da6ec4753c80f792e0996aa84a1f6cc9b08a5d99cec15bce91b37d3db0",
-        "closureDigest": "sha256:35cbe6aa4f01c25800eceb99b88e282825ebbd8c4565515f6bb9940ef022fb7c"
+        "closureDigest": "sha256:3266fbe625e71a8f0ff55c144dbafa64fcb316b2a72ee76a0ea1c69facc64c0b"
       },
       {
         "id": "credit.publish_credit_result",
@@ -3442,7 +3444,7 @@
           ]
         },
         "definitionDigest": "sha256:3a766933a26b682132e1402ac651d6d98dcb9267b93de23d7b3dd3bb533a504b",
-        "closureDigest": "sha256:669bf57804217cfd67976977516d032da0fa44ae98a8fec30d8c55b667b27356"
+        "closureDigest": "sha256:850598a3aedc5399bedbe7380cec25881ddef2309f2c7ac4ba83cc71bbe51a42"
       },
       {
         "id": "study.resolve_participant_windows",
@@ -3503,7 +3505,7 @@
           ]
         },
         "definitionDigest": "sha256:042197cc577036d91e0a09368f796123508582593890b98b2fb26dcb097bc84d",
-        "closureDigest": "sha256:50a2e92791bc447424d161ff285059717e07f9eef1c4c2aa8df348563a3f3d40"
+        "closureDigest": "sha256:4ddfa52dfb5a398988fbcea44eeb4ecddd4e7f5c89d1f9d9c351501e34e0ec89"
       },
       {
         "id": "study.apply_participant_windows",
@@ -3571,7 +3573,7 @@
           ]
         },
         "definitionDigest": "sha256:2403a492c78e0a93a09c62900ddeea5578391926ab10abcf33e3e7b5ac3d9a2f",
-        "closureDigest": "sha256:feecb3556c3dc47b09992138d4b70f0aaa38984677932cea83ea98e1d0da98bb"
+        "closureDigest": "sha256:1b4c34ebea302b5ab29c85d17a5544863a1df34417ce82a2a05bf29c2f7d76c4"
       },
       {
         "id": "study.resolve_sharing_status",
@@ -3615,7 +3617,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:c5fc7256aa395b72362ee33965842d5a7a5c322b8d585a42d729cc21ee5698f1",
-        "closureDigest": "sha256:fb93004df39a8076a12f9deb4409faea68c653f56ce1b816a501538bb2431fa5"
+        "closureDigest": "sha256:7ddac24b4a23e470ed7057d9c2254794bebfb37585908be1a515ed9f6ef24f99"
       },
       {
         "id": "study.index_survey_responses",
@@ -3698,7 +3700,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:0f3f3f53ce1c819bf36356ff23fccb8bbe52c38bf263e264d8d5b59e666ce6aa",
-        "closureDigest": "sha256:a373479a18b224b60f9761b8a9c0abc413ca6621f13ac659edf765b975eb5f5b"
+        "closureDigest": "sha256:1d2b0fd516a0b0d9523368ac4bc463e638c5c0ae727efe27f2c2fc83c71d3691"
       },
       {
         "id": "context.apply_survey_person_override",
@@ -3736,7 +3738,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:e69832f08132175d33e6eb28f5509e8b732bfd7a8bc270c3c2c5ef9b1340d690",
-        "closureDigest": "sha256:60656d09150a9ec4112c1fc4b3223169dbe7f7955143ba8fba93ca0da5f00d4e"
+        "closureDigest": "sha256:b333128ee3120804a84da2425a5a41dc10e201ea4831f3637b4c4c1c50c78291"
       },
       {
         "id": "context.classify_person_attribution",
@@ -3774,7 +3776,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:91149f07c2adb99154b03edd31b460c6d5689ab4ceb4a7fac5da17097e2e42b7",
-        "closureDigest": "sha256:2021269f91ef482f1cc73365882499043182f0e2b129b89ca5994ffdeb28cbb5"
+        "closureDigest": "sha256:47831e08708550707294c845b41850a1b4b4a6fa506f9559be8b4a42cb876348"
       },
       {
         "id": "assessment.divide_sessions_at_day_boundary",
@@ -3819,7 +3821,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:301a36087271022e1133ea3d7b4144e1e6ae6062d80eb4ea925d66811ac42e23",
-        "closureDigest": "sha256:c626558016908b520507e7c31b963d79590319eb6aaaa181ffcdbc51f3bb9411"
+        "closureDigest": "sha256:33c14d7b0de74186d8208534000515642c90939c2d2aeee10cd1b07b022a75b2"
       },
       {
         "id": "assessment.synthesize_placeholder_rows",
@@ -3880,7 +3882,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:c3426a6e9c4d4514caf5980f93d39204ab7d0072425886a604e56f419ea368c0",
-        "closureDigest": "sha256:09b7f2b356fd791969f0b1953a11741cfb91ed0d07126bc166f39d41684c9829"
+        "closureDigest": "sha256:c6277c447dc6e0894c98965c16917ad63f57e4a74f60bae1ed03382e23e93890"
       },
       {
         "id": "evidence.index_raw_dates",
@@ -3929,7 +3931,7 @@
           "option_key": "process_app_usage"
         },
         "definitionDigest": "sha256:e8c3f6d21f9ac45a3b10f878935adf333b0b05234426312fd77c154afb9c7ed6",
-        "closureDigest": "sha256:4b0af5630ac6c45ae638be9950d0677b72df8cfc847463d5b75312341e4cb28f"
+        "closureDigest": "sha256:0590b6de99012cc2f5146b2cffbe838e3ad45286596e0bd810a52b633de36e94"
       },
       {
         "id": "assessment.build_participant_day_spine",
@@ -3983,7 +3985,7 @@
           ]
         },
         "definitionDigest": "sha256:35c1a630bb0b1010511eb54a99fa38de1ad2043bb278d862ce59e7367ffe298b",
-        "closureDigest": "sha256:9b509d2e650029632d20327d461aa010bca6b61d802f10182abadc386332b03d"
+        "closureDigest": "sha256:5ba9a0353047fb21e4ede1af4862c551b85443caa8124200a17570a5726be563"
       },
       {
         "id": "assessment.classify_days",
@@ -4035,7 +4037,7 @@
           ]
         },
         "definitionDigest": "sha256:c880b90a1711784ecd7a4682cfa037029502b0d338445ca239295ebab03fba81",
-        "closureDigest": "sha256:ba6c9883e47028da9920ff58001b94120647e333f620711cb8f48007a9a7edc7"
+        "closureDigest": "sha256:e21ece1571c66338e53a36c335980587ab5dc82ef45b36fd37f8a6574f50b547"
       },
       {
         "id": "assessment.summarize_coverage",
@@ -4087,7 +4089,7 @@
           ]
         },
         "definitionDigest": "sha256:0a6c30e2edb9201013ca33ca68eb9da4ad64ae90230a2950ce734160748424dc",
-        "closureDigest": "sha256:3c03698d5ef7bf8c68471b6ddc23c92cc00a35151d175f8ae707eed37c4ada1a"
+        "closureDigest": "sha256:c5be905101c4bdf6662d116e0c1df3d3e1899af29f2d87dc9d7a057e837f11c0"
       },
       {
         "id": "assessment.aggregate_attribution_minutes",
@@ -4139,7 +4141,7 @@
           ]
         },
         "definitionDigest": "sha256:8a1f25da80ede4ca540caf9eadd28ddc790be8d80eb41a9e4843a6f110bd6d4b",
-        "closureDigest": "sha256:a95b4a9dd9642abfa6c8cf3eebfecc037f3d66cde9f1a9d827f973bcce666d39"
+        "closureDigest": "sha256:a3b934d39333eac0ccd6e7433f449f6d5520f3f804d8fadcbd09d7e264d6bd9f"
       },
       {
         "id": "assessment.compute_completeness",
@@ -4194,7 +4196,7 @@
           ]
         },
         "definitionDigest": "sha256:26c3200176f9a852f3e8e5e594419ee4da0951b12644f917cf1e7a31b00e0e54",
-        "closureDigest": "sha256:17a0061a54160caef32ad82020c09b65856535ee67a1b3656dfc9f1b7f7c633f"
+        "closureDigest": "sha256:47fdfc91a9b9b737038fd1a63a1d1db5ba010ffe11ba3f67f86b85f98dc83f2f"
       },
       {
         "id": "policy.apply_compliance_threshold",
@@ -4252,7 +4254,7 @@
           ]
         },
         "definitionDigest": "sha256:707c1b6dba807cf3fc848113fe7009eb81527a423e5e9a9894b3b66f0f5e315b",
-        "closureDigest": "sha256:697bcc93447a67ce2b263c3fa5ceeced832142f89973ff6e067de8b0372d9eea"
+        "closureDigest": "sha256:ae7c052386d6c1340614a56173d4ed70a7bf595bff39c0bd9ad237bd88826731"
       },
       {
         "id": "publish.project_app_table",
@@ -4360,7 +4362,7 @@
           ]
         },
         "definitionDigest": "sha256:20ca22465739b0368a6387469b11a37d4c59125cfe075716ecbf2aa0b4471526",
-        "closureDigest": "sha256:b7fda7c34efce570dc764af77f3b6590de50a8d43b633d77872c6a0857284f7e"
+        "closureDigest": "sha256:4fb115abf3b78e14340ae9ac48ef5ce11a416f8652465e8bec216c4685294fa8"
       },
       {
         "id": "publish.project_screen_table",
@@ -4438,7 +4440,7 @@
           ]
         },
         "definitionDigest": "sha256:670e00d0f5d1efbe141454d5f53c400036124c01d21a568b6ecf226b8d5231ce",
-        "closureDigest": "sha256:b9f581ad40ff27ac37b287dfc3dd2c6f3520dfb909540772123aec22a619d36c"
+        "closureDigest": "sha256:193584fef1f8ac5a8a00737a48a57674d417d352b243d8dd84e7ad18a30f1ec0"
       },
       {
         "id": "publish.project_credited_table",
@@ -4536,7 +4538,7 @@
           ]
         },
         "definitionDigest": "sha256:a9fe055cb7b108622a591dc45645619e3403692aa1ae6da37c2882047e8c8f44",
-        "closureDigest": "sha256:20b72d4f457f7c0b68d41667c9f7fda5191ad020d2060fcaef7bf426aac8e1bd"
+        "closureDigest": "sha256:015fcf6b922c14f23b5e93db3b8365e79f3e6baf1f24d49cf881a4589e88b66a"
       },
       {
         "id": "publish.build_aggregate_tables",
@@ -4606,7 +4608,7 @@
           "option_key": "enable_aggregates"
         },
         "definitionDigest": "sha256:cd9c5cf5df642a1c1c3a5823fa3e51b5257c11051fbcc228ade0258a64395d88",
-        "closureDigest": "sha256:2b986413b3afb9bea47a7c6fda15412ca8f29c890da55ab08741d36dc1c795c4"
+        "closureDigest": "sha256:bd8e8b9c35c6a5b25a3cdac65f9b6efbc9fc90b80370b7b8652e19041e3f1d7a"
       },
       {
         "id": "publish.build_participant_amount_summary",
@@ -4753,7 +4755,7 @@
           ]
         },
         "definitionDigest": "sha256:3db6d771cbd5795323a4475a3cc2bd2c0a65233842ee9851bb4f353fd8cdfcfd",
-        "closureDigest": "sha256:cc75c34d210e38129ba57bb3b160df0a8441f8e4cc586d3b7eb18dd34c489095"
+        "closureDigest": "sha256:73195dfe49e3cf6d5d53c923527f5be012ffd346c9001925c21c33c9833be308"
       },
       {
         "id": "publish.encode_selected_formats",
@@ -4801,7 +4803,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:9799ee0c9e9d8da5e1fcc62c629a9c3d324a9f36030cea45844236ddd71db205",
-        "closureDigest": "sha256:b4a2f0236af7b79591fc12cf42e92720d608b6048e3bfb3063a43e0d3ef1d030"
+        "closureDigest": "sha256:dba8cf8015fa40b81dfcd394aac6357faea254ac79dc6960da3efc7ff26f2d8f"
       },
       {
         "id": "publish.build_review_data",
@@ -4832,7 +4834,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:b2a0c9edac2ee72f4b766c867cb094be37d73b106820aa06e55948b2312de845",
-        "closureDigest": "sha256:19aeb464852b46825d4acda378a2f1b80ab5826098d6b3a62ffe29cb0df90161"
+        "closureDigest": "sha256:ca6c3fe309c15afa39d7ff58ca087f75813cab060c9a6a5ca3e683ccb7a8ff94"
       },
       {
         "id": "publish.build_visualization_data",
@@ -4871,7 +4873,7 @@
           "option_key": "materialize_visualization_data"
         },
         "definitionDigest": "sha256:87428d973507281e9e460a2c29acb31826c9d21ea09183225639a681664eebf8",
-        "closureDigest": "sha256:dac06452b044128162ce74226540f06de23492e198e4beec530ae4a48943fe34"
+        "closureDigest": "sha256:c6def2948a86550a34a4d0880cec6513dd36cfc3e8adc7443dc039f260da84d4"
       },
       {
         "id": "publish.emit_lineage",
@@ -4903,7 +4905,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:ebda22e32902ba0bdaffc4eb176c82c3b6a719beb003fb5224de97613dd2899f",
-        "closureDigest": "sha256:ba63ce67232be90f4521930b43bad10b252dfef5cd674b591cedbf1316420105"
+        "closureDigest": "sha256:785ccb3b6c39e8da304c9f7223249c9f4fd1799d08a8c478aed8438403d7136c"
       },
       {
         "id": "publish.emit_provenance",
@@ -4979,7 +4981,7 @@
           "kind": "always"
         },
         "definitionDigest": "sha256:074e1bd5ccb82eb0bdef02b3dba162879d89d79e194b2fa4cae423f50e056730",
-        "closureDigest": "sha256:4b6c8617c77b8e2a480bddf16367b8e17df98694db9959c221776ce8b6fc912a"
+        "closureDigest": "sha256:20e7e4a4470810dee2184b75118439ba8b701513f82bb58a73b2defbb6b503fa"
       }
     ],
     "artifacts": [
@@ -5001,7 +5003,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:8a1f25da80ede4ca540caf9eadd28ddc790be8d80eb41a9e4843a6f110bd6d4b",
-        "closureDigest": "sha256:a95b4a9dd9642abfa6c8cf3eebfecc037f3d66cde9f1a9d827f973bcce666d39"
+        "closureDigest": "sha256:a3b934d39333eac0ccd6e7433f449f6d5520f3f804d8fadcbd09d7e264d6bd9f"
       },
       {
         "id": "artifact.assessment.build_participant_day_spine",
@@ -5021,7 +5023,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:35c1a630bb0b1010511eb54a99fa38de1ad2043bb278d862ce59e7367ffe298b",
-        "closureDigest": "sha256:9b509d2e650029632d20327d461aa010bca6b61d802f10182abadc386332b03d"
+        "closureDigest": "sha256:5ba9a0353047fb21e4ede1af4862c551b85443caa8124200a17570a5726be563"
       },
       {
         "id": "artifact.assessment.classify_days",
@@ -5041,7 +5043,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:c880b90a1711784ecd7a4682cfa037029502b0d338445ca239295ebab03fba81",
-        "closureDigest": "sha256:ba6c9883e47028da9920ff58001b94120647e333f620711cb8f48007a9a7edc7"
+        "closureDigest": "sha256:e21ece1571c66338e53a36c335980587ab5dc82ef45b36fd37f8a6574f50b547"
       },
       {
         "id": "artifact.assessment.compute_completeness",
@@ -5061,7 +5063,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:26c3200176f9a852f3e8e5e594419ee4da0951b12644f917cf1e7a31b00e0e54",
-        "closureDigest": "sha256:17a0061a54160caef32ad82020c09b65856535ee67a1b3656dfc9f1b7f7c633f"
+        "closureDigest": "sha256:47fdfc91a9b9b737038fd1a63a1d1db5ba010ffe11ba3f67f86b85f98dc83f2f"
       },
       {
         "id": "artifact.assessment.divide_sessions_at_day_boundary",
@@ -5081,7 +5083,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:301a36087271022e1133ea3d7b4144e1e6ae6062d80eb4ea925d66811ac42e23",
-        "closureDigest": "sha256:c626558016908b520507e7c31b963d79590319eb6aaaa181ffcdbc51f3bb9411"
+        "closureDigest": "sha256:33c14d7b0de74186d8208534000515642c90939c2d2aeee10cd1b07b022a75b2"
       },
       {
         "id": "artifact.assessment.report_screen_evidence_capability",
@@ -5101,7 +5103,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:a77446710b2a318bc0cfc2c3ba98643caeb9db01e036499570111d2fb723b9d6",
-        "closureDigest": "sha256:174e7d6f000f7b346a4a2ff29e7f9c98962131e1f945e60b06699db9ad0e60ff"
+        "closureDigest": "sha256:9bb4ca08d14b47c12f418ba13152853f641792020b9fa88296da12316bdc6132"
       },
       {
         "id": "artifact.assessment.summarize_coverage",
@@ -5121,7 +5123,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:0a6c30e2edb9201013ca33ca68eb9da4ad64ae90230a2950ce734160748424dc",
-        "closureDigest": "sha256:3c03698d5ef7bf8c68471b6ddc23c92cc00a35151d175f8ae707eed37c4ada1a"
+        "closureDigest": "sha256:c5be905101c4bdf6662d116e0c1df3d3e1899af29f2d87dc9d7a057e837f11c0"
       },
       {
         "id": "artifact.assessment.synthesize_placeholder_rows",
@@ -5143,7 +5145,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:c3426a6e9c4d4514caf5980f93d39204ab7d0072425886a604e56f419ea368c0",
-        "closureDigest": "sha256:09b7f2b356fd791969f0b1953a11741cfb91ed0d07126bc166f39d41684c9829"
+        "closureDigest": "sha256:c6277c447dc6e0894c98965c16917ad63f57e4a74f60bae1ed03382e23e93890"
       },
       {
         "id": "artifact.context.apply_survey_person_override",
@@ -5165,7 +5167,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:e69832f08132175d33e6eb28f5509e8b732bfd7a8bc270c3c2c5ef9b1340d690",
-        "closureDigest": "sha256:60656d09150a9ec4112c1fc4b3223169dbe7f7955143ba8fba93ca0da5f00d4e"
+        "closureDigest": "sha256:b333128ee3120804a84da2425a5a41dc10e201ea4831f3637b4c4c1c50c78291"
       },
       {
         "id": "artifact.context.classify_person_attribution",
@@ -5186,7 +5188,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:91149f07c2adb99154b03edd31b460c6d5689ab4ceb4a7fac5da17097e2e42b7",
-        "closureDigest": "sha256:2021269f91ef482f1cc73365882499043182f0e2b129b89ca5994ffdeb28cbb5"
+        "closureDigest": "sha256:47831e08708550707294c845b41850a1b4b4a6fa506f9559be8b4a42cb876348"
       },
       {
         "id": "artifact.context.collapse_app_genre",
@@ -5206,7 +5208,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:50b9d1f46cb68284d8b60d1623df4520448bb26a0ca29433cf0540dfa6120dc9",
-        "closureDigest": "sha256:33bedcaa2b35ca8fb3fadd8c602159cecfc8dd378306537abeb4439f8d989b02"
+        "closureDigest": "sha256:e056d444abb59860a86395ec4ca191deaf1a1b897204d7aba0a84b41d53ac9c9"
       },
       {
         "id": "artifact.context.derive_broad_category",
@@ -5226,7 +5228,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:1eabb19b8d882c863c665e1416e1d52be30da4148f6b9ffa23abe397e4351000",
-        "closureDigest": "sha256:d2adbba13d683ccb650b3a48c1eb4e7eaf5a1bc2e32bf2cd290f27b50bfd3b9d"
+        "closureDigest": "sha256:d62e06d9b68c0ed646f5ad53908bc3a649bf1e71fdfa9b9d4c606b84e9ad7015"
       },
       {
         "id": "artifact.context.infer_default_person",
@@ -5248,7 +5250,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:0f3f3f53ce1c819bf36356ff23fccb8bbe52c38bf263e264d8d5b59e666ce6aa",
-        "closureDigest": "sha256:a373479a18b224b60f9761b8a9c0abc413ca6621f13ac659edf765b975eb5f5b"
+        "closureDigest": "sha256:1d2b0fd516a0b0d9523368ac4bc463e638c5c0ae727efe27f2c2fc83c71d3691"
       },
       {
         "id": "artifact.context.join_app_codebook",
@@ -5268,7 +5270,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:9b292825ad4db92e40f36d47acb840cee8a468c9d510992258b1040c757f6d31",
-        "closureDigest": "sha256:86a971314876872c37c3713b2452da95f1c5b00b5cc77adbc8a6706b29bd0041"
+        "closureDigest": "sha256:5420f85b4fcfa11d9d13c460f7f94518cacae683153f2e1ae48e4e41ff3ca50a"
       },
       {
         "id": "artifact.credit.apply_no_witness_fallback",
@@ -5289,7 +5291,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:39c910281c315aca853319c05360fe51d6fb104cbdf2461332d68888134f15b6",
-        "closureDigest": "sha256:022d7b16c23404063878332b4dddcf9c5794b8f1cd17627b2e85abe9e6bcbcd1"
+        "closureDigest": "sha256:ec5b8624e44ce3286589592ed29dfbf61144d3eaa87642d5cf11c1ddaaca305b"
       },
       {
         "id": "artifact.credit.cap_candidate_intervals",
@@ -5311,7 +5313,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:1290d2f563cf3abbf11676fbbcf3bd58a9c0b4562807b07c30bc4f2096eef1b4",
-        "closureDigest": "sha256:5a7334bcde09c06909d3d0dc9da3f9f292fc506ffee8ff0baa88e3461cf9b0d3"
+        "closureDigest": "sha256:6c4f24dcf58588e8766b58d3857d267c5fea804ab5230e0311b5f4beba12c0eb"
       },
       {
         "id": "artifact.credit.derive_device_live_spans",
@@ -5332,7 +5334,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:faaa169389d9a59251546d0481a7144ba6083a9df030a4e12de5ba47ba0fa25e",
-        "closureDigest": "sha256:1f458a663b2db3fc115fdfaadf1cb2b4e805664166e144b3f244553f33d47c38"
+        "closureDigest": "sha256:2b42468d906c9722212462a9cd609a4924c61ef9a264175f246d06821b4741eb"
       },
       {
         "id": "artifact.credit.derive_screen_creditable_spans",
@@ -5353,7 +5355,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:e562c34567789534f7b600000cef6f3cbc37d2b4b05c1060767f7ad96a327bd4",
-        "closureDigest": "sha256:1a7b9bd179ada8e9bedcd5acefb1626ad668ea0f9ca016d87f619eaa408c9c3d"
+        "closureDigest": "sha256:6cffd259b45b639ef08641591373241e78af29003b46afbcb0031b150b27d8e9"
       },
       {
         "id": "artifact.credit.identify_eligible_sessions",
@@ -5378,7 +5380,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:596a896936447dfd27401eae6296d79514c85caba537e50c5e9486ff420e89c0",
-        "closureDigest": "sha256:873647eb1a0fbf0343070dd4b9c0b9713738ab75c71ce878337fac5f6f74ea3a"
+        "closureDigest": "sha256:b65bdf546f54cec4a4c469cf7236323fd5ee3409458e1c7bd18dcb691f9fc482"
       },
       {
         "id": "artifact.credit.intersect_evidence",
@@ -5400,7 +5402,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:1ff1209a640fdaf4da1bf260649f01a0bc70a8a415346a17be62c5175caee68b",
-        "closureDigest": "sha256:634f32e64cefe4131f565fd518b5e7c0473b7aee5e2e0e8c87ead63ea0bcb33c"
+        "closureDigest": "sha256:e9244bcccd2dabc6f00d39ffa5cfc27c46258bbdc1fd56a249532aa8ee8c0452"
       },
       {
         "id": "artifact.credit.materialize_credited_rows",
@@ -5420,7 +5422,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:d66806da6ec4753c80f792e0996aa84a1f6cc9b08a5d99cec15bce91b37d3db0",
-        "closureDigest": "sha256:35cbe6aa4f01c25800eceb99b88e282825ebbd8c4565515f6bb9940ef022fb7c"
+        "closureDigest": "sha256:3266fbe625e71a8f0ff55c144dbafa64fcb316b2a72ee76a0ea1c69facc64c0b"
       },
       {
         "id": "artifact.credit.publish_credit_result",
@@ -5440,7 +5442,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:3a766933a26b682132e1402ac651d6d98dcb9267b93de23d7b3dd3bb533a504b",
-        "closureDigest": "sha256:669bf57804217cfd67976977516d032da0fa44ae98a8fec30d8c55b667b27356"
+        "closureDigest": "sha256:850598a3aedc5399bedbe7380cec25881ddef2309f2c7ac4ba83cc71bbe51a42"
       },
       {
         "id": "artifact.evidence.collect_timezone_observations",
@@ -5482,7 +5484,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:0fe9c77df8263cea886561c2915b72c460c9d6fe01a5968d1b7486c8c689357d",
-        "closureDigest": "sha256:c081ebd7da4700eddbbc5dec0cde4c58b485e610d6c64bb6bb7e9389a76fbd35"
+        "closureDigest": "sha256:d0da3c5b221124dcfb7527bcc19d2f8d8dcda5f6724880c4a667793901e91148"
       },
       {
         "id": "artifact.evidence.derive_time_gaps",
@@ -5507,7 +5509,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:58c7b04545c44fc0621bec82d14bed0e6eafa1e5332c81ec0d823519422c093e",
-        "closureDigest": "sha256:49a09aa57d35b320f4dc76bfcbde68c562aff288ee655e80e14cfb0092874271"
+        "closureDigest": "sha256:24fc2caea270dcaf40eaff52d2705df93a82104a0f623c5a92fc7e90ac66255d"
       },
       {
         "id": "artifact.evidence.estimate_dominant_timezone",
@@ -5549,7 +5551,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:c984f397b78447d6e76b607d5511784139a429e91b383444f7df8c8874ff4057",
-        "closureDigest": "sha256:67f15658c940912e39de65caf2b79b9a776d04e01d5955691367ef3de5d63daf"
+        "closureDigest": "sha256:5220f49c74aa3bc63fa80c06789537e643773dea610d9a2a24df84cfa1b18d06"
       },
       {
         "id": "artifact.evidence.index_keyguard_events",
@@ -5569,7 +5571,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:7803157f6a11c1e7e1e2295668f10c079507572ecadb02d304ee2bcc91290c38",
-        "closureDigest": "sha256:739da263d7f3e22aa7ff81c2a89bdcdb9f729470c900ca82677163c3e4a9c7b2"
+        "closureDigest": "sha256:9126684bb5998ec2d41284d866bc03e6597270579d3471a7e4454fb110bab0f7"
       },
       {
         "id": "artifact.evidence.index_raw_dates",
@@ -5589,7 +5591,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:e8c3f6d21f9ac45a3b10f878935adf333b0b05234426312fd77c154afb9c7ed6",
-        "closureDigest": "sha256:4b0af5630ac6c45ae638be9950d0677b72df8cfc847463d5b75312341e4cb28f"
+        "closureDigest": "sha256:0590b6de99012cc2f5146b2cffbe838e3ad45286596e0bd810a52b633de36e94"
       },
       {
         "id": "artifact.evidence.index_reboots",
@@ -5611,7 +5613,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:666c70941b2873f8aeb8d61aed636a0bc312d3624af7eaa535136fd293e90514",
-        "closureDigest": "sha256:b801c34fec9271204f48d04095ba3060ab88d7d9f815ac9a7bd4da806bcb8116"
+        "closureDigest": "sha256:a984ea70958c2c139e050d763bbb2474e8390e433346e3edfa10e6e0b2b2557c"
       },
       {
         "id": "artifact.evidence.index_screen_witnesses",
@@ -5633,7 +5635,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:8ce73446220bbfac3021221e2b27846881ddc3073e7cf0e4509c686a2bf15252",
-        "closureDigest": "sha256:62503224477948ffbf16e1fffc2a77103cfddb11ab1e6920c2595ab60b791d85"
+        "closureDigest": "sha256:92a1511cabdbeffc6ccb6241c064c42bda7b4fc78fca3c2c687cb498df6f307a"
       },
       {
         "id": "artifact.evidence.summarize_daily_apps",
@@ -5653,7 +5655,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:b3db1ec7bded8373c84deacbea7d7cceb399d89e4eb1fe7c8dc4c9092f7c83db",
-        "closureDigest": "sha256:9932ad9fd0e9979fdc9978315e51822d10dae6e9bf47d10192edc5ecadc80636"
+        "closureDigest": "sha256:5efe5e529f89f50d6fc02783b8213c3ecb629b03956fc4d070341e174ed63610"
       },
       {
         "id": "artifact.evidence.summarize_device_models",
@@ -5693,7 +5695,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:f017ca614beb1b007c94113ce3e11036d9bb3ebdb93b3d2b2d8420c7de98f65b",
-        "closureDigest": "sha256:d627ad18da09cbcc297ea731ed6f22941aab9c5871036e36e1f615d7e5fff4c5"
+        "closureDigest": "sha256:b785d51abf3c7cc4d6b57357459a3dbbe66b2047d1fe7d50026c7afbfc6ba233"
       },
       {
         "id": "artifact.evidence.summarize_row_selection",
@@ -5775,7 +5777,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:f4fc616482e0e6bedf7ee4dd1169245b6ca52556951a787302e8b99628be9872",
-        "closureDigest": "sha256:ceae753f9d2df3cffb90086ac6bb3b05cbadda6ff8d92a36891353bb4e9e318d"
+        "closureDigest": "sha256:cb343e64657577f6471c14663f858e12431b56713142c9332ab4fd3988562c04"
       },
       {
         "id": "artifact.policy.apply_compliance_threshold",
@@ -5796,7 +5798,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:707c1b6dba807cf3fc848113fe7009eb81527a423e5e9a9894b3b66f0f5e315b",
-        "closureDigest": "sha256:697bcc93447a67ce2b263c3fa5ceeced832142f89973ff6e067de8b0372d9eea"
+        "closureDigest": "sha256:ae7c052386d6c1340614a56173d4ed70a7bf595bff39c0bd9ad237bd88826731"
       },
       {
         "id": "artifact.policy.apply_concurrent_segment_floor",
@@ -5817,7 +5819,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:8904013bf6f69d28b97aa9c2337d844b28290b7af29e6ca70b411b8b5c34fcb8",
-        "closureDigest": "sha256:3597d4dd6d356124e20a3a511f968e89329cb373827b3e5d6afd26508e5871f0"
+        "closureDigest": "sha256:aa3e52d7b66ae37a5f9fc6a5b666f7296bd4df02880fdb1bac95869008e3cbc5"
       },
       {
         "id": "artifact.policy.apply_maximum_duration",
@@ -5838,7 +5840,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:231a2b168b5edd707c4edb0299aa533b1e40960fb058e9ccd288e4767e27d428",
-        "closureDigest": "sha256:85a2ee94f4671c398f37f980a45cc603ee7f3b4378e6abc53d3154fd0aafde37"
+        "closureDigest": "sha256:1adec6baa2957c278a6b1596944cbfd4a583cd2789f69c23505a5c3a6996c243"
       },
       {
         "id": "artifact.policy.assign_usage_session_ids",
@@ -5861,7 +5863,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:171c66a6a5d63640ea41ee7ae43323899a179eb85a89da420b942748736b2aa0",
-        "closureDigest": "sha256:8c0eb3664171ac1a4b76944ba9a99db723cb37f18c1f5a5cd133734001aa0b3f"
+        "closureDigest": "sha256:c98938fec3ec88d0987d8b3a4ec5e4146d93e0688f635edccfeefd94d655bda3"
       },
       {
         "id": "artifact.policy.classify_engagement",
@@ -5883,7 +5885,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:51cfbfbecfee52cce5ad0c66f1eec56062b5f45aa180af335bc1fcc60f74d532",
-        "closureDigest": "sha256:cd1eef69f2d5cae600634be1291f7bcbf7e053b0831a0bc646ac42ab27f74605"
+        "closureDigest": "sha256:2d9d7da5700929f67e4b174a6c6062f77333e6dce049bd6895102df0cede5978"
       },
       {
         "id": "artifact.policy.classify_screen_end_reasons",
@@ -5907,7 +5909,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:61cfa065211acaf008e1c121ccf36605457206cacc6ab871279cf7787a0ee9cd",
-        "closureDigest": "sha256:e574b25e5df7cf334ebd4d832cc0add9269e12a946b217cd825fa077c6b08521"
+        "closureDigest": "sha256:17640f5f0c6910a697ebd2baff91347ef039283d92af4e52751abfd33d1a0a4f"
       },
       {
         "id": "artifact.policy.flag_long_gaps",
@@ -5928,7 +5930,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:940f032df929e8fd2174325fde14212aa6d94b2f4bef906d49a0b774c164ebc7",
-        "closureDigest": "sha256:46cc8042c25a52e98e394aed48c5cb7363c1dd78782e30c92aa5730e5ac051dc"
+        "closureDigest": "sha256:c163c13dec36adbbd261c168d294ea6e09b380e90f6479e9b6a321f71b17c948"
       },
       {
         "id": "artifact.policy.flag_long_usage",
@@ -5949,7 +5951,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:7f68f489a8948d122962c76c59f5e872c75e103c589d2c6fdb2e4286add9e67d",
-        "closureDigest": "sha256:51e39c86888a34df3c6460ece3797e64a94ddd94e7d5829eb3f4d27fe7cfb4ad"
+        "closureDigest": "sha256:78a5d5a66a43a6fc8142edf8f7db319912c41dcd62837ab90a466048cee9db5d"
       },
       {
         "id": "artifact.policy.mask_excluded_app_events",
@@ -5972,7 +5974,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:57da7326388f5fdf530e20fdab1ed74600f37fc27d4767e955f35fc83cf687dd",
-        "closureDigest": "sha256:9c9096ef86992f338e0f911dceb83a4c4c0b5b5c04b8e6d2a9a883af84143009"
+        "closureDigest": "sha256:d0c90357cd68699762155aaa1aa8be1159ee9a140f9e67d790e1912380762752"
       },
       {
         "id": "artifact.policy.match_app_exclusion_rows",
@@ -5998,7 +6000,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:8e042743d496ef22481de78ac9793b45e25a68bd6ea1b26441b06b0159de8805",
-        "closureDigest": "sha256:6bdac67f43297009e3b79faa30235133e9ef664ccb1778e8cb6190c90588bfb4"
+        "closureDigest": "sha256:84e59f36437b70bfd9a261f16c2b385951eecfdbb5f2c804532d48d018d34854"
       },
       {
         "id": "artifact.policy.remove_selected_interaction_types",
@@ -6019,7 +6021,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:2b6a81f5b6c0c58797014db7e9431b0a046768190965a733ab5a5a4b3653d264",
-        "closureDigest": "sha256:cd1bc7a07e0037d6cbfa596e317ec02d7b3cd43137ee234fc44c906348c6fbe6"
+        "closureDigest": "sha256:5a7b78fd4d8f450715ae9ed0095653fb7f311fb9b54d1d8097af3f528fd99b9d"
       },
       {
         "id": "artifact.policy.resolve_effective_app_exclusions",
@@ -6044,7 +6046,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:deb401a7a8dbbeed53bf7897728204e1ba19147306de414a1010d0215999ffc0",
-        "closureDigest": "sha256:c80b4a4eeb9649c4d1f5f8fd812d3c54cf9d28c030837c1971e455bc8ed6b420"
+        "closureDigest": "sha256:ed01277aa2b2684f053c2b096c678db333c7213492e0a757e4f0c2721ee1ee69"
       },
       {
         "id": "artifact.policy.resolve_matcher_masks",
@@ -6066,7 +6068,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:639aa254851f0094ec43551e4a21c25c6d7a01181042a247a7fedfcfb8dd1a86",
-        "closureDigest": "sha256:ea8e3f9b6aa4bf821f5707e468573015f538be4d23c24338403e654d9259a660"
+        "closureDigest": "sha256:4de149576d3d91a20bf6a281be60befb9c02718e24dac595408e0edf4540d19d"
       },
       {
         "id": "artifact.policy.resolve_timezone_strategy",
@@ -6110,7 +6112,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:57fe064757a75d42121c2762056df167e16cee4d0ea73f1a4476caad5cccb329",
-        "closureDigest": "sha256:5decf49195ec9097ade396440b8d21285f32cea921d537b786e7d29ed4b1771f"
+        "closureDigest": "sha256:b2691792171a271c0241ef43ba0292b32bf7dc6831a755b7924f9455c0085386"
       },
       {
         "id": "artifact.policy.suppress_short_durations",
@@ -6132,7 +6134,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:5662fd9ed8fae700404ad70d1c8a1617bb268398bf2e8cbce3b85354b869c716",
-        "closureDigest": "sha256:db43f0e76d29752c4f8424b119dc0dae9e8c6161ad926d608ed58976ed4a17c4"
+        "closureDigest": "sha256:cca1afa937b20d82d314d985174f2b2cd2e5c9a254a88bbcab2db6ba76822125"
       },
       {
         "id": "artifact.publish.build_aggregate_tables",
@@ -6152,7 +6154,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:cd9c5cf5df642a1c1c3a5823fa3e51b5257c11051fbcc228ade0258a64395d88",
-        "closureDigest": "sha256:2b986413b3afb9bea47a7c6fda15412ca8f29c890da55ab08741d36dc1c795c4"
+        "closureDigest": "sha256:bd8e8b9c35c6a5b25a3cdac65f9b6efbc9fc90b80370b7b8652e19041e3f1d7a"
       },
       {
         "id": "artifact.publish.build_participant_amount_summary",
@@ -6169,7 +6171,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:3db6d771cbd5795323a4475a3cc2bd2c0a65233842ee9851bb4f353fd8cdfcfd",
-        "closureDigest": "sha256:cc75c34d210e38129ba57bb3b160df0a8441f8e4cc586d3b7eb18dd34c489095"
+        "closureDigest": "sha256:73195dfe49e3cf6d5d53c923527f5be012ffd346c9001925c21c33c9833be308"
       },
       {
         "id": "artifact.publish.build_review_data",
@@ -6188,7 +6190,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:b2a0c9edac2ee72f4b766c867cb094be37d73b106820aa06e55948b2312de845",
-        "closureDigest": "sha256:19aeb464852b46825d4acda378a2f1b80ab5826098d6b3a62ffe29cb0df90161"
+        "closureDigest": "sha256:ca6c3fe309c15afa39d7ff58ca087f75813cab060c9a6a5ca3e683ccb7a8ff94"
       },
       {
         "id": "artifact.publish.build_visualization_data",
@@ -6207,7 +6209,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:87428d973507281e9e460a2c29acb31826c9d21ea09183225639a681664eebf8",
-        "closureDigest": "sha256:dac06452b044128162ce74226540f06de23492e198e4beec530ae4a48943fe34"
+        "closureDigest": "sha256:c6def2948a86550a34a4d0880cec6513dd36cfc3e8adc7443dc039f260da84d4"
       },
       {
         "id": "artifact.publish.commit_workspace_bundle",
@@ -6224,7 +6226,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:074e1bd5ccb82eb0bdef02b3dba162879d89d79e194b2fa4cae423f50e056730",
-        "closureDigest": "sha256:4b6c8617c77b8e2a480bddf16367b8e17df98694db9959c221776ce8b6fc912a"
+        "closureDigest": "sha256:20e7e4a4470810dee2184b75118439ba8b701513f82bb58a73b2defbb6b503fa"
       },
       {
         "id": "artifact.publish.emit_lineage",
@@ -6243,7 +6245,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:ebda22e32902ba0bdaffc4eb176c82c3b6a719beb003fb5224de97613dd2899f",
-        "closureDigest": "sha256:ba63ce67232be90f4521930b43bad10b252dfef5cd674b591cedbf1316420105"
+        "closureDigest": "sha256:785ccb3b6c39e8da304c9f7223249c9f4fd1799d08a8c478aed8438403d7136c"
       },
       {
         "id": "artifact.publish.emit_provenance",
@@ -6281,7 +6283,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:9799ee0c9e9d8da5e1fcc62c629a9c3d324a9f36030cea45844236ddd71db205",
-        "closureDigest": "sha256:b4a2f0236af7b79591fc12cf42e92720d608b6048e3bfb3063a43e0d3ef1d030"
+        "closureDigest": "sha256:dba8cf8015fa40b81dfcd394aac6357faea254ac79dc6960da3efc7ff26f2d8f"
       },
       {
         "id": "artifact.publish.project_app_table",
@@ -6305,7 +6307,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:20ca22465739b0368a6387469b11a37d4c59125cfe075716ecbf2aa0b4471526",
-        "closureDigest": "sha256:b7fda7c34efce570dc764af77f3b6590de50a8d43b633d77872c6a0857284f7e"
+        "closureDigest": "sha256:4fb115abf3b78e14340ae9ac48ef5ce11a416f8652465e8bec216c4685294fa8"
       },
       {
         "id": "artifact.publish.project_credited_table",
@@ -6326,7 +6328,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:a9fe055cb7b108622a591dc45645619e3403692aa1ae6da37c2882047e8c8f44",
-        "closureDigest": "sha256:20b72d4f457f7c0b68d41667c9f7fda5191ad020d2060fcaef7bf426aac8e1bd"
+        "closureDigest": "sha256:015fcf6b922c14f23b5e93db3b8365e79f3e6baf1f24d49cf881a4589e88b66a"
       },
       {
         "id": "artifact.publish.project_screen_table",
@@ -6350,7 +6352,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:670e00d0f5d1efbe141454d5f53c400036124c01d21a568b6ecf226b8d5231ce",
-        "closureDigest": "sha256:b9f581ad40ff27ac37b287dfc3dd2c6f3520dfb909540772123aec22a619d36c"
+        "closureDigest": "sha256:193584fef1f8ac5a8a00737a48a57674d417d352b243d8dd84e7ad18a30f1ec0"
       },
       {
         "id": "artifact.quality.coalesce_duplicate_event_keys",
@@ -6370,8 +6372,8 @@
           "lineage",
           "audit"
         ],
-        "definitionDigest": "sha256:a4179a9578f235591e27591666a0adc4d397196d004bff5bf19d27652a76224a",
-        "closureDigest": "sha256:2e1f9ba0d461e824a67ddb847f777290e528083949dec21e19d277443282707d"
+        "definitionDigest": "sha256:cc4c4f25b69b5d1ffdcde38d8e962054213ab0b437937a4535dfe839251bc91b",
+        "closureDigest": "sha256:7e6882d4f0ad2c762a46290529b0dd0bfb31b2c9fae90b681050e18eb583d456"
       },
       {
         "id": "artifact.quality.disambiguate_duplicate_timestamps",
@@ -6390,8 +6392,8 @@
           "lineage",
           "audit"
         ],
-        "definitionDigest": "sha256:31a1172aab43d9f52701d4e2712148d9fa414be218060844c45a3259b1b0ef1a",
-        "closureDigest": "sha256:3e14e13249bc515d6f579c215a03aaa9c517697e794c98449c413a943a2a3608"
+        "definitionDigest": "sha256:e05e6f2114d478ffc02d3110dc4f9ef8a507ef6c38543c4c76cf7d2a49e94ca1",
+        "closureDigest": "sha256:43e04b6c2a85596192919bbe9a6be4230dc17f96e15faa7b2fa7f752b8328d6e"
       },
       {
         "id": "artifact.quality.remove_missing_timestamps",
@@ -6402,6 +6404,8 @@
         "consumerOperationIds": [
           "evidence.summarize_device_models",
           "publish.build_participant_amount_summary",
+          "quality.coalesce_duplicate_event_keys",
+          "quality.disambiguate_duplicate_timestamps",
           "source.decode_record_fields"
         ],
         "epistemicRole": "derived",
@@ -6432,7 +6436,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:a2d0e043bf8383d7cea4a7d95878fda317177a16d3bac4df89006546992d857b",
-        "closureDigest": "sha256:968f8bf0c82ae2960fdb48e10d467575a9891939609bed4c781f36a643a30004"
+        "closureDigest": "sha256:83d5e796a79cc3b6a47b570cb912353a7b16e3fdb435d073b52a38be4f7ed4d5"
       },
       {
         "id": "artifact.quality.select_timezone_eligible_records",
@@ -6474,7 +6478,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:b3be8f9d07d64188ff6bf7c084f0f2ff2c758fc25d92f38e9e135dd53f8fea12",
-        "closureDigest": "sha256:d9bd1a896c122f09fd9b55f038b4e77360b92f25c8b0d25877cb8682fd8203dc"
+        "closureDigest": "sha256:ccfc18c44edfd8d3d587c77bd0340d263f5bfce19d31b44eef5d08087b8888d3"
       },
       {
         "id": "artifact.reconstruct.construct_screen_intervals",
@@ -6501,7 +6505,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:ee7ed99bd8a46888d6686b6b3153ad145f062691b7e1c471987c0cc8395c0b2f",
-        "closureDigest": "sha256:aed23e904d8a12d42b57d0d4fe261f11ed86c0f57c6c6250e3bcb623b937c2d3"
+        "closureDigest": "sha256:ccd616902ae42a56d018f097e9949bb30102e0fab4ec5f46a322e056f9d61f91"
       },
       {
         "id": "artifact.reconstruct.derive_engagement_basis",
@@ -6523,7 +6527,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:716e137d9ce309934b799c6401613a80151613b4b7d758584747be5b20c2597b",
-        "closureDigest": "sha256:ec79616e75f06f176b162e69c3369107a8ae7fb1c59010864cad6444c3e08cd1"
+        "closureDigest": "sha256:027edaaba4e20f5866e2c59009ba099d710f11e389a80eaf26395a00af5711bc"
       },
       {
         "id": "artifact.reconstruct.discard_structural_events",
@@ -6544,7 +6548,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:f9854fc9b5cb70e03dd08823d8a827bfc1b90da5c4fef15012d9be2dcc3998ab",
-        "closureDigest": "sha256:2db591ebbd8b6e9a2996cf62b3b61466f18e470fd8c9e13002149d923f582173"
+        "closureDigest": "sha256:a69bd46e73a743ec277a166ea5a0505bf2ed290883a2b6b51d49e7fe97a807db"
       },
       {
         "id": "artifact.reconstruct.index_app_events",
@@ -6564,7 +6568,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:359fded6507513e19f2d316ff74add76283d27e09883c7e7d5857b61d453fc34",
-        "closureDigest": "sha256:cbba32f0b6fdc42807d78c0d186945455c0d6cbdd8c22b3d07b799d2f39abfe8"
+        "closureDigest": "sha256:d1544b50bb9899332366256f35cc8aeb1981d7656b06dea4148227cf2c559490"
       },
       {
         "id": "artifact.reconstruct.infer_screen_session_skeletons",
@@ -6585,7 +6589,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:8d6cf560f2ef94a719831c4f93801feee1ceb552f1c48620530eb2c80f9f5bd5",
-        "closureDigest": "sha256:c7875a49b2f9d33fc753aaf1b386e0dfd4f11fb9fdea470659fd9188c1041dcc"
+        "closureDigest": "sha256:3f97c4de7fc6bd3fc551ed7c2e85c19566c4f81adbe8762ca5efd6a5bad80396"
       },
       {
         "id": "artifact.reconstruct.match_app_episodes",
@@ -6606,7 +6610,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:66d5784bcc4c1cad4daef1df293489acdb23e91c8f558e6d248e64a8a593db26",
-        "closureDigest": "sha256:bba7931d36025202cdca36dfc00e4bb2a8c696a1df262357a21c93a79858abb9"
+        "closureDigest": "sha256:40458f4c00700b43adcdde88725956262984b5d307591d2789d661178f9e55eb"
       },
       {
         "id": "artifact.reconstruct.materialize_candidate_episodes",
@@ -6626,7 +6630,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:c8e57e8e3b233a2c2472eb81792e0c03872eb4f823167c370b34b01af5fa2254",
-        "closureDigest": "sha256:2d1e5516e5b88bf9f54a26cacc07210cc9057aceb34ce8802eaa423228457dd2"
+        "closureDigest": "sha256:3e741fa95798c403de2ec34dda44083064956e4bd7d2142a044d89faca378141"
       },
       {
         "id": "artifact.reconstruct.materialize_screen_sessions",
@@ -6649,7 +6653,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:088fe6cdfda996f924f745bf97656ca452f4f64b7d84b2981a19f8631f753270",
-        "closureDigest": "sha256:135ea1c9f6f80ee55666132cdf296a83f52c99ed9f634b5ced0ba5ae9d611b9e"
+        "closureDigest": "sha256:36d1ca8304eceab7e08fa161e335fb1a887dda15d234660a4eb35dbeebe8dabc"
       },
       {
         "id": "artifact.reconstruct.order_app_episodes",
@@ -6669,7 +6673,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:7915cc4c2c89820dd89a62405f6743a541734ed13fb505c68ed5ef33a68cb09d",
-        "closureDigest": "sha256:0ca7cc6deb9986c67948cc1420b27eba84cc967c447e3b9dd27aee7eaf20bb81"
+        "closureDigest": "sha256:4cba5bf14089beefd12986642b63f7abfc9d757dbf02169bfe2130f6a3f506f9"
       },
       {
         "id": "artifact.reconstruct.segment_concurrent_usage",
@@ -6690,7 +6694,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:bd5508a377b326dab563baf54d631414b67c0b84794c7e25a6f17dd01ad502b3",
-        "closureDigest": "sha256:4081d3d6871657b1b1f3586f447716c0419b2f6452ca5eb8eb178818a50f22af"
+        "closureDigest": "sha256:9ab5fe5e7aa9b52a7e3791c7e036953078e9133a0feb8195f0009e002728f779"
       },
       {
         "id": "artifact.source.attach_device_models",
@@ -6817,7 +6821,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:2403a492c78e0a93a09c62900ddeea5578391926ab10abcf33e3e7b5ac3d9a2f",
-        "closureDigest": "sha256:feecb3556c3dc47b09992138d4b70f0aaa38984677932cea83ea98e1d0da98bb"
+        "closureDigest": "sha256:1b4c34ebea302b5ab29c85d17a5544863a1df34417ce82a2a05bf29c2f7d76c4"
       },
       {
         "id": "artifact.study.index_survey_responses",
@@ -6858,7 +6862,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:042197cc577036d91e0a09368f796123508582593890b98b2fb26dcb097bc84d",
-        "closureDigest": "sha256:50a2e92791bc447424d161ff285059717e07f9eef1c4c2aa8df348563a3f3d40"
+        "closureDigest": "sha256:4ddfa52dfb5a398988fbcea44eeb4ecddd4e7f5c89d1f9d9c351501e34e0ec89"
       },
       {
         "id": "artifact.study.resolve_sharing_status",
@@ -6878,7 +6882,7 @@
           "audit"
         ],
         "definitionDigest": "sha256:c5fc7256aa395b72362ee33965842d5a7a5c322b8d585a42d729cc21ee5698f1",
-        "closureDigest": "sha256:fb93004df39a8076a12f9deb4409faea68c653f56ce1b816a501538bb2431fa5"
+        "closureDigest": "sha256:7ddac24b4a23e470ed7057d9c2254794bebfb37585908be1a515ed9f6ef24f99"
       },
       {
         "id": "artifact.time.apply_missing_timezone_rule",
@@ -8727,7 +8731,9 @@
           "apps_forcing_screen_open_file.application_label",
           "derived.screen_state_timeline",
           "derived.keyguard_timestamps",
-          "derived.b05_screen_intervals"
+          "derived.b05_screen_intervals",
+          "random_device_id",
+          "timeline_device_id"
         ]
       },
       {
@@ -11069,7 +11075,12 @@
           "raw_chronicle_csv.app_package_name",
           "raw_chronicle_csv.event_timestamp",
           "raw_chronicle_csv.timezone",
-          "raw_chronicle_csv.literature_source_data_row"
+          "raw_chronicle_csv.literature_source_data_row",
+          "raw_chronicle_csv.client_event_id",
+          "raw_chronicle_csv.random_device_id",
+          "raw_chronicle_csv.uncertain_reread",
+          "raw_chronicle_csv.activity_class",
+          "raw_chronicle_csv.event_type"
         ],
         "fieldWrites": [
           "row.membership",
@@ -11081,7 +11092,12 @@
           "interaction_type",
           "app_package_name",
           "event_timestamp",
-          "timezone"
+          "timezone",
+          "client_event_id",
+          "random_device_id",
+          "uncertain_reread",
+          "activity_class",
+          "captured"
         ],
         "fieldEdges": [
           {
@@ -11143,14 +11159,50 @@
             "from": [
               "raw_chronicle_csv.timezone"
             ]
+          },
+          {
+            "to": "client_event_id",
+            "from": [
+              "raw_chronicle_csv.client_event_id"
+            ]
+          },
+          {
+            "to": "random_device_id",
+            "from": [
+              "raw_chronicle_csv.random_device_id"
+            ]
+          },
+          {
+            "to": "uncertain_reread",
+            "from": [
+              "raw_chronicle_csv.uncertain_reread"
+            ]
+          },
+          {
+            "to": "activity_class",
+            "from": [
+              "raw_chronicle_csv.activity_class"
+            ]
+          },
+          {
+            "to": "captured",
+            "from": [
+              "raw_chronicle_csv.event_type",
+              "raw_chronicle_csv.timezone",
+              "raw_chronicle_csv.interaction_type",
+              "raw_chronicle_csv.app_package_name",
+              "raw_chronicle_csv.application_label",
+              "raw_chronicle_csv.username",
+              "raw_chronicle_csv.activity_class"
+            ]
           }
         ],
         "applicability": {
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:bdfa673cd279e64fd0548015abe09f0dcdd7f1d3f518f71f905b05048c341b27",
-        "closureDigest": "sha256:a7824e66ff3b64ffa08018fbaecda90fc256c25b2c20dfb73c28cc6a0db30523"
+        "definitionDigest": "sha256:620fcba115592d496e0c0f8303c61051c326d15614aafebd075723d1f65fb3e9",
+        "closureDigest": "sha256:985f001712edfbf6f275e50735f1468029e0926cfcf7276c06caace44e22fe7f"
       },
       {
         "id": "remove_missing_timestamps",
@@ -11188,7 +11240,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:a0f410fe5c4e4dd9f27cdff96ed5dc68bb0433cd78c43e39d05e065376606518",
-        "closureDigest": "sha256:7510bdf39be4924a9dd46636bc52ba37a03ec94a3ca4e6f04389e6ddc432ed56"
+        "closureDigest": "sha256:edfb0ee6a9e3516be9c86432edd73beb6dd2d692d948045d3cb928f3751c4daf"
       },
       {
         "id": "attach_device_models",
@@ -11230,7 +11282,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:16c057d418406092dd0b8a2608b55798e1eb91d221e733588a70c353607d2951",
-        "closureDigest": "sha256:bfbd77d9982bb141c651b5b3afec8fec1f77eaafe167804a5dd599c057f1891d"
+        "closureDigest": "sha256:404c9810f1f8d458977cc4b27c4c9d6dacaf179d384c85b0f8b93c2eb7decc66"
       },
       {
         "id": "canonicalize_source_rows",
@@ -11266,6 +11318,7 @@
         "fieldReads": [
           "study_id",
           "participant_id",
+          "random_device_id",
           "username",
           "application_label",
           "interaction_type",
@@ -11279,6 +11332,8 @@
         "fieldWrites": [
           "study_id",
           "participant_id",
+          "random_device_id",
+          "timeline_device_id",
           "possible_device_model",
           "username",
           "application_label",
@@ -11352,6 +11407,20 @@
             "to": "participant_id",
             "from": [
               "participant_id"
+            ]
+          },
+          {
+            "to": "random_device_id",
+            "from": [
+              "random_device_id"
+            ]
+          },
+          {
+            "to": "timeline_device_id",
+            "from": [
+              "study_id",
+              "participant_id",
+              "random_device_id"
             ]
           },
           {
@@ -11639,8 +11708,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:8bccbf8fb16e5c013a9c60614747129575a31a8664f6844b0fe761fadf498dc2",
-        "closureDigest": "sha256:61f4881e9c789061aa372229d9083ca2bd9ff1de6f912b9f90adf22a22699954"
+        "definitionDigest": "sha256:56954793994c951961f73ec9f68a09c451436534cd0eb629c980078993e603c5",
+        "closureDigest": "sha256:ab822bbea732d4f3cb2b9f107af8afa129f31daf61d4e880ccbf882130a9129f"
       },
       {
         "id": "order_source_records",
@@ -11664,7 +11733,9 @@
         "fieldReads": [
           "participant_id",
           "event_timestamp_ns",
-          "interaction_type"
+          "interaction_type",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "row.order"
@@ -11675,7 +11746,9 @@
             "from": [
               "participant_id",
               "event_timestamp_ns",
-              "interaction_type"
+              "interaction_type",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -11683,8 +11756,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:02ce2dfc56e8d225dc643a521b5fd6269f41f38b8584a9cbfdb0d83ec02016f8",
-        "closureDigest": "sha256:6085d1f948a19b5f5a0813df060d5ee71239eb8aaa8af129c405139f82ec113e"
+        "definitionDigest": "sha256:014650118003bfee9fadca04c0e5ac5a54a0cffb1f2d9d81541b1a81cf0fec1e",
+        "closureDigest": "sha256:830cac435188db5abff50e5d5073d94d822f882412f6aaa17e85c0c286078414"
       },
       {
         "id": "collect_timezone_observations",
@@ -11722,7 +11795,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:51ae76e0befddf7696aa2f64a755c1dbeb4699b5de5527d5d606dc9d6f5fe0d0",
-        "closureDigest": "sha256:113fc3642ce6415a67d5983ac876abff297402e3ed8bbe9d9247b444d65dcb3d"
+        "closureDigest": "sha256:eae83c061d0c14f42872d8b466c1b849d5d26f8d495c5ac2aab89c858655574c"
       },
       {
         "id": "estimate_dominant_timezone",
@@ -11760,7 +11833,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:dca450aea85648db823be00734ea25c78dde550a7d9e44135cc3d2ad3afb70a8",
-        "closureDigest": "sha256:57651b5e02a5e66fdfc009aa262e2a38fa41d0e2ec61c010ec331cb1795ad31a"
+        "closureDigest": "sha256:42c7416a5ed4311dfd3bf80089653f9b4d438e0d666312f241378b3a9e1c85d1"
       },
       {
         "id": "resolve_timezone_strategy",
@@ -11806,7 +11879,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:769c2bab4ffecf92d83b31c480d05774532c7f0d40d4120c13d04d13e2d057ce",
-        "closureDigest": "sha256:fc6cb427e936094512c8a319cf2e5315d89307df04a95911a3ccc7b0f53e91ef"
+        "closureDigest": "sha256:44be4deadd4ca3d1d3e3b72f6597218d80f54816442c5fb89624e04ca1d91e8a"
       },
       {
         "id": "standardize_event_clock",
@@ -11930,7 +12003,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:2e8e872b8dc89f25ce7a64ead8de4dea45c2180ce4216af5cfdc2d1cf11bf6be",
-        "closureDigest": "sha256:eefacceaacb8e12b70340c342411c7dbadcbbbebb80fa2c7ab26a77e9f69bec3"
+        "closureDigest": "sha256:3395fd3082acac38aabd88cedf73d38cd6878ca74a94136405380c0b153d7d78"
       },
       {
         "id": "summarize_row_selection",
@@ -11965,13 +12038,14 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:9fd248cdfbbdc381828f17f3d95c827ebf4929263c473ecbcaaa4e077312010a",
-        "closureDigest": "sha256:ff7def4bd4b3225dbede65cee6b4699a99801914571e0ca0997910a0e00b083d"
+        "closureDigest": "sha256:f3657bc54e0361c0d2b5672154d992f2eb0fb54916812332a3406042f3eb01c0"
       },
       {
         "id": "coalesce_duplicate_event_keys",
         "group": "dedup_and_order",
         "inputs": [
-          "standardize_event_clock"
+          "standardize_event_clock",
+          "remove_missing_timestamps"
         ],
         "operationIds": [
           "quality.coalesce_duplicate_event_keys"
@@ -11987,10 +12061,18 @@
         "sourceRoles": [],
         "sourceRoleBindings": [],
         "fieldReads": [
+          "study_id",
           "participant_id",
+          "random_device_id",
           "event_timestamp_ns",
           "interaction_type",
-          "app_package_name"
+          "app_package_name",
+          "application_label",
+          "username",
+          "client_event_id",
+          "uncertain_reread",
+          "activity_class",
+          "captured"
         ],
         "fieldWrites": [
           "row.membership"
@@ -11999,10 +12081,18 @@
           {
             "to": "row.membership",
             "from": [
+              "study_id",
               "participant_id",
+              "random_device_id",
               "event_timestamp_ns",
               "interaction_type",
-              "app_package_name"
+              "app_package_name",
+              "application_label",
+              "username",
+              "client_event_id",
+              "uncertain_reread",
+              "activity_class",
+              "captured"
             ]
           }
         ],
@@ -12010,8 +12100,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:cbaa93c777e02dd24b6c41aa6d38988b6e6d50879ff040733a88e55589c0f70a",
-        "closureDigest": "sha256:9a46f92397a3d1d5db11f2826431cd83e8a594ef0626c5a5b7d0e8c704bce80c"
+        "definitionDigest": "sha256:dc2fb7ed3337db9d2ba58a221a1199fee58ccee72387e83a9d2aa03327845870",
+        "closureDigest": "sha256:0aef791bbf6570d379387c2eaba8b259cf5ddcb7304462231536951137a38fa2"
       },
       {
         "id": "summarize_duplicate_groups",
@@ -12032,7 +12122,9 @@
         "sourceRoleBindings": [],
         "fieldReads": [
           "event_timestamp_ns",
-          "participant_id"
+          "study_id",
+          "participant_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.duplicate_group_count"
@@ -12042,7 +12134,9 @@
             "to": "derived.duplicate_group_count",
             "from": [
               "event_timestamp_ns",
-              "participant_id"
+              "study_id",
+              "participant_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -12050,14 +12144,15 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:9cdbcc5dc4faeb1d207773d82e6af15980cffd0ddd2521cf2af48171cd65c0cc",
-        "closureDigest": "sha256:2be84e0c27c83733bcf535607b0da668c6d262c099d7942af9741040a19e1910"
+        "definitionDigest": "sha256:a8fdd94ec18f4eef3b4b5c8a8d6bb70bbe94a806ff5991100b8c2dfa90994256",
+        "closureDigest": "sha256:48f52e256b79df7e2bfe553d654dae0c0fde97247b618ec3da1ddab6b428acde"
       },
       {
         "id": "disambiguate_duplicate_timestamps",
         "group": "dedup_and_order",
         "inputs": [
-          "coalesce_duplicate_event_keys"
+          "coalesce_duplicate_event_keys",
+          "remove_missing_timestamps"
         ],
         "operationIds": [
           "quality.disambiguate_duplicate_timestamps"
@@ -12077,11 +12172,17 @@
         "fieldReads": [
           "event_timestamp_ns",
           "interaction_type",
-          "participant_id"
+          "study_id",
+          "participant_id",
+          "random_device_id",
+          "timeline_device_id",
+          "activity_class",
+          "captured",
+          "client_event_id",
+          "uncertain_reread"
         ],
         "fieldWrites": [
-          "row.order",
-          "event_timestamp_ns"
+          "row.order"
         ],
         "fieldEdges": [
           {
@@ -12089,15 +12190,14 @@
             "from": [
               "event_timestamp_ns",
               "interaction_type",
-              "participant_id"
-            ]
-          },
-          {
-            "to": "event_timestamp_ns",
-            "from": [
-              "event_timestamp_ns",
-              "interaction_type",
-              "participant_id"
+              "study_id",
+              "participant_id",
+              "random_device_id",
+              "timeline_device_id",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "uncertain_reread"
             ]
           }
         ],
@@ -12105,8 +12205,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:ea6cfa4824fff461f92b7d9b80be9d8ddcc1bbeb5fcc4fe6b1eed0bb4d72cb14",
-        "closureDigest": "sha256:6f5095be6f343d1f51ebe29a920b8cd42487cd26407caff34b96c352a9af4a53"
+        "definitionDigest": "sha256:eae5532a84015e0e1e99fe707b20884a7faea73808ff63608533fce6d1cca902",
+        "closureDigest": "sha256:2e857c8a9ed39888fdef2ecf2c9ad92c98f926baa17ec54df2159f48cb7faa27"
       },
       {
         "id": "derive_time_gap_evidence",
@@ -12128,7 +12228,9 @@
         "fieldReads": [
           "event_timestamp_ns",
           "data_time_gap_hours",
-          "participant_id"
+          "participant_id",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "data_time_gap_hours"
@@ -12139,7 +12241,9 @@
             "from": [
               "event_timestamp_ns",
               "data_time_gap_hours",
-              "participant_id"
+              "participant_id",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -12147,8 +12251,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:66a918144b59c87275712a37d12f17ebf22d84a6538288a143170ceb3b48e88e",
-        "closureDigest": "sha256:37128cb08afc74bc85a7f96dd3b899d81ddc15ad9b734f0a65ddcf785b34ccfc"
+        "definitionDigest": "sha256:184ae7b6ba9c6afa347247ddfb309fcf742f3a54b57bc05f3aae72c7ab669739",
+        "closureDigest": "sha256:d4f05c1e5283e75e414afba07a9a086d0b7a1f58a7ee46b1ab258fb9e114ff9d"
       },
       {
         "id": "mark_app_policy_matches",
@@ -12238,7 +12342,7 @@
         },
         "canBypass": false,
         "definitionDigest": "sha256:fb2d3cc70e91dd4998d2e5e64ab9df20c124dd62987f2a09d06d09a68f47b50f",
-        "closureDigest": "sha256:346150167533e154f8475001c6d7ec274c9c69add9a505c557db991c380c9b3c"
+        "closureDigest": "sha256:9e8db5012abb414543a7fef030e23676a7f9b6c1a7614f2487aac396bfbe0860"
       },
       {
         "id": "index_keyguard_events",
@@ -12260,7 +12364,9 @@
         "fieldReads": [
           "event_timestamp_ns",
           "interaction_type",
-          "participant_id"
+          "participant_id",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.keyguard_timestamps"
@@ -12271,7 +12377,9 @@
             "from": [
               "event_timestamp_ns",
               "interaction_type",
-              "participant_id"
+              "participant_id",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -12300,8 +12408,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:d6cee2bb2e4b9961ae905188c49287bdfc7884a1650c3463faf76bfcd2a77403",
-        "closureDigest": "sha256:3afc36b9f6f93a8107f797a2bb77546d590cfaf3582de628f42cc32ba8a247e3"
+        "definitionDigest": "sha256:a12ec542338a66260b89ecb38d946be54a4f414f6006c02479e8e0a30a2a834e",
+        "closureDigest": "sha256:a45c36d4e897a723af5102fff4534ebce688ff4e956de1e4a3dfc632b6284421"
       },
       {
         "id": "infer_screen_session_skeletons",
@@ -12326,7 +12434,9 @@
           "app_package_name",
           "participant_id",
           "start_timestamp_ns",
-          "timezone"
+          "timezone",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.screen_state_timeline"
@@ -12340,7 +12450,9 @@
               "app_package_name",
               "participant_id",
               "start_timestamp_ns",
-              "timezone"
+              "timezone",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -12388,8 +12500,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:209553d3558eb45f4df0cd4fd9125d696cd8775cb1d2807e8e9925da590b503b",
-        "closureDigest": "sha256:00224c8fa610e6e58caf3589256ec5888344a35f03df1a3d20018a1fad146136"
+        "definitionDigest": "sha256:c55c96227bf1db0637647d46d638a2b0762007ccc999bddff19fbbb0e7dc0eaf",
+        "closureDigest": "sha256:31db2ddb8806f7f804fbf0350d8e17b305f7d64466b1d930410bf98de33d0801"
       },
       {
         "id": "construct_screen_intervals",
@@ -12452,6 +12564,10 @@
           "raw_chronicle_csv.app_package_name",
           "raw_chronicle_csv.timezone",
           "raw_chronicle_csv.literature_source_data_row",
+          "raw_chronicle_csv.client_event_id",
+          "raw_chronicle_csv.random_device_id",
+          "raw_chronicle_csv.uncertain_reread",
+          "raw_chronicle_csv.activity_class",
           "input_capability_evidence_file.schema_version",
           "input_capability_evidence_file.raw_input_sha256",
           "input_capability_evidence_file.participant_id",
@@ -12459,7 +12575,11 @@
           "input_capability_evidence_file.state",
           "input_capability_evidence_file.evidence_basis",
           "input_capability_evidence_file.evidence_reference",
-          "input_capability_evidence_file.evidence_sha256"
+          "input_capability_evidence_file.evidence_sha256",
+          "raw_chronicle_csv.event_type",
+          "study_id",
+          "timeline_device_id",
+          "random_device_id"
         ],
         "fieldWrites": [
           "derived.b05_applicability_receipt",
@@ -12485,6 +12605,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -12492,7 +12616,11 @@
               "input_capability_evidence_file.state",
               "input_capability_evidence_file.evidence_basis",
               "input_capability_evidence_file.evidence_reference",
-              "input_capability_evidence_file.evidence_sha256"
+              "input_capability_evidence_file.evidence_sha256",
+              "raw_chronicle_csv.event_type",
+              "study_id",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -12514,6 +12642,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -12521,7 +12653,11 @@
               "input_capability_evidence_file.state",
               "input_capability_evidence_file.evidence_basis",
               "input_capability_evidence_file.evidence_reference",
-              "input_capability_evidence_file.evidence_sha256"
+              "input_capability_evidence_file.evidence_sha256",
+              "raw_chronicle_csv.event_type",
+              "study_id",
+              "timeline_device_id",
+              "random_device_id"
             ]
           }
         ],
@@ -12559,8 +12695,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:51b8f86d119c1b58f5359d183ee42bd42f6313366a439d64b06ac71bcc7c36a5",
-        "closureDigest": "sha256:13f800b0678c54e3ec648b516faf68fa32d93eede48eba71d905691c39f39f04"
+        "definitionDigest": "sha256:6e0665a8d8f50aedd6ec558f443973d37429fcf083a88aee82c60996f9a89bbf",
+        "closureDigest": "sha256:4ae7f30f9fb45184aa86269d51d9bbf5460bc29c567bc202771f928775b1a980"
       },
       {
         "id": "classify_screen_sessions",
@@ -12636,7 +12772,9 @@
           "apps_forcing_screen_open_file.application_label",
           "derived.screen_state_timeline",
           "derived.keyguard_timestamps",
-          "derived.b05_screen_intervals"
+          "derived.b05_screen_intervals",
+          "random_device_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "row.membership",
@@ -12703,7 +12841,9 @@
           "broad_app_category",
           "codebook_fields",
           "codebook_genre_fields_cleared",
-          "usage_layer"
+          "usage_layer",
+          "random_device_id",
+          "timeline_device_id"
         ],
         "fieldEdges": [
           {
@@ -12732,7 +12872,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12761,7 +12903,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12802,7 +12946,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12831,7 +12977,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12860,7 +13008,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12889,7 +13039,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12918,7 +13070,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12947,7 +13101,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -12976,7 +13132,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13005,7 +13163,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13034,7 +13194,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13063,7 +13225,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13092,7 +13256,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13121,7 +13287,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13150,7 +13318,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13179,7 +13349,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13208,7 +13380,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13237,7 +13411,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13266,7 +13442,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13295,7 +13473,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13324,7 +13504,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13353,7 +13535,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13382,7 +13566,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13411,7 +13597,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13440,7 +13628,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13469,7 +13659,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13498,7 +13690,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13527,7 +13721,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13556,7 +13752,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13585,7 +13783,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13614,7 +13814,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13643,7 +13845,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13672,7 +13876,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13701,7 +13907,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13730,7 +13938,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13759,7 +13969,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13788,7 +14000,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13817,7 +14031,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13846,7 +14062,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13875,7 +14093,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13904,7 +14124,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13933,7 +14155,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13962,7 +14186,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -13991,7 +14217,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14020,7 +14248,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14049,7 +14279,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14078,7 +14310,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14107,7 +14341,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14136,7 +14372,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14165,7 +14403,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14194,7 +14434,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14223,7 +14465,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14252,7 +14496,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14281,7 +14527,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14310,7 +14558,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14339,7 +14589,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14368,7 +14620,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14397,7 +14651,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14426,7 +14682,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14455,7 +14713,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14484,7 +14744,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14513,7 +14775,9 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -14542,7 +14806,21 @@
               "apps_forcing_screen_open_file.application_label",
               "derived.screen_state_timeline",
               "derived.keyguard_timestamps",
-              "derived.b05_screen_intervals"
+              "derived.b05_screen_intervals",
+              "random_device_id",
+              "timeline_device_id"
+            ]
+          },
+          {
+            "to": "random_device_id",
+            "from": [
+              "random_device_id"
+            ]
+          },
+          {
+            "to": "timeline_device_id",
+            "from": [
+              "timeline_device_id"
             ]
           }
         ],
@@ -14561,8 +14839,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:35fc33beb16b26ef286ab91b6c06edcb9735bd6e8cd507ed166a29bd9e679783",
-        "closureDigest": "sha256:acb59539b2d1bb3154d67cd5295666c7f09eddbef2e471702f5b91a90078a411"
+        "definitionDigest": "sha256:6b1fa01ac8f8c92fdeb903ed8d1ecdb2035c45379e2087b259d6a45f9445e37f",
+        "closureDigest": "sha256:45e9e8c249f5c55fb2b66060320b1300434ab75373da0e9a374b74673bd6cd0e"
       },
       {
         "id": "resolve_excluded_packages",
@@ -14601,7 +14879,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:caaf22aa8304bfaacc8c57c7b9cfd689c80fbf044cfa24bf889f61844ce0f6e9",
-        "closureDigest": "sha256:29cfc2c2c1958244425c81832f456860a375fe5ba26e4d6820b03356fa2f77ff"
+        "closureDigest": "sha256:eaae16520e0f328fe502062fd193972be1a3a3c0d466e108e19fc3b891de3d5e"
       },
       {
         "id": "mask_excluded_app_events",
@@ -14642,7 +14920,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:53d28767be3ae310d28daff424a39dacbcebddc3a4bd32e683a69c86d78435e8",
-        "closureDigest": "sha256:6a4281bf93a07a3de9220a5bb05cb4e1922c6618cdda449fbb038d24ce65b885"
+        "closureDigest": "sha256:13a7ed0218b79a3f6c75ba80f1c83d4802ad23ee2ddc3c80a3c6466302b92a64"
       },
       {
         "id": "build_app_event_index",
@@ -14709,7 +14987,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:36d1221ca612735920b6fe474357ba4da852a7d936b5aed7d4e9e53c00402dcd",
-        "closureDigest": "sha256:c8e7c1745d8f2915ba34b4f0dde4c97300a97c3bef66302329c99061ae0e15fd"
+        "closureDigest": "sha256:2965aa24125440aeb258f99e74b48ce36204bd6bb1aa7068b172bd905964da03"
       },
       {
         "id": "match_app_episodes",
@@ -14780,6 +15058,10 @@
           "raw_chronicle_csv.app_package_name",
           "raw_chronicle_csv.timezone",
           "raw_chronicle_csv.literature_source_data_row",
+          "raw_chronicle_csv.client_event_id",
+          "raw_chronicle_csv.random_device_id",
+          "raw_chronicle_csv.uncertain_reread",
+          "raw_chronicle_csv.activity_class",
           "input_capability_evidence_file.schema_version",
           "input_capability_evidence_file.raw_input_sha256",
           "input_capability_evidence_file.participant_id",
@@ -14792,8 +15074,12 @@
           "event_timestamp",
           "event_timestamp_ns",
           "interaction_type",
+          "study_id",
           "participant_id",
-          "screen_interval_id"
+          "screen_interval_id",
+          "raw_chronicle_csv.event_type",
+          "timeline_device_id",
+          "random_device_id"
         ],
         "fieldWrites": [
           "derived.matcher_output",
@@ -14827,6 +15113,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14839,8 +15129,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -14857,6 +15151,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14869,8 +15167,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -14887,6 +15189,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14899,8 +15205,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -14917,6 +15227,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14929,8 +15243,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -14947,6 +15265,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14959,8 +15281,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -14977,6 +15303,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -14989,8 +15319,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15007,6 +15341,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15019,8 +15357,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15037,6 +15379,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15049,8 +15395,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15067,6 +15417,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15079,8 +15433,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15097,6 +15455,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15109,8 +15471,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15127,6 +15493,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15139,8 +15509,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15157,6 +15531,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15169,8 +15547,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15187,6 +15569,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15199,8 +15585,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15217,6 +15607,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15229,8 +15623,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           },
           {
@@ -15247,6 +15645,10 @@
               "raw_chronicle_csv.app_package_name",
               "raw_chronicle_csv.timezone",
               "raw_chronicle_csv.literature_source_data_row",
+              "raw_chronicle_csv.client_event_id",
+              "raw_chronicle_csv.random_device_id",
+              "raw_chronicle_csv.uncertain_reread",
+              "raw_chronicle_csv.activity_class",
               "input_capability_evidence_file.schema_version",
               "input_capability_evidence_file.raw_input_sha256",
               "input_capability_evidence_file.participant_id",
@@ -15259,8 +15661,12 @@
               "event_timestamp",
               "event_timestamp_ns",
               "interaction_type",
+              "study_id",
               "participant_id",
-              "screen_interval_id"
+              "screen_interval_id",
+              "raw_chronicle_csv.event_type",
+              "timeline_device_id",
+              "random_device_id"
             ]
           }
         ],
@@ -15269,8 +15675,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:8d974fedc5215017489d40eacc5248d6665c1aa185b97294745e9ee9848f52e8",
-        "closureDigest": "sha256:556972275b10a3039ef2179f3e59ae92377c3be3526269265950dedce7f6a5ba"
+        "definitionDigest": "sha256:30db634d62651cc9a951bf26737d83e164068659316c96baf52ebba86bc77817",
+        "closureDigest": "sha256:ee3b97e2da80b189e03c67c6f5dc75a472d0bab2b44587ca3b93195e7ebd9304"
       },
       {
         "id": "materialize_candidate_episodes",
@@ -15442,7 +15848,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:f0908f7e5af2844f0a0da79b02672dfcc4f1d61cff0f396d2608b94f4034bb4b",
-        "closureDigest": "sha256:de71daae92f06ff746c2f8de449cae4fb82212171ab3a6b28b796be4812f732e"
+        "closureDigest": "sha256:cc07d11a8bbf027602e1d82ad4304b7256e1977406ea5311028235509afbde9d"
       },
       {
         "id": "classify_episode_durations",
@@ -15818,7 +16224,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:a265db98663c0af91c04b62f18e80be3d9dd43fd9610e904dd3cf1406b5a2275",
-        "closureDigest": "sha256:7e75fdd5247ba861067222c0ee72b7e7b296cd5970dbdbb066549eca750262b5"
+        "closureDigest": "sha256:ea5eda4ff5ed187aa7f74efc4872d9accb6a97368f576b645997cd6561c4b444"
       },
       {
         "id": "apply_app_inclusion_policy",
@@ -15891,7 +16297,9 @@
           "filter_file.app_filter_category",
           "filter_file.known_application_labels",
           "filter_file.label_or_note",
-          "filter_file.application_label"
+          "filter_file.application_label",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "row.membership",
@@ -15922,7 +16330,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -15945,7 +16355,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -15968,7 +16380,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -15991,7 +16405,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16014,7 +16430,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16037,7 +16455,9 @@
               "filter_file.app_filter_category",
               "filter_file.known_application_labels",
               "filter_file.label_or_note",
-              "filter_file.application_label"
+              "filter_file.application_label",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -16046,8 +16466,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:089be77f6685dc7a8caec360a7de2403b6f4381e7a97edaa95cbb785788bf347",
-        "closureDigest": "sha256:3cf3bf5778e7a3b5a9fa1e3583d076cebb4f42f3762f556a10e1139795169606"
+        "definitionDigest": "sha256:4316b99c9529f6b92ded11a652c8ea44fed8fe03516f6efbe6bd6f4a8ecdb74f",
+        "closureDigest": "sha256:430a1ab773c1e619387f41600092501ca0c287db6f4df046ff47d676b9c2b621"
       },
       {
         "id": "order_app_episodes",
@@ -16086,7 +16506,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:69602366b90cf9732754db80b8d5f7912f52ed0a8705798840abd6d1decd848d",
-        "closureDigest": "sha256:173986a135efa649dc72280bc98e2e541cf86331a6d08871a375cef4b2e991f0"
+        "closureDigest": "sha256:50eda5c3286ea09870315cf2a8d5fe07e7835791206d57181aa57a8a6f15b695"
       },
       {
         "id": "segment_concurrent_usage",
@@ -16137,7 +16557,9 @@
           "minimum_duration_blank_applied",
           "derived.junk_packages",
           "background_apps_file.package_name",
-          "background_apps_file.app_package_name"
+          "background_apps_file.app_package_name",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "row.membership",
@@ -16162,7 +16584,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16177,7 +16601,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16192,7 +16618,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16207,7 +16635,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16222,7 +16652,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16237,7 +16669,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16252,7 +16686,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16267,7 +16703,9 @@
               "minimum_duration_blank_applied",
               "derived.junk_packages",
               "background_apps_file.package_name",
-              "background_apps_file.app_package_name"
+              "background_apps_file.app_package_name",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -16276,8 +16714,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:1c3cda274f4b93ef2a956281190dc0b2e8651c4b021909dc71c0f4405702f624",
-        "closureDigest": "sha256:348e6207306f0916d429d56a650e9a749bbbbb37bd59fe370c719e3804d54459"
+        "definitionDigest": "sha256:3d1573bed05167f6520f6ae1b0e3e7bee5d719f87835bf5d07bba7d33f9fc1e2",
+        "closureDigest": "sha256:48cb24dabf27e5a66a0d26826b4388b702b5e5f01ed3c809a2e446deba26aaa0"
       },
       {
         "id": "join_app_codebook",
@@ -16348,7 +16786,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:85d26556e48bc2582af631b1048fe1c91d37204587abe02854f3ee11ae970fd6",
-        "closureDigest": "sha256:b9fd5658a41cea64658714dc573ba0b136d6f51d82cf9bf65adf5dc336c458ba"
+        "closureDigest": "sha256:af98f0ab2e797eb8935fec71d283b5e07447d0fd9f166d381f92a93ae3429048"
       },
       {
         "id": "derive_broad_category",
@@ -16406,7 +16844,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:056ac512e2230cf20f4288f9aa56d30206acdb296ae6a70444c71a50f08b5a74",
-        "closureDigest": "sha256:93e8e49be38dd56d2fbeb10b60b8053dd9e50d7036977581c5996b5ecc5839e0"
+        "closureDigest": "sha256:865b5e0ec2533618dcb7908bf17c65f24aaf48a05081a1dd206f7fa5ca9141ef"
       },
       {
         "id": "collapse_app_genre",
@@ -16476,7 +16914,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:61b8dd7ddf10ce66cf6ae2ddf5f9140578e3b1534f60ad626855a6e3d2e9af94",
-        "closureDigest": "sha256:76888113c24dfb1ac52c23cb2c96b264b75d68fa3ee72515117ac14e0969da94"
+        "closureDigest": "sha256:322417eb85d909bd5c1704157f0c9f3a0c8ccf9b57cc7ccf4a7616ad64b8a438"
       },
       {
         "id": "derive_engagement_basis",
@@ -16515,7 +16953,9 @@
           "any_app_new_engage_30s",
           "any_app_new_engage_custom",
           "any_app_switched_app",
-          "any_app_usage_time_gap_hours"
+          "any_app_usage_time_gap_hours",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "valid_app_new_engage_30s",
@@ -16630,8 +17070,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:328984b094f699145af8989023ed003a12a7f3f6581246438745142decb02117",
-        "closureDigest": "sha256:8e0e671917e0de9b2f7bec955b365c30e32e74d28a10640a7068a921cde55259"
+        "definitionDigest": "sha256:446ad59796496df22e66346a3757399a7fba39aacba7e6c5e5ed132ae4eb3893",
+        "closureDigest": "sha256:97adfeca5a34637634c0a8f16beec45d18369a79f8f781a9f4db0ba550ee2ecc"
       },
       {
         "id": "apply_episode_flags",
@@ -16679,7 +17119,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:eea7d8dee6f2e04bcc499ec92fa8ee4121adb8bb8314a5b54d83094b4f97ac3f",
-        "closureDigest": "sha256:4a85a3a22a3d20c34d0cd4b6b1a1e6cd11fdc84748f249279455db9928b5f52a"
+        "closureDigest": "sha256:e5cb3f779fa4936e419a948429c23f4f20db2a28fdcee2696a3d2e05544c0c0a"
       },
       {
         "id": "suppress_excluded_timing",
@@ -16724,7 +17164,9 @@
           "maximum_duration_aggregate_eligible",
           "raw_episode_start_timestamp_ns",
           "raw_episode_stop_timestamp_ns",
-          "maximum_duration_trimmed_ns"
+          "maximum_duration_trimmed_ns",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "start_timestamp_ns",
@@ -16760,7 +17202,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16788,7 +17232,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16816,7 +17262,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16844,7 +17292,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16872,7 +17322,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -16900,7 +17352,9 @@
               "maximum_duration_aggregate_eligible",
               "raw_episode_start_timestamp_ns",
               "raw_episode_stop_timestamp_ns",
-              "maximum_duration_trimmed_ns"
+              "maximum_duration_trimmed_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -16909,8 +17363,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:055793ae9abf7f3b4879f93440aa74b325393f8dbc1df87324b688cea80b5099",
-        "closureDigest": "sha256:ed3a8fbfbf4d0f66a4e1274cccc12223122e1d8ffdc4ffddc8fed0719f31073e"
+        "definitionDigest": "sha256:f41b06fe2e6cdc9ed3579d11540adbb77fb8574a3a635d3ce1a5d423b7e0e961",
+        "closureDigest": "sha256:edf83d24001aa00cbc84f820317a3f4c2a5075f4f661142fbcc4020ac2619cf4"
       },
       {
         "id": "remove_selected_interaction_types",
@@ -16955,7 +17409,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:34b859eeb468beef40466ea17e2101ed57dc4bc6939e6869de0989ec69e7ff1e",
-        "closureDigest": "sha256:cee32ef67565c9f9b07ec61fa0f0d2ab970187afbcfd601d381ee8109918d89e"
+        "closureDigest": "sha256:1d980e6cfe81e1b04fbda3733bfaa2e5a7e13a9d24047c318c4b8bdcb5113085"
       },
       {
         "id": "remove_zero_duration_rows",
@@ -17036,7 +17490,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:2289abfac633a4af84499df9df6e2372843e2c6652ad128814c886ea3cb9d789",
-        "closureDigest": "sha256:f15677fbb5bbaa34587439c3177c4b3917dad1134d7fb1e15592d52077b15053"
+        "closureDigest": "sha256:1d1e621c322f7e45d122fbfc9eb1db4d0219cd40a781d9a5668f8badb2295753"
       },
       {
         "id": "assign_usage_session_ids",
@@ -17068,7 +17522,8 @@
           "app_package_name",
           "start_timestamp_ns",
           "stop_timestamp_ns",
-          "any_app_usage_flags"
+          "any_app_usage_flags",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "usage_session_id",
@@ -17085,7 +17540,8 @@
               "app_package_name",
               "start_timestamp_ns",
               "stop_timestamp_ns",
-              "any_app_usage_flags"
+              "any_app_usage_flags",
+              "timeline_device_id"
             ]
           },
           {
@@ -17098,7 +17554,8 @@
               "app_package_name",
               "start_timestamp_ns",
               "stop_timestamp_ns",
-              "any_app_usage_flags"
+              "any_app_usage_flags",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17107,8 +17564,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:ebcddc4bbdb2ded63c75b95200cf8b2b19dc16e24e6a630af3a4ceef889d6bc6",
-        "closureDigest": "sha256:1ee5cd308bec5fbf90a57b4ed7a371034d3c77ab5605d66a27861fae989d0fa7"
+        "definitionDigest": "sha256:85eb98055fc01dae3a59e9aee368fa07844ecacbfd10297da433b747d7c1d60c",
+        "closureDigest": "sha256:5aaa9fb4ae22eaf58349485b4db86e0d1de2e384b34301e80c435a5aa922bf5b"
       },
       {
         "id": "identify_credit_eligible_sessions",
@@ -17160,7 +17617,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:c87a1063c1a17beab6619f8cf910332fae7e7d623e5ed3d113393f8cedda4a28",
-        "closureDigest": "sha256:f5109c2251abfea2d0c0459ba6817533ca0d2dbae012efcf8bacb4d9549845e4"
+        "closureDigest": "sha256:58e59c0b09bd3a298d9683a0106f6688d579cf4ce79746e190910e97f0c00a2d"
       },
       {
         "id": "build_activity_witness_indexes",
@@ -17190,7 +17647,9 @@
         "fieldReads": [
           "participant_id",
           "interaction_type",
-          "event_timestamp_ns"
+          "event_timestamp_ns",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.liveness_substrate"
@@ -17201,7 +17660,9 @@
             "from": [
               "participant_id",
               "interaction_type",
-              "event_timestamp_ns"
+              "event_timestamp_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17219,8 +17680,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:bda180252a35a45b4f697b2444108f836d52acec3b13a7cc7b64cfb60e7bd521",
-        "closureDigest": "sha256:d13d9b9e006369f3219943b1b08d0070d28a1b4b2db040f8be3ba71e48d61058"
+        "definitionDigest": "sha256:12c875e43a424831e8df8a88ee1247e75ea4d25fb5842fb631b0e8ff4e423034",
+        "closureDigest": "sha256:61de34a620a3dc8fdac0ec4d5c4fb7a75558a62cf9dff7f25156b79505e31005"
       },
       {
         "id": "assess_screen_evidence_capability",
@@ -17243,7 +17704,9 @@
         "fieldReads": [
           "participant_id",
           "derived.credit_partition",
-          "derived.liveness_substrate"
+          "derived.liveness_substrate",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.screen_incapable_participants"
@@ -17254,7 +17717,9 @@
             "from": [
               "participant_id",
               "derived.credit_partition",
-              "derived.liveness_substrate"
+              "derived.liveness_substrate",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17272,8 +17737,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:1bdebda839e35be2be41c70addc5ca9f74e9a36b1cc1bc6ed7766bdf4e3313a4",
-        "closureDigest": "sha256:f80bb6348dfe4f59b6b3b13bc2d820ee6e978e463c5929f61e91bab33e730702"
+        "definitionDigest": "sha256:dc08157077853e7109329f1ec5fe12f2204e19320f57f8beb284de0fc03b07f7",
+        "closureDigest": "sha256:13d023f7a07a4b21380d9121b93ad272ba47583d36833b1c4d46de60e14154b2"
       },
       {
         "id": "summarize_daily_apps",
@@ -17296,7 +17761,9 @@
           "participant_id",
           "date",
           "app_package_name",
-          "derived.credit_partition"
+          "derived.credit_partition",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.day_app_counts"
@@ -17308,7 +17775,9 @@
               "participant_id",
               "date",
               "app_package_name",
-              "derived.credit_partition"
+              "derived.credit_partition",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17326,8 +17795,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:5d46b2af51375df7fbd8cc4d1536c1add3cc8325207344f26fdfe4da8590b63b",
-        "closureDigest": "sha256:8a728e8f6a2976bf1e1e89d0644122ccfaa1e101f04b58aee7725b3f726281fd"
+        "definitionDigest": "sha256:2308dad8879ab1cf4b31212c92d9d7d275e98f85f9cbb0809a9d241d446f79ec",
+        "closureDigest": "sha256:3c10f42456d3bf5bea43e0c4f6cafd94d9347358682b6101b3e850b2732f7ef5"
       },
       {
         "id": "derive_credited_intervals",
@@ -17370,7 +17839,9 @@
           "stop_timestamp_ns",
           "derived.credit_partition",
           "derived.liveness_substrate",
-          "derived.day_app_counts"
+          "derived.day_app_counts",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.credit_decisions"
@@ -17385,7 +17856,9 @@
               "stop_timestamp_ns",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.day_app_counts"
+              "derived.day_app_counts",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17403,8 +17876,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:ac66082a410ce6bad87feda332ed0e6296a74fde08671ab5b06a29fe0c7bded1",
-        "closureDigest": "sha256:abfb1f69f3e47af4037a7a57f99e6a1cdd89ff43c9c41f3ee489ba41f370c4b0"
+        "definitionDigest": "sha256:4c08255b75673d0f4eda59b744d3ef14d2dfec0e1c0e54398a2966b09b4757ab",
+        "closureDigest": "sha256:17f559ebc21dc6f222c73c3817e57a80f943e005c9145f201966c256121e3e10"
       },
       {
         "id": "materialize_credited_rows",
@@ -17431,7 +17904,9 @@
           "timezone",
           "derived.credit_partition",
           "derived.liveness_substrate",
-          "derived.credit_decisions"
+          "derived.credit_decisions",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "row.membership",
@@ -17458,7 +17933,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17469,7 +17946,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17480,7 +17959,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17491,7 +17972,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17502,7 +17985,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17513,7 +17998,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17524,7 +18011,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17535,7 +18024,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17546,7 +18037,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17557,7 +18050,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17568,7 +18063,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17579,7 +18076,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17590,7 +18089,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           },
           {
@@ -17601,7 +18102,9 @@
               "timezone",
               "derived.credit_partition",
               "derived.liveness_substrate",
-              "derived.credit_decisions"
+              "derived.credit_decisions",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17619,8 +18122,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:d4b69e76dd340209b8047fac9ac197052e88a77324e6517baa189fd172ef8c6e",
-        "closureDigest": "sha256:0c6a7ae8be9dc037a0a779e3785a5cc550b87de915b1b9593ffba99cf1155cf0"
+        "definitionDigest": "sha256:9bbdfc9c8bc873cc3e8293dfd4b9ec40e62418d2ccd312267a1a4750c1ec05f2",
+        "closureDigest": "sha256:c070933528ebec4a0764d5b6d35a6b1678aacf37b4e893b51f95538b3b113475"
       },
       {
         "id": "assemble_credit_outputs",
@@ -17674,7 +18177,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:8a05e01771e554ab226872db86e6be581508dc2d916817da0bbadcf02dae4efc",
-        "closureDigest": "sha256:ca3148b7c94ba52776d39f089fcdf2ff61e15fae65a872157a98371c5deae71b"
+        "closureDigest": "sha256:0017a819b590cb4e297a3ddb69a880b5cefa83f322fbd22892082626ac3fdef7"
       },
       {
         "id": "select_notification_events",
@@ -17737,7 +18240,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:83427a78735e6442128144c0584a23777c71190565ee47b3b7476dd0102a17f9",
-        "closureDigest": "sha256:2994e0c7640314dfd05b7d9a8ee88bffa10408b9ba0e69a7bcd1169857edb8e7"
+        "closureDigest": "sha256:08732918080faf6a9fff6b0aa54a1f42045d62532f2a9e5ea6b362c6c4cbaea3"
       },
       {
         "id": "index_observed_usage_spans",
@@ -17758,7 +18261,9 @@
           "participant_id",
           "app_package_name",
           "start_timestamp_ns",
-          "stop_timestamp_ns"
+          "stop_timestamp_ns",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "derived.observed_usage_spans"
@@ -17770,7 +18275,9 @@
               "participant_id",
               "app_package_name",
               "start_timestamp_ns",
-              "stop_timestamp_ns"
+              "stop_timestamp_ns",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17792,8 +18299,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:1b0e8bf5c838a531a46ef5e0e7e524219db40c1270b30d994d9b52b56e4d593f",
-        "closureDigest": "sha256:e894360aa281fb1249b04305406057e63c05d50d66a7c8414103f16aeb3ab9e5"
+        "definitionDigest": "sha256:2c30bec8e003f24779ceaa19b862304c0925e9fb09b1d78c6b1518363c46bc9b",
+        "closureDigest": "sha256:946b33e920b17c9f600255cf65367aa6728ce94074f5007a941e889066927f58"
       },
       {
         "id": "classify_notification_contacts",
@@ -17816,7 +18323,9 @@
           "app_package_name",
           "event_timestamp_ns",
           "any_app_usage_flags",
-          "derived.observed_usage_spans"
+          "derived.observed_usage_spans",
+          "study_id",
+          "timeline_device_id"
         ],
         "fieldWrites": [
           "any_app_usage_flags"
@@ -17829,7 +18338,9 @@
               "app_package_name",
               "event_timestamp_ns",
               "any_app_usage_flags",
-              "derived.observed_usage_spans"
+              "derived.observed_usage_spans",
+              "study_id",
+              "timeline_device_id"
             ]
           }
         ],
@@ -17851,8 +18362,8 @@
           ]
         },
         "canBypass": true,
-        "definitionDigest": "sha256:0ef486ddd492af4c9104b11745bf2190aedbf55e33d6cd267a78783bc9e8ce07",
-        "closureDigest": "sha256:d0ec105a89e26998e9990d949fd4e60b4126feff6281f9e528e28fd4af977c7e"
+        "definitionDigest": "sha256:5290c49c8f0e5753ad04b5e0d34b8def960184f370eec634961e65e3c80c5014",
+        "closureDigest": "sha256:78c8cbd75e4dfcab28a59a187082eb6704a3ced619d3b377eb0d72b621a0ae05"
       },
       {
         "id": "assemble_notification_contact_outputs",
@@ -17996,7 +18507,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:e7b1b881753ebc2ecd345904ea5dcf0956a0dc7e69a0403fe9994f7fb223039f",
-        "closureDigest": "sha256:28503932c23165f28cdb0bed11094f9fdaa7cb08094df5f341bd96eedd0d2bab"
+        "closureDigest": "sha256:cec56b5f7cad412ff7741826f098e018230dab0cc85820afd8aeb1519c485f8d"
       },
       {
         "id": "sample_polled_timeline",
@@ -18049,7 +18560,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:c12e93c0e0150aa56a154df3cfab5b3c37a559797b608fa3f9fcfda70b05c244",
-        "closureDigest": "sha256:32d4fa0982f5e1b0b3726216686e712ba7be8131bf086edc7e20d9630bee7e3f"
+        "closureDigest": "sha256:0b8b7e159f67a2eae315f53196ad5e5de030e594f20a18e8fa8dcb3fc786da47"
       },
       {
         "id": "group_polled_runs",
@@ -18104,7 +18615,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:bdb510df1238e9cb0cd814038e45878a5a2c797b9fbe42ca67e9df44709f503c",
-        "closureDigest": "sha256:e1b34fb99dd4c642bb31410110d1d98f8eae45aba695966bc3e4ea25cbf05270"
+        "closureDigest": "sha256:cd3dbd57510401afcbf03938d5e7b7c788eb7a65796ec63f905e9caddad811f7"
       },
       {
         "id": "materialize_polled_rows",
@@ -18199,7 +18710,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:936320bc5c53dd161c0d9d71d688408cded201548a13773bd3f0898e3802169c",
-        "closureDigest": "sha256:1d59b3b0319b691d68dd2fc7f7a3bff2ff4bab418c4b16f17eb600528634632d"
+        "closureDigest": "sha256:d9393416cc21c003bc95574c0d15267690bddec653ec0fc90b3a3acedb4e09e9"
       },
       {
         "id": "assemble_polled_emulation_outputs",
@@ -18341,7 +18852,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:86e9732ee15cd9f933b0dd8c007bb23448bf5a81689b28dfe94926eeb308c56b",
-        "closureDigest": "sha256:84334055c34685c4c0bcf658577df810302caec94c340c4c1d5fab0842195a3d"
+        "closureDigest": "sha256:23e16a6dbc53840deeb865016cd796c7500e98fde138f3758429fee82a5918c4"
       },
       {
         "id": "resolve_participant_windows",
@@ -18411,7 +18922,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:114c7c5c5ae02ca45ff12f877ab61732fde8787f7f31a3d9210b2e70b19f35ac",
-        "closureDigest": "sha256:c9f48c7cc91a8c066fd04b5cd01070a46c2d6b8cf627631b8ade8305a05e103d"
+        "closureDigest": "sha256:596f9c2976130a94cfe7466331dd24b3f42359097fec8a31b060020ae60107c6"
       },
       {
         "id": "apply_participant_windows",
@@ -18493,7 +19004,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:7d8ca95e14a1bdde008a40ed8270494c6492301929c6bddde034217bc2949ac0",
-        "closureDigest": "sha256:769b6529ceb0fd0325dff014aab8231c54982ca98d18a1307e5e486940635d21"
+        "closureDigest": "sha256:077a7c01cecd3e9f93dacbfb9b0c78c004c8c23378e992d10a37f6ccbdb77e1d"
       },
       {
         "id": "resolve_sharing_status",
@@ -18551,7 +19062,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:acf057ca36c14bcfa02ae93930d65b951cb01a0e6cac46d534c38ecc0f6c0fb5",
-        "closureDigest": "sha256:fdfcd1738c6d0a11dceea18ea616ac50177300143a0d2c0421ccc5ba20561afa"
+        "closureDigest": "sha256:5910b9d4c59c11476d76c1b7350271b108bcffd6ad99f13491c2febcd4343d86"
       },
       {
         "id": "index_survey_responses",
@@ -18586,7 +19097,10 @@
         "fieldReads": [
           "survey_attribution_file.participant_id",
           "survey_attribution_file.event_timestamp",
-          "survey_attribution_file.users"
+          "survey_attribution_file.users",
+          "survey_attribution_file.app_package_name",
+          "survey_attribution_file.survey_date",
+          "survey_attribution_file.timezone"
         ],
         "fieldWrites": [
           "derived.survey_lookup"
@@ -18597,7 +19111,10 @@
             "from": [
               "survey_attribution_file.participant_id",
               "survey_attribution_file.event_timestamp",
-              "survey_attribution_file.users"
+              "survey_attribution_file.users",
+              "survey_attribution_file.app_package_name",
+              "survey_attribution_file.survey_date",
+              "survey_attribution_file.timezone"
             ]
           }
         ],
@@ -18606,8 +19123,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:d57d7eb2d13f43323521610ce79eeb562606fc3182b195f04406185533326e19",
-        "closureDigest": "sha256:db6f4cdc747581d0c4e969f441a15450d59d47511d6edcfaa38e732d6e006abd"
+        "definitionDigest": "sha256:c4eeebee257cbccce5db8425998d90ab4bd1b1bd85076cb2c4430babc5a8dc57",
+        "closureDigest": "sha256:e9381106658fce415ae9ddc4e39bf65e18cd4813f340b3b815e98a351d69c76b"
       },
       {
         "id": "classify_person_attribution",
@@ -18640,6 +19157,8 @@
           "interaction_type",
           "app_package_name",
           "event_timestamp_ns",
+          "start_timestamp_ns",
+          "stop_timestamp_ns",
           "derived.sharing_status",
           "derived.survey_lookup"
         ],
@@ -18656,6 +19175,8 @@
               "interaction_type",
               "app_package_name",
               "event_timestamp_ns",
+              "start_timestamp_ns",
+              "stop_timestamp_ns",
               "derived.sharing_status",
               "derived.survey_lookup"
             ]
@@ -18668,6 +19189,8 @@
               "interaction_type",
               "app_package_name",
               "event_timestamp_ns",
+              "start_timestamp_ns",
+              "stop_timestamp_ns",
               "derived.sharing_status",
               "derived.survey_lookup"
             ]
@@ -18678,8 +19201,8 @@
           "option_key": "process_app_usage"
         },
         "canBypass": true,
-        "definitionDigest": "sha256:086fab24e51a9a342f8454be62805215498f0622f43e9ba0b6d3d56409ddad30",
-        "closureDigest": "sha256:92f069e7629fd22b0a8431b393e696845f2b41c3ddfedb3942aa5e9b7d0329cd"
+        "definitionDigest": "sha256:9b8bc2e4bb11006968fcc14d752c405ad949f64e6731e392dcb45f95cecd20c4",
+        "closureDigest": "sha256:2e5f388f6c6d65cb3115c8fb5d2f052bbc3854988ca0948537a33ff6a2bf2204"
       },
       {
         "id": "divide_sessions_at_day_boundary",
@@ -18871,7 +19394,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:ae4366fdad439320bc8b96539474d573e329f9fa3f309605734fe03cab6549d8",
-        "closureDigest": "sha256:ee8429ccf9ca8994813cfef5ca76c4b95bd3c66f9a70376c60a7119cee0a7046"
+        "closureDigest": "sha256:2d7c3da5027519dac92455ef9be4bcf4ee4239b9cbce19012e0685b7ca08348c"
       },
       {
         "id": "synthesize_placeholder_rows",
@@ -19102,7 +19625,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:b0bf503660d4403a94eba2d02ea27e42f1237cfc4a5faec6b1226359ff8d8acc",
-        "closureDigest": "sha256:de90af88726dee233f44bc864f7533d2a0bf750686d6ed4399f6a0159176a76f"
+        "closureDigest": "sha256:cb611618e409c525a78f094ab2e5e87fdbf1954298d2a31dbb3ecbfba8e4e599"
       },
       {
         "id": "index_raw_dates",
@@ -19147,7 +19670,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:611af11e73c8061488411097615deba1202eaab4f545dcb2c92caa924596f249",
-        "closureDigest": "sha256:211cd159c3849c3e168d26913d66b2cd57d96393c8c55bedb27f546c8664e86a"
+        "closureDigest": "sha256:390691e592310383d2a3095fea668d6454c9f40c34ac5f10ecb9d0b81187c452"
       },
       {
         "id": "build_participant_day_coverage",
@@ -19231,7 +19754,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:18c2be5866d90d1d316effd132ef69bb2eb5ed10f38f37ec65049aff73710e38",
-        "closureDigest": "sha256:87489c4151fa59d03ae5a6a5f010531119fa843745fbf161a9a0ccec4c394d2c"
+        "closureDigest": "sha256:eec58573e41d857804c6ec8dbc7eaa7e324070eee9cb01d67929801b35e512b5"
       },
       {
         "id": "aggregate_attribution_minutes",
@@ -19289,7 +19812,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:d2e2e061ae61bb43306e9e8cc3a3e3b177c3eaac091a4eb369ec0814931b4caf",
-        "closureDigest": "sha256:7959dd88e1e04d867486bbac1a7e645ad87e6571c3c0349bbf3b888ef5ad5647"
+        "closureDigest": "sha256:c9a44c35ffecb75b1be59fd1ff71ed143654fd0188bb9649a10091c69da4b5d2"
       },
       {
         "id": "compute_attribution_completeness",
@@ -19340,7 +19863,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:4cabe9b061a855dcba32a55d7bc7ed2327c83ac22749dc5434759a7f5fc24254",
-        "closureDigest": "sha256:9d3ec040283b8c32beee764018a6a7619273362e0417034c5b0efb19cfcf7eca"
+        "closureDigest": "sha256:5b43e844a6b2a65059c8324a5967645c83a3eae65ff46bef700993edc1fe092f"
       },
       {
         "id": "classify_compliance_days",
@@ -19394,7 +19917,7 @@
         },
         "canBypass": true,
         "definitionDigest": "sha256:e784b72b9b7ea95aa43e49188a2c68ff5b71055b122d8cc6565b770beaf26f5c",
-        "closureDigest": "sha256:1153d646b36177ca2201539e75d2c54779aff7f3de76711457f4899dc047b1f2"
+        "closureDigest": "sha256:ddd808372ac0be81ece375b8595e566d87fd6c882303ea40edf6784acb272959"
       },
       {
         "id": "bind_processing_timestamp",
@@ -19760,7 +20283,13 @@
           "study_dates_file.exclusion_start_date",
           "study_dates_file.exclusion_end_date",
           "study_dates_file.exclusion_label",
-          "app_codebook_schema_file.*"
+          "app_codebook_schema_file.*",
+          "activity_class",
+          "captured",
+          "client_event_id",
+          "random_device_id",
+          "timeline_device_id",
+          "uncertain_reread"
         ],
         "fieldWrites": [
           "any_app_usage_flags",
@@ -19858,7 +20387,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -19940,7 +20475,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20022,7 +20563,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20104,7 +20651,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20186,7 +20739,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20268,7 +20827,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20350,7 +20915,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20432,7 +21003,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20514,7 +21091,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20596,7 +21179,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20678,7 +21267,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20760,7 +21355,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20842,7 +21443,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           },
           {
@@ -20924,7 +21531,13 @@
               "study_dates_file.exclusion_start_date",
               "study_dates_file.exclusion_end_date",
               "study_dates_file.exclusion_label",
-              "app_codebook_schema_file.*"
+              "app_codebook_schema_file.*",
+              "activity_class",
+              "captured",
+              "client_event_id",
+              "random_device_id",
+              "timeline_device_id",
+              "uncertain_reread"
             ]
           }
         ],
@@ -20932,8 +21545,8 @@
           "kind": "always"
         },
         "canBypass": false,
-        "definitionDigest": "sha256:5da28e147abe350272597a4e012a31c7c6d9d7aeef39569c0c4341db4c4deeeb",
-        "closureDigest": "sha256:bd634f5f992294d0346da1f04c8075deabc466c357635ccb653d855fe4a5fcc8"
+        "definitionDigest": "sha256:0cbae36044466e96cabf4a4cbebb224ab90285c173edbb78181dba54123ea19d",
+        "closureDigest": "sha256:dcd1d57535b598172bfa343206ffc1a53cfee1b36640ef455309ecf5543c3565"
       }
     ]
   },
@@ -20970,11 +21583,11 @@
     ]
   },
   "digests": {
-    "semantic": "sha256:a1d4ea3ff9ac5c682c5b65ce7cc24dd06bf37f7bfbdb2168f8cd9710ecda7d48",
-    "presentation": "sha256:e2103856c03b91267b80b355c6e8debb18532922b4bbc92f677daf63ec6706b1",
-    "execution": "sha256:a8ca949e5ba608a61a649ea319555362c663e050c82dd38cb738e6e6b9aaca88",
+    "semantic": "sha256:a81e871bd237b3e74c84c6be0043169eb8b1cfb905f6367cd6415708027ad497",
+    "presentation": "sha256:3c5dff0b293fe0a30dbf4a767c11fe21393b8a57974ad87b200b2e5c6a3eb36a",
+    "execution": "sha256:62c177be47b7a82e600a743136f4721cff3b6878c832fc5bd5016ed280cb4ac5",
     "checkpointPolicy": "sha256:8d73c8e6d90979c8a0ab149d3d1c1a1d720d62fdfcb68af3233e8fd7106addff",
     "evidence": "sha256:0389bfbc144d9ebf5778f904bbebbd2bbd9b38ac9072e0a3ce697a551e918ff4",
-    "workspaceCompatibility": "sha256:5a50297201041522a4efb26c25024b1e975cf0e443dfc489960ba5a71c899087"
+    "workspaceCompatibility": "sha256:94bc12dbcd3b8c72af6d04407044f981d406e69ecb6bafb2542234808361c56a"
   }
 }

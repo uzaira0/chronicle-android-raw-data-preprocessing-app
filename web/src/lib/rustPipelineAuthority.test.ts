@@ -344,6 +344,10 @@ function manifest(artifacts: RuntimeManifest["artifacts"]): RuntimeManifest {
         culverhouseFlaggedDays: 0,
         screenSessionsCapped: 0,
         screenDurationExcludedParticipants: 0,
+        producerReceiptConflicts: 0,
+        uncertainRereadRowsKept: 0,
+        producerReceiptConflictPairs: [],
+        deviceLessRowsApart: 0,
       },
     },
   };

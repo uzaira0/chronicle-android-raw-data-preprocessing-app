@@ -681,6 +681,17 @@ pub struct RowData {
     pub(super) lineage_searches: Arc<SmallVec<[LineageSearchEvidence; 1]>>,
     pub(super) study_id: SharedString,
     pub(super) participant_id: SharedString,
+    /// Chronicle's enrolled app instance (`random_device_id`) as recorded,
+    /// empty when the row has none.
+    pub(super) random_device_id: SharedString,
+    /// The phone timeline the row belongs to: its `random_device_id`, or for a
+    /// row without one, the only device its participant has in its study.
+    /// Empty when the participant has no device in the study, or several (the
+    /// device-less rows then form their own timeline and are counted in
+    /// `CleaningCounts::device_less_rows_apart`). Every timeline step (event
+    /// order, gaps, screen sessions, episodes, concurrency) keys on
+    /// [`phone_timeline`], so rows of two phones are never paired.
+    pub(super) timeline_device_id: SharedString,
     pub(super) possible_device_model: SharedString,
     pub(super) username: SharedString,
     pub(super) application_label: SharedString,
@@ -769,11 +780,13 @@ impl serde::Serialize for RowData {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
         let timing: &RowEpisodeTiming = &self.episode_timing;
-        let mut state = serializer.serialize_struct("RowData", 66)?;
+        let mut state = serializer.serialize_struct("RowData", 68)?;
         state.serialize_field("source_data_rows", &self.source_data_rows)?;
         state.serialize_field("lineage_searches", &LineageSearchesField(&self.lineage_searches))?;
         state.serialize_field("study_id", &self.study_id)?;
         state.serialize_field("participant_id", &self.participant_id)?;
+        state.serialize_field("random_device_id", &self.random_device_id)?;
+        state.serialize_field("timeline_device_id", &self.timeline_device_id)?;
         state.serialize_field("possible_device_model", &self.possible_device_model)?;
         state.serialize_field("username", &self.username)?;
         state.serialize_field("application_label", &self.application_label)?;
@@ -851,6 +864,8 @@ struct RowDataWire {
     lineage_searches: Arc<SmallVec<[LineageSearchEvidence; 1]>>,
     study_id: SharedString,
     participant_id: SharedString,
+    random_device_id: SharedString,
+    timeline_device_id: SharedString,
     possible_device_model: SharedString,
     username: SharedString,
     application_label: SharedString,
@@ -944,6 +959,8 @@ impl From<RowDataWire> for RowData {
             lineage_searches: wire.lineage_searches,
             study_id: wire.study_id,
             participant_id: wire.participant_id,
+            random_device_id: wire.random_device_id,
+            timeline_device_id: wire.timeline_device_id,
             possible_device_model: wire.possible_device_model,
             username: wire.username,
             application_label: wire.application_label,
@@ -1016,6 +1033,29 @@ impl<'de> serde::Deserialize<'de> for RowData {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         RowDataWire::deserialize(deserializer).map(Self::from)
     }
+}
+
+/// One phone's timeline: (study, participant, timeline device).
+pub(super) type TimelineKey = (SharedString, SharedString, SharedString);
+
+/// The phone timeline a row belongs to, as borrowed strings: (study,
+/// participant, timeline device). A free function, not a method, so the
+/// workflow contract's field scan follows it to the three fields it reads.
+pub(super) fn phone_timeline(row: &RowData) -> (&str, &str, &str) {
+    (
+        row.study_id.as_str(),
+        row.participant_id.as_str(),
+        row.timeline_device_id.as_str(),
+    )
+}
+
+/// [`phone_timeline`] as an owned key.
+pub(super) fn phone_timeline_key(row: &RowData) -> TimelineKey {
+    (
+        row.study_id.clone(),
+        row.participant_id.clone(),
+        row.timeline_device_id.clone(),
+    )
 }
 
 
@@ -1122,6 +1162,8 @@ pub(super) struct RowTemporalView<'a> {
 pub(super) struct RowClassificationView<'a> {
     pub(super) study_id: &'a mut SharedString,
     pub(super) participant_id: &'a mut SharedString,
+    pub(super) random_device_id: &'a mut SharedString,
+    pub(super) timeline_device_id: &'a mut SharedString,
     pub(super) possible_device_model: &'a mut SharedString,
     pub(super) username: &'a mut SharedString,
     pub(super) application_label: &'a mut SharedString,
@@ -1174,6 +1216,8 @@ pub(super) fn split_row_buckets(data: &mut RowData) -> RowBucketViews<'_> {
         lineage_searches,
         study_id,
         participant_id,
+        random_device_id,
+        timeline_device_id,
         possible_device_model,
         username,
         application_label,
@@ -1243,6 +1287,8 @@ pub(super) fn split_row_buckets(data: &mut RowData) -> RowBucketViews<'_> {
         classification: RowClassificationView {
             study_id,
             participant_id,
+            random_device_id,
+            timeline_device_id,
             possible_device_model,
             username,
             application_label,
@@ -1459,8 +1505,24 @@ impl SourceDataRows {
     }
 }
 
+/// Two kept rows that share a phone receipt (study, participant, device and
+/// `client_event_id`) and record different captured events, as one-based data
+/// rows of the input file.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReceiptConflictPair {
+    pub first_data_row: u32,
+    pub second_data_row: u32,
+}
+
+impl From<(u32, u32)> for ReceiptConflictPair {
+    fn from((first_data_row, second_data_row): (u32, u32)) -> Self {
+        Self { first_data_row, second_data_row }
+    }
+}
+
 /// Internal Rust-side result; not directly returned across the boundary.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CleaningCounts {
     pub filter_relabeled_rows: u32,
@@ -1469,6 +1531,22 @@ pub struct CleaningCounts {
     pub culverhouse_flagged_days: u32,
     pub screen_sessions_capped: u32,
     pub screen_duration_excluded_participants: u32,
+    /// Rows kept although another kept row shares their study, participant,
+    /// device and phone receipt and records a different captured event; each
+    /// such row counted once.
+    pub producer_receipt_conflicts: u32,
+    /// Kept rows every copy of which the phone marked as possibly re-read
+    /// (`uncertain_reread = true`), so no certain or legacy row is known to
+    /// record the same occurrence.
+    pub uncertain_reread_rows_kept: u32,
+    /// The receipt conflicts of this run's deduplication, as pairs of one-based
+    /// data rows of the input file, each row a kept row: the rows counted in
+    /// `producer_receipt_conflicts`.
+    pub producer_receipt_conflict_pairs: Vec<ReceiptConflictPair>,
+    /// Rows without a device whose participant has two or more devices in the
+    /// study: no phone timeline can be chosen for them, so they form their own
+    /// (episodes, screen sessions and gaps never pair them with either phone).
+    pub device_less_rows_apart: u32,
 }
 
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
@@ -2303,6 +2381,29 @@ pub struct RawRow {
     pub(super) participant_id: SharedString,
     #[serde(with = "plain_shared_string")]
     pub(super) username: SharedString,
+    /// Chronicle's phone-assigned receipt (`client_event_id`); empty when the
+    /// export has none. The server stores one row per participant, enrolled
+    /// device and receipt, so equal receipts on one device are one occurrence.
+    #[serde(with = "plain_shared_string")]
+    pub(super) client_event_id: SharedString,
+    /// Chronicle's enrolled app instance (`random_device_id`); empty when absent.
+    #[serde(with = "plain_shared_string")]
+    pub(super) random_device_id: SharedString,
+    /// Chronicle's `activity_class`, the Android component that reported the
+    /// event; empty when the export has none. Part of the captured event that
+    /// two copies of one receipt must agree on.
+    #[serde(with = "plain_shared_string")]
+    pub(super) activity_class: SharedString,
+    /// The captured event's cells exactly as exported, untrimmed and before
+    /// any alias, remap or display rewrite: event type, recorded zone,
+    /// interaction type, package, label, username and activity class, each
+    /// length-prefixed. Two copies of one receipt are one occurrence only when
+    /// these and the instant agree. Empty for rows without a receipt.
+    #[serde(with = "plain_shared_string")]
+    pub(super) captured: SharedString,
+    /// `uncertain_reread`: `Some(true)` when the phone could not prove the row
+    /// was not re-read after a clock change, `None` when the export lacks it.
+    pub(super) uncertain_reread: Option<bool>,
 }
 
 /// `SharedString` on the wire of a `String`: `RawRow` kept its pre-sharing
@@ -2347,6 +2448,10 @@ impl RawRow {
             + shared(&self.study_id)
             + shared(&self.participant_id)
             + shared(&self.username)
+            + shared(&self.client_event_id)
+            + shared(&self.random_device_id)
+            + shared(&self.activity_class)
+            + shared(&self.captured)
     }
 }
 
@@ -2513,12 +2618,15 @@ pub(super) struct ScreenChangePoint {
 
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub(super) struct ScreenCreditSubstrate {
-    pub(super) points: BTreeMap<String, Vec<ScreenChangePoint>>,
-    pub(super) boots: BTreeMap<String, Vec<i64>>,
-    pub(super) all_timestamps: BTreeMap<String, Vec<i64>>,
+    /// Per phone timeline: screen change points, boots, every event instant,
+    /// and the timelines whose phone reports the screen turning on and off.
+    pub(super) points: BTreeMap<TimelineKey, Vec<ScreenChangePoint>>,
+    pub(super) boots: BTreeMap<TimelineKey, Vec<i64>>,
+    pub(super) all_timestamps: BTreeMap<TimelineKey, Vec<i64>>,
+    /// Per participant: the lineage search index (`participant-source-event-order`).
     pub(super) source_events: BTreeMap<String, Vec<(i64, SourceDataRows)>>,
     pub(super) source_event_suffix_digests: BTreeMap<String, Vec<String>>,
-    pub(super) capable: BTreeSet<String>,
+    pub(super) capable: BTreeSet<TimelineKey>,
 }
 
 pub(super) type CreditInterval = (i64, i64);
@@ -2784,7 +2892,8 @@ pub(super) struct CreditPartition {
     pub rest_rows_digest: String,
 }
 
-pub(super) type DayApps = BTreeMap<(String, String), BTreeSet<String>>;
+/// Distinct apps per (phone timeline, local date).
+pub(super) type DayApps = BTreeMap<(TimelineKey, String), BTreeSet<String>>;
 
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(super) struct CreditEmission {
@@ -2799,7 +2908,10 @@ pub(super) struct CreditEmission {
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct ObservedUsageSpanGroup {
+    pub study_id: String,
     pub participant_id: String,
+    /// The phone timeline the spans were observed on.
+    pub timeline_device_id: String,
     pub app_package_name: String,
     pub spans: Vec<(i64, i64)>,
 }
@@ -2809,7 +2921,7 @@ pub(super) struct ObservedUsageSpanGroup {
 /// A sorted `Vec` rather than a map: this value is serialized straight into a
 /// query checkpoint, so its order has to be the same on every run or an
 /// unchanged input would register as a changed step -- and a map keyed by a
-/// `(participant, package)` tuple is not representable in JSON at all.
+/// `(timeline, package)` tuple is not representable in JSON at all.
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 #[serde(transparent)]
 pub(super) struct ObservedUsageSpans {
@@ -2817,11 +2929,19 @@ pub(super) struct ObservedUsageSpans {
 }
 
 impl ObservedUsageSpans {
-    /// The spans for one pair, or empty when the package has none.
-    pub fn spans_for(&self, participant_id: &str, app_package_name: &str) -> &[(i64, i64)] {
+    /// The spans of one package on one phone timeline, or empty when it has
+    /// none there.
+    pub fn spans_for(&self, timeline: (&str, &str, &str), app_package_name: &str) -> &[(i64, i64)] {
         match self.groups.binary_search_by(|group| {
-            (group.participant_id.as_str(), group.app_package_name.as_str())
-                .cmp(&(participant_id, app_package_name))
+            (
+                (
+                    group.study_id.as_str(),
+                    group.participant_id.as_str(),
+                    group.timeline_device_id.as_str(),
+                ),
+                group.app_package_name.as_str(),
+            )
+                .cmp(&(timeline, app_package_name))
         }) {
             Ok(index) => &self.groups[index].spans,
             Err(_) => &[],
@@ -2916,7 +3036,30 @@ pub(super) enum SharingResolutionValue {
     Enabled(SharingResolution),
 }
 
-pub(super) type SurveyLookup = BTreeMap<(String, i64), String>;
+/// The answers of an App Usage Survey file, in the two shapes Chronicle
+/// writes them.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub(super) struct SurveyLookup {
+    /// Answers to one usage event, keyed by participant and the event's exact
+    /// timestamp: upstream Chronicle's survey export, and server rows written
+    /// before survey days existed (no `survey_date`). The value is the label
+    /// the answers make (`survey_answers_label`).
+    pub(super) by_event: BTreeMap<(String, i64), String>,
+    /// Answers to one app in one block of a survey day, keyed by participant
+    /// and app package: the whole day for the Daily survey, one hour for the
+    /// Hourly survey. Blocks of one key are sorted by start.
+    pub(super) blocks: BTreeMap<(String, String), Vec<SurveyBlock>>,
+}
+
+/// One answered block of a survey day: `[start_ns, end_ns)` and what was
+/// ticked for it, in the order the file lists it.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub(super) struct SurveyBlock {
+    pub(super) start_ns: i64,
+    pub(super) end_ns: i64,
+    pub(super) answers: Vec<String>,
+}
+
 
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(super) struct AttributedRows {

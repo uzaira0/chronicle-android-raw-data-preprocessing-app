@@ -2,8 +2,12 @@ use crate::pipeline_v2::model::NotificationSelectionCheckpoint;
 use crate::pipeline_v2::{
     BTreeMap, NOTIFICATION_SEEN, NOTIFICATION_OUTSIDE_USAGE_FLAG, NOTIFICATION_PROXY_FLAG_PREFIX,
     NOTIFICATION_WITHIN_USAGE_FLAG, NotificationContactCounts, NotificationProxyRule,
-    ObservedUsageSpanGroup, ObservedUsageSpans, Row, push_row_flag,
+    ObservedUsageSpanGroup, ObservedUsageSpans, Row, phone_timeline, push_row_flag,
 };
+
+/// Observed usage spans keyed by phone timeline (study, participant, device)
+/// and app package.
+type SpansByTimelineAndPackage<'a> = BTreeMap<((&'a str, &'a str, &'a str), &'a str), Vec<(i64, i64)>>;
 
 /// Index the reconstructed episodes a notification instant can fall inside.
 ///
@@ -12,7 +16,8 @@ use crate::pipeline_v2::{
 /// Missing -- is not evidence that the user was in the app at any particular
 /// instant, so it must not make a contact read as already-counted.
 pub(crate) fn index_observed_usage_spans(app_rows: &[Row]) -> ObservedUsageSpans {
-    let mut by_participant_package: BTreeMap<(&str, &str), Vec<(i64, i64)>> = BTreeMap::new();
+    // A notification is judged against usage observed on its own phone.
+    let mut by_timeline_package = SpansByTimelineAndPackage::new();
     for row in app_rows {
         let (Some(start), Some(stop)) = (row.start_timestamp_ns, row.stop_timestamp_ns) else {
             continue;
@@ -20,18 +25,21 @@ pub(crate) fn index_observed_usage_spans(app_rows: &[Row]) -> ObservedUsageSpans
         if stop < start {
             continue;
         }
-        by_participant_package
-            .entry((row.participant_id.as_str(), row.app_package_name.as_str()))
+        by_timeline_package
+            .entry((phone_timeline(row), row.app_package_name.as_str()))
             .or_default()
             .push((start, stop));
     }
     ObservedUsageSpans {
-        groups: by_participant_package
+        groups: by_timeline_package
             .into_iter()
-            .map(|((participant_id, app_package_name), mut spans)| {
+            .map(|((timeline, app_package_name), mut spans)| {
+                let (study_id, participant_id, timeline_device_id) = timeline;
                 spans.sort_unstable();
                 ObservedUsageSpanGroup {
+                    study_id: study_id.to_string(),
                     participant_id: participant_id.to_string(),
+                    timeline_device_id: timeline_device_id.to_string(),
                     app_package_name: app_package_name.to_string(),
                     spans,
                 }
@@ -78,7 +86,7 @@ pub(crate) fn classify_notification_contacts(
     let mut counts = NotificationContactCounts::default();
     for row in contacts {
         let within = instant_within_spans(
-            spans.spans_for(row.participant_id.as_str(), row.app_package_name.as_str()),
+            spans.spans_for(phone_timeline(row), row.app_package_name.as_str()),
             row.event_timestamp_ns,
         );
         if within {

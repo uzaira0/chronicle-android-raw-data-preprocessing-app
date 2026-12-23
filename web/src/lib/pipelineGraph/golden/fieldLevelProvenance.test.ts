@@ -374,7 +374,10 @@ describe("field-level provenance reconciliation", () => {
   }, CAMPAIGN_TEST_TIMEOUT_MS);
 
   it("keeps the three unread raw columns out of the declared field graph", () => {
-    // `RawRow` carries eight of the eleven public raw columns plus the private
+    // `RawRow` carries thirteen of the sixteen public raw columns (including
+    // Chronicle's `client_event_id`, `random_device_id`, `uncertain_reread`,
+    // `activity_class` and `event_type`, which exact-row deduplication and the
+    // receipt's captured cells read) plus the private
     // `literature_source_data_row` lineage column. The parser never reads
     // `possible_device_model`, `start_timestamp`, or `stop_timestamp`; the app
     // CSV's identically named columns are computed, not copied. The campaigns
@@ -394,6 +397,6 @@ describe("field-level provenance reconciliation", () => {
       [...declaredFields].filter((field) =>
         field.startsWith("raw_chronicle_csv."),
       ).length,
-    ).toBe(9);
+    ).toBe(14);
   });
 });

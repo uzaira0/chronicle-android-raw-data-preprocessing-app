@@ -136,7 +136,7 @@ fn existing_single_interval_participant_exclusion_owner_is_source_bound() {
     );
     assert_eq!(
         fixture.existing_owner.conformance_result_digest,
-        "sha256:deb0765faa4ff7182e0eeb6b8591f95519f4eb5286256a9659087dedb8a49598"
+        "sha256:9d6d5aedaa6eab6e21986fad1a0e2268d0fdb62c332103c04b527813848d2e28"
     );
 }
 

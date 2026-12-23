@@ -1141,11 +1141,11 @@ export const BROWSER_OPTION_TOOLTIPS = {
   },
   correctDuplicateEventTimestamps: {
     title: "Fix duplicate timestamps",
-    body: "When several events share a timestamp, order them by event type, then move their timestamps back by one-microsecond steps so they keep that order every time.",
+    body: "When events from one phone (same study, participant and phone timeline) share a timestamp, process them in a fixed order: an app opening first, then other events, then the configured stop events, and by the phone's receipt (client_event_id) among equals, so the order does not depend on the order of rows in the file. Timestamps are not changed; every output keeps the captured time, fraction of a second included.",
   },
   deduplicateExactRows: {
     title: "Remove duplicate event rows",
-    body: "Remove raw event rows that match on participant, timestamp, app, and event type. If a row repeats, keep the first one. Turn this off to keep every row.",
+    body: "Merge rows that record one occurrence, keeping one row with the lineage of all. With Chronicle's client_event_id and random_device_id columns: copies of one receipt (same study, participant, device and client_event_id) that record the same event (timestamp, interaction type, app, label, username and activity_class, compared as exported) are one occurrence; copies that disagree are all kept and reported as receipt conflicts. A captured event with any copy marked uncertain_reread=false is always kept. An event whose copies are all marked uncertain_reread=true joins an identical event from the same phone that is not marked true when that is the only pairing the rows allow, and is otherwise kept and counted. A row without a device or without a receipt merges with another only when study, participant, device (empty when there is none), timestamp, app and interaction type all match; the row kept is the first by receipt and then by its exported cells. A row stored before the server recorded the device and the phone's later re-read of it with a device are both kept, and one download can hold both. Turn this off to keep every raw row as-is.",
   },
   dropOutOfSourceOrderEvents: {
     title: "Remove events out of time order",
@@ -1262,7 +1262,7 @@ export const BROWSER_OPTION_TOOLTIPS = {
   },
   filterZeroDurationSessions: {
     title: "Remove zero-time sessions",
-    body: "Remove app episodes whose original length is exactly zero. Duplicate events at the same millisecond can create these rows, especially on Fire tablets.",
+    body: "Removes app-usage session rows whose computed duration is exactly zero or negative. These arise from duplicate events at the same millisecond, common on Fire tablets, and from an app opened and closed, or replaced by another app, within one captured instant on one phone. Events of one phone at one instant are ordered by precedence and then by the phone's receipt, so which app gets the zero-length episode does not depend on row order.",
   },
   intervalQualityPolicy: {
     title: "Clean unusual intervals",
@@ -1444,7 +1444,7 @@ export const BROWSER_OPTION_TOOLTIPS = {
   },
   enablePersonAttribution: {
     title: "Assign shared-device use to people",
-    body: "For shared devices, use the device-sharing table (exact participant match only) and optional usage-survey answers to assign app sessions to people. A session assigned to someone other than the target stays in the app output as Non-Target Participant App Usage and is left out of the target's app-use totals. The screen session output does not change. Requires the device-sharing file.",
+    body: "Shared Device Use and App Usage Survey answers apply even when a participant marked the device Non-Shared. On a Non-Shared device, blank usernames default to Study Participant. Someone Else, Mixed, I Don't Know and unattributed usage on shared devices become \"Non-Target Participant App Usage\" (kept, excluded from screen time). Requires the device-sharing support file.",
   },
   enableComplianceScoring: {
     title: "Valid-day scoring",

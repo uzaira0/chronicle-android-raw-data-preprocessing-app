@@ -1,6 +1,7 @@
 use crate::pipeline_v2::InteractionTypeRemovalMode;
 use chrono::Offset;
 use crate::pipeline_v2::{
+    TimelineKey, phone_timeline_key,
     ACTIVITY_STOPPED, AHashMap, AHashSet, APP_USAGE, Arc, BTreeSet, CleaningCounts, CULVERHOUSE_BAD_APP_CAP_FLAG,
     CULVERHOUSE_BAD_APP_CAP_NS, CULVERHOUSE_COLLAPSED_FLAG, CULVERHOUSE_DST_DAY_FLAG,
     CULVERHOUSE_LONG_3H_FLAG, CULVERHOUSE_LONG_3H_NS, CULVERHOUSE_LONG_6H_FLAG,
@@ -205,11 +206,13 @@ pub(crate) fn walk_app_usage_detail_columns_with_pre(
         )
     }
 
-    let mut previous_any = AHashMap::<SharedString, (i64, SharedString)>::new();
-    let mut previous_valid = AHashMap::<SharedString, (i64, SharedString)>::new();
+    // Engagement, app switches and usage gaps compare an episode with the
+    // previous one on the same phone timeline.
+    let mut previous_any = AHashMap::<TimelineKey, (i64, SharedString)>::new();
+    let mut previous_valid = AHashMap::<TimelineKey, (i64, SharedString)>::new();
     for row in rows {
         before_row(row);
-        let participant_id = row.participant_id.clone();
+        let participant_id = phone_timeline_key(row);
         let is_primary = row.usage_layer.as_deref() != Some("secondary");
         let is_valid = is_primary && row.interaction_type == APP_USAGE;
         let is_any = is_valid || (is_primary && row.interaction_type == FILTERED_APP_USAGE);
@@ -339,10 +342,12 @@ pub(crate) fn walk_app_usage_detail_columns(
         )
     }
 
-    let mut previous_any = AHashMap::<SharedString, (i64, SharedString)>::new();
-    let mut previous_valid = AHashMap::<SharedString, (i64, SharedString)>::new();
+    // Engagement, app switches and usage gaps compare an episode with the
+    // previous one on the same phone timeline.
+    let mut previous_any = AHashMap::<TimelineKey, (i64, SharedString)>::new();
+    let mut previous_valid = AHashMap::<TimelineKey, (i64, SharedString)>::new();
     for row in rows {
-        let participant_id = row.participant_id.clone();
+        let participant_id = phone_timeline_key(row);
         let is_primary = row.usage_layer.as_deref() != Some("secondary");
         let is_valid = is_primary && row.interaction_type == APP_USAGE;
         let is_any = is_valid || (is_primary && row.interaction_type == FILTERED_APP_USAGE);
@@ -609,8 +614,12 @@ pub(crate) fn culverhouse_merge_row(row: &mut Row, start: i64, span_ns: i64) {
 
 /// The partition key a scope groups by. Widening the scope only ever appends,
 /// so a wider scope can split a sequence but can never merge two.
+/// Every scope is within one phone timeline: another phone's episode inside
+/// this phone's silence must not bridge it, the failure the study scope fixes
+/// for a participant id reused across studies.
 pub(crate) type SessionPartitionKey = (
     Option<SharedString>,
+    SharedString,
     SharedString,
     Option<SharedString>,
 );
@@ -619,6 +628,7 @@ pub(crate) fn session_partition_key(row: &Row, scope: SessionBoundaryScope) -> S
     (
         scope.reads_study().then(|| row.study_id.clone()),
         row.participant_id.clone(),
+        row.timeline_device_id.clone(),
         scope.reads_person().then(|| row.username.clone()),
     )
 }
@@ -807,8 +817,8 @@ pub(crate) fn is_culverhouse_usage_row(row: &Row) -> bool {
 
 /// Culverhouse "block": adjacent same-app rows with gap <= 1 s are one usage.
 ///
-/// Adjacency is measured inside each app's OWN sequence, not the shared
-/// stream: the tool sorts by `(participant_id, interaction_type,
+/// Within each study and phone, adjacency is measured inside each app's own
+/// sequence. The tool sorts by `(participant_id, interaction_type,
 /// app_package_name, start_posix)` and takes `lag(stop_for_logic)` within that
 /// group (`clean_preprocessed.R:313-318`). So another package's row landing
 /// between two rows of the same app is not a separator — flicking to a second
@@ -844,7 +854,7 @@ pub(crate) fn culverhouse_collapse_same_app(rows: Vec<Row>) -> Vec<Row> {
     // row of its sequence and only when their states agree: keying the map on
     // the state instead would let a row reach back across an intervening row
     // of another state and bridge (and credit) its time.
-    type SequenceKey = (SharedString, SharedString, SharedString, Option<SharedString>);
+    type SequenceKey = (TimelineKey, SharedString, SharedString, Option<SharedString>);
     type RuleState = (
         Option<bool>,
         bool,
@@ -861,7 +871,7 @@ pub(crate) fn culverhouse_collapse_same_app(rows: Vec<Row>) -> Vec<Row> {
             continue;
         }
         let key: SequenceKey = (
-            row.participant_id.clone(),
+            phone_timeline_key(&row),
             row.interaction_type.clone(),
             row.app_package_name.clone(),
             row.usage_layer.clone(),
@@ -1167,12 +1177,15 @@ pub(crate) fn culverhouse_flag_days(rows: &mut [Row]) {
     }
     let mut first_last: AHashMap<SharedString, (SharedString, SharedString)> = AHashMap::new();
     let mut partial: AHashSet<(SharedString, SharedString)> = AHashSet::new();
-    let mut previous_by_participant = AHashMap::<SharedString, (SharedString, SharedString)>::new();
+    let mut previous_by_timeline = AHashMap::<TimelineKey, (SharedString, SharedString)>::new();
     for row in rows.iter() {
         if row.date.as_str().is_empty() {
             continue;
         }
         let key = (row.participant_id.clone(), row.date.clone());
+        // A data gap is one phone's silence (`data_time_gap_hours`), so the
+        // day before it is that phone's previous day.
+        let timeline = phone_timeline_key(row);
         first_last
             .entry(row.participant_id.clone())
             .and_modify(|(first, last)| {
@@ -1189,11 +1202,11 @@ pub(crate) fn culverhouse_flag_days(rows: &mut [Row]) {
         // twelve hours, not one that reaches it.
         if row.data_time_gap_hours > CULVERHOUSE_PARTIAL_DAY_GAP_HOURS {
             partial.insert(key.clone());
-            if let Some(before) = previous_by_participant.get(&row.participant_id) {
+            if let Some(before) = previous_by_timeline.get(&timeline) {
                 partial.insert(before.clone());
             }
         }
-        previous_by_participant.insert(row.participant_id.clone(), key);
+        previous_by_timeline.insert(timeline, key);
     }
     for (participant, (first, last)) in first_last {
         partial.insert((participant.clone(), first));

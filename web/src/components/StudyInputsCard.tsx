@@ -162,8 +162,8 @@ export function StudyInputsCard(props: Props): ReactElement {
       />
       <StudyInputRow
         displayMasker={displayMasker}
-        title="Usage survey answers"
-        columnsHint="participant_id, event_timestamp, users"
+        title="App Usage Survey answers"
+        columnsHint="Chronicle's App Usage Survey download (participant_id, app_package_name, event_timestamp, timezone, users, survey_date); or participant_id, event_timestamp, users for answers to single events"
         file={surveyAttributionFile}
         onFileChange={setSurveyAttributionFile}
         testId="survey-attribution-file-input"
@@ -171,7 +171,7 @@ export function StudyInputsCard(props: Props): ReactElement {
           surveyAttributionFile,
           null,
           options.enablePersonAttribution
-            ? "person attribution (relabels sessions the survey attributes to someone else)"
+            ? "person attribution (labels each use with its app's Daily or Hourly answer; a Daily answer naming both the Study Participant and Someone Else is Mixed)"
             : null,
         )}
       />

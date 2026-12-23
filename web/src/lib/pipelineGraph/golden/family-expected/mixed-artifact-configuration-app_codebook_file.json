@@ -7,12 +7,12 @@
   },
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "roleRepresentatives": {
     "app_codebook_file": {
@@ -139,7 +139,7 @@
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -225,16 +225,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 55,
+        "introducedCount": 59,
         "maskedCount": 0,
-        "introducedDigest": "sha256:c57376af5f1d83be98915904a884171bd4c76a9278e40f83784fac601eb88279",
+        "introducedDigest": "sha256:7ea3860a4a6827dca8916557953071e0be6e7efe3cf1dcd83179492ad8acf46a",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 50,
-        "introducedDigest": "sha256:b7d04c72db2f8e9896b9bf3804e1fce25b0049e9ba3c7027cec804caa8ae7c55",
-        "maskedDigest": "sha256:a59436e4e0bf145b84da01027dbb9c5d068fbe66c539b312d05d668e3eceb2d7"
+        "introducedCount": 48,
+        "maskedCount": 48,
+        "introducedDigest": "sha256:44d88d6626463db1d7e75c5944219c75b6cca93dafff081f369a898e83fb54ae",
+        "maskedDigest": "sha256:2a18f408855ef3bf13498a31ee5f10d7241b9021d9eb792e1f7cac796f38988a"
       }
     },
     {
@@ -322,14 +322,14 @@
       "configCellConditioning": {
         "introducedCount": 21,
         "maskedCount": 0,
-        "introducedDigest": "sha256:22e5df476a227f669d3858af96adf8b6942f8eaea2d4768289e0bffbcbf56194",
+        "introducedDigest": "sha256:8792735fdefb6c5a51aaf5192b6ce0344f5ceedc147950ca665a24238aa5e001",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 1,
         "maskedCount": 57,
-        "introducedDigest": "sha256:debc74102dfdc6e4555278f01313ec0f1d407398d2921036e1f1f03c61bf2994",
-        "maskedDigest": "sha256:f1cd984c5c52c5a16d60922c37087137fb10c5206ea0649968254d82cbb8a750"
+        "introducedDigest": "sha256:9a614d17b768c93385831e989adf56e4ddf72d845ef69782594b0d40982ff273",
+        "maskedDigest": "sha256:e854499edb4451816a09e09163fe8e2b18098401ab0b6a95b7aedddc74ec2c94"
       }
     },
     {
@@ -417,14 +417,14 @@
       "configCellConditioning": {
         "introducedCount": 21,
         "maskedCount": 0,
-        "introducedDigest": "sha256:22e5df476a227f669d3858af96adf8b6942f8eaea2d4768289e0bffbcbf56194",
+        "introducedDigest": "sha256:8792735fdefb6c5a51aaf5192b6ce0344f5ceedc147950ca665a24238aa5e001",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 1,
         "maskedCount": 57,
-        "introducedDigest": "sha256:debc74102dfdc6e4555278f01313ec0f1d407398d2921036e1f1f03c61bf2994",
-        "maskedDigest": "sha256:f1cd984c5c52c5a16d60922c37087137fb10c5206ea0649968254d82cbb8a750"
+        "introducedDigest": "sha256:9a614d17b768c93385831e989adf56e4ddf72d845ef69782594b0d40982ff273",
+        "maskedDigest": "sha256:e854499edb4451816a09e09163fe8e2b18098401ab0b6a95b7aedddc74ec2c94"
       }
     },
     {
@@ -495,16 +495,16 @@
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 20,
+        "introducedCount": 19,
         "maskedCount": 0,
-        "introducedDigest": "sha256:07799727fb8abbdf5c11476381552107c50e672997808081dfef93c648c8e4e2",
+        "introducedDigest": "sha256:6c7271e51d2323077ac814ed2d84850422351dd6e454be7a907406432ba83bff",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -590,14 +590,14 @@
       "configCellConditioning": {
         "introducedCount": 54,
         "maskedCount": 0,
-        "introducedDigest": "sha256:10a5d9cc15cc73a8d1ad5adca515a7012dfe43950f287f315a31b612f616956b",
+        "introducedDigest": "sha256:8f3f7e16ca9302ddf4efbaf959d7b9c875c15abe8e4ee306f67ea3bcd051438d",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 50,
-        "introducedDigest": "sha256:d0ec69774bb1144864766959ef8e35e15366c3b033a7fa82633c030f6d149f9f",
-        "maskedDigest": "sha256:7314cde71f2cc3bf1cb3a26d03dd00ecf31339888b7092b5c4808c93e65cbb8e"
+        "introducedCount": 52,
+        "maskedCount": 52,
+        "introducedDigest": "sha256:2940784d9d380c750683db5a136fb2060e1584e9c15571da57a9fff2aeee53b3",
+        "maskedDigest": "sha256:e78781ada7dea390f1c38421fa1891344f4963affef17b7e63325ab47162eb18"
       }
     },
     {
@@ -681,16 +681,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 50,
+        "introducedCount": 51,
         "maskedCount": 0,
-        "introducedDigest": "sha256:4b0c6f885cb19e203aa4bb8c48d57d711f4192fe3bbc2b78095768a8e188d6f2",
+        "introducedDigest": "sha256:6cb8d2626796b4130f4458ad46389a83ac41f71580cb10230f1bb80ee8ed0fe4",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 48,
-        "maskedCount": 48,
-        "introducedDigest": "sha256:c472fa84412b202a11c766c85304f689e3aeae4cbaf5ba8ca4b66a69563da555",
-        "maskedDigest": "sha256:151ae161240fcd312a6425f982112c3b296250bdac27c476c3585e4c51c3ff8c"
+        "introducedCount": 50,
+        "maskedCount": 50,
+        "introducedDigest": "sha256:a123e5cdb761769fc7add3385be77371a06ca0241662ef5d0e4d6df6940add2b",
+        "maskedDigest": "sha256:3f3b997b8d7daa7aafa658c3a3856d367f48cf873a7893d3547bdd8979bce9ec"
       }
     },
     {
@@ -774,16 +774,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 54,
+        "introducedCount": 51,
         "maskedCount": 0,
-        "introducedDigest": "sha256:10a5d9cc15cc73a8d1ad5adca515a7012dfe43950f287f315a31b612f616956b",
+        "introducedDigest": "sha256:2f92693f88f6763266f96f7c369afcabb4c599b39e680d542b7debf41237f669",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 50,
-        "introducedDigest": "sha256:d0ec69774bb1144864766959ef8e35e15366c3b033a7fa82633c030f6d149f9f",
-        "maskedDigest": "sha256:7314cde71f2cc3bf1cb3a26d03dd00ecf31339888b7092b5c4808c93e65cbb8e"
+        "introducedCount": 49,
+        "maskedCount": 49,
+        "introducedDigest": "sha256:8e15936578effa20ade77aeb75fba7086c5a11664f01f3be42fc9c5e92282f3a",
+        "maskedDigest": "sha256:3aa30b0d32dde96e31443e8f9dabbf25ca89d0af23174d81d102aa2674b901bd"
       }
     },
     {
@@ -854,14 +854,14 @@
       "configCellConditioning": {
         "introducedCount": 9,
         "maskedCount": 0,
-        "introducedDigest": "sha256:955d4ec680dbb950605d8357f910804cc62caa59bb2d7b9545fa6ac34203d79b",
+        "introducedDigest": "sha256:a4fa44cd5d0389623ed7ab077220062f0ff45431c7920c6d1dc289efd77e7dc1",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -945,16 +945,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 68,
+        "introducedCount": 81,
         "maskedCount": 0,
-        "introducedDigest": "sha256:6f8e7410eda36ace2179cd946a6f0d099a97e95bc62f186b50cbcf7183c2fdd1",
+        "introducedDigest": "sha256:0cfb54db4132cf735f2b77075dcdf15091dfbd7e5785dbe0aaa6a347bfd78d9f",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 39,
-        "maskedCount": 39,
-        "introducedDigest": "sha256:13d5d618aae7c70ad55eb79af12024aa5cde77dfd1f49e68a74094debcd0f0f4",
-        "maskedDigest": "sha256:318bc0a49bc3cf6d0c3170e802c87ac5438a936217d135354c3926f3e9b6e2bf"
+        "introducedCount": 45,
+        "maskedCount": 45,
+        "introducedDigest": "sha256:e5b21677723cd153f206c3b0bcec56817d503d74f19155a699d589521e9d2768",
+        "maskedDigest": "sha256:207e670afcb1a837df6ec4870f3fa27f8c67e0802e08ddff1f8bf9c2d09d0ce4"
       }
     },
     {
@@ -1038,120 +1038,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 53,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:835d422adfd2db6c810a593a7885372f8f35d66d04a4d07d3ceca70ed1352813",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "dataCellConditioning": {
         "introducedCount": 50,
-        "maskedCount": 50,
-        "introducedDigest": "sha256:7827aa60c516e0277bc7e372ca394e611c43374aca5b54d6a1439f6e471e70cb",
-        "maskedDigest": "sha256:7314cde71f2cc3bf1cb3a26d03dd00ecf31339888b7092b5c4808c93e65cbb8e"
-      }
-    },
-    {
-      "caseId": "app_codebook_file:support:codebook-edit-category×correctDuplicateEventTimestamps=false",
-      "roleId": "app_codebook_file",
-      "interventionId": "support:codebook-edit-category",
-      "optionKey": "correctDuplicateEventTimestamps",
-      "alternate": {
-        "label": "false",
-        "value": false
-      },
-      "configAfterDataActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_app_inclusion_policy",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_app_event_index",
-        "build_participant_day_coverage",
-        "classify_episode_durations",
-        "classify_person_attribution",
-        "classify_screen_sessions",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "construct_screen_intervals",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "derive_time_gap_evidence",
-        "disambiguate_duplicate_timestamps",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "index_keyguard_events",
-        "index_raw_dates",
-        "infer_screen_session_skeletons",
-        "join_app_codebook",
-        "mark_app_policy_matches",
-        "mask_excluded_app_events",
-        "match_app_episodes",
-        "materialize_candidate_episodes",
-        "materialize_credited_rows",
-        "order_app_episodes",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_excluded_packages",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "segment_concurrent_usage",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "configAfterDataDeactivatedSteps": [],
-      "dataAfterConfigActualSteps": [
-        "aggregate_attribution_minutes",
-        "apply_episode_flags",
-        "apply_participant_windows",
-        "assemble_credit_outputs",
-        "assemble_result_manifest",
-        "assess_screen_evidence_capability",
-        "assign_usage_session_ids",
-        "build_participant_day_coverage",
-        "classify_person_attribution",
-        "collapse_app_genre",
-        "compute_attribution_completeness",
-        "derive_broad_category",
-        "derive_credited_intervals",
-        "derive_engagement_basis",
-        "divide_sessions_at_day_boundary",
-        "identify_credit_eligible_sessions",
-        "join_app_codebook",
-        "materialize_credited_rows",
-        "remove_selected_interaction_types",
-        "remove_zero_duration_rows",
-        "resolve_participant_windows",
-        "resolve_sharing_status",
-        "summarize_daily_apps",
-        "suppress_excluded_timing",
-        "synthesize_placeholder_rows"
-      ],
-      "dataAfterConfigDeactivatedSteps": [],
-      "configConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "dataConditioning": {
-        "introduced": [],
-        "masked": []
-      },
-      "configCellConditioning": {
-        "introducedCount": 77,
         "maskedCount": 0,
-        "introducedDigest": "sha256:814cf0273703808ff3b1a4c940a6a8a31db260a84d6b31028587e0d5ba6af9aa",
+        "introducedDigest": "sha256:8c9c98367b2358f57143d85915464fb1d96937e7a16c9f8ff15e724faeb3f8ac",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 45,
-        "maskedCount": 45,
-        "introducedDigest": "sha256:b1c38a147a6ea576aff5316e903c99b799b8d9c0b4bd47445bd7128421b4e264",
-        "maskedDigest": "sha256:b41bf2ff427788bd2b1ba1d718b5b9c5eae1c366090315fddccc9c2ebf9d9446"
+        "introducedCount": 49,
+        "maskedCount": 49,
+        "introducedDigest": "sha256:bb8b3d639928d39a5df2b2cc6b61caa1e4093d9a2515bb3ad4626f91b95320b0",
+        "maskedDigest": "sha256:3aa30b0d32dde96e31443e8f9dabbf25ca89d0af23174d81d102aa2674b901bd"
       }
     },
     {
@@ -1253,16 +1149,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 35,
+        "introducedCount": 29,
         "maskedCount": 0,
-        "introducedDigest": "sha256:883f7576920195a1da7e4d9a514bf822abfc25b507715cf574ce253d256b2ba1",
+        "introducedDigest": "sha256:d7a5012299af2e97cc872266595c92fb3b44ad7f83d6c7a35a4190e45ec39182",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 19,
-        "maskedCount": 19,
-        "introducedDigest": "sha256:e1f8416301af8511e6b1b07ae8d8bfcaed55fef3e76d47e945ad45eae9c04d0c",
-        "maskedDigest": "sha256:22d4c245db5d6bdf0a87eb0eabc13c30dfd9f7674fd2fd4cbdec74bbccdbbeea"
+        "introducedCount": 16,
+        "maskedCount": 16,
+        "introducedDigest": "sha256:b5ced28ed35e69f3f4643faf38f2b8db598f3e8a974ff0d8f15f473f7cfdbbbf",
+        "maskedDigest": "sha256:629cdb525fd4fb434720fce85a761beb2c7f50c67ba5cfefde1d39e09e93e400"
       }
     },
     {
@@ -1363,16 +1259,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 60,
+        "introducedCount": 57,
         "maskedCount": 0,
-        "introducedDigest": "sha256:28772dc0858c4911a3c13ef988a34287057bfad9cca603f96e0bc2feaeb67cc7",
+        "introducedDigest": "sha256:223e302bcc4490c3e396cdda862005bfbf5088f69887d721ecb2e85245a9ac40",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 54,
-        "maskedCount": 54,
-        "introducedDigest": "sha256:bcaaf9a6bfdfadef6b9785d65666b6ab9510820a613921d10dd2acbdffd45638",
-        "maskedDigest": "sha256:0697fc9202a1e7a7e9182ef64a901f7f1660544894013e0a8b8bda4c7e6beae2"
+        "introducedCount": 53,
+        "maskedCount": 53,
+        "introducedDigest": "sha256:be1a4d3148fdef5c00a7a330ae0fd253056ebda9b9a10c2662f0f7331e8f285d",
+        "maskedDigest": "sha256:8692aca1f592849408a1f59a35dc95625ec04c44b0b43876b2b1e95a877e8969"
       }
     },
     {
@@ -1473,16 +1369,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 60,
+        "introducedCount": 57,
         "maskedCount": 0,
-        "introducedDigest": "sha256:28772dc0858c4911a3c13ef988a34287057bfad9cca603f96e0bc2feaeb67cc7",
+        "introducedDigest": "sha256:223e302bcc4490c3e396cdda862005bfbf5088f69887d721ecb2e85245a9ac40",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 54,
-        "maskedCount": 54,
-        "introducedDigest": "sha256:bcaaf9a6bfdfadef6b9785d65666b6ab9510820a613921d10dd2acbdffd45638",
-        "maskedDigest": "sha256:0697fc9202a1e7a7e9182ef64a901f7f1660544894013e0a8b8bda4c7e6beae2"
+        "introducedCount": 53,
+        "maskedCount": 53,
+        "introducedDigest": "sha256:be1a4d3148fdef5c00a7a330ae0fd253056ebda9b9a10c2662f0f7331e8f285d",
+        "maskedDigest": "sha256:8692aca1f592849408a1f59a35dc95625ec04c44b0b43876b2b1e95a877e8969"
       }
     },
     {
@@ -1571,14 +1467,14 @@
       "configCellConditioning": {
         "introducedCount": 71,
         "maskedCount": 0,
-        "introducedDigest": "sha256:cf0992922062be472acd9cedecd40ddc16f59cdf31b0ea7c1b97be3eb9b73020",
+        "introducedDigest": "sha256:63a8f66ca0dfce7b88381267992898a41cb122f03be014e16a414d4a3065d71c",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 45,
-        "maskedCount": 45,
-        "introducedDigest": "sha256:b79d2f55b57d2b75c2306dba556d27b7c52f2061b4b506bd7e8a375f9c2cd97a",
-        "maskedDigest": "sha256:ff6571c34b5380a4f16dbf1e040d59e6e0b8fae7c83db106a534d2812e95073b"
+        "introducedCount": 46,
+        "maskedCount": 46,
+        "introducedDigest": "sha256:f51fba37c041a63533513e88c68ceb7b9f23e57c8de09328ee643cfea11105a6",
+        "maskedDigest": "sha256:3c6ab96ab28a088db5c4bcf4836a13630c8e2734bf1d456624cc30ddb7d410e5"
       }
     },
     {
@@ -1667,14 +1563,14 @@
       "configCellConditioning": {
         "introducedCount": 71,
         "maskedCount": 0,
-        "introducedDigest": "sha256:cf0992922062be472acd9cedecd40ddc16f59cdf31b0ea7c1b97be3eb9b73020",
+        "introducedDigest": "sha256:63a8f66ca0dfce7b88381267992898a41cb122f03be014e16a414d4a3065d71c",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 45,
-        "maskedCount": 45,
-        "introducedDigest": "sha256:b79d2f55b57d2b75c2306dba556d27b7c52f2061b4b506bd7e8a375f9c2cd97a",
-        "maskedDigest": "sha256:ff6571c34b5380a4f16dbf1e040d59e6e0b8fae7c83db106a534d2812e95073b"
+        "introducedCount": 46,
+        "maskedCount": 46,
+        "introducedDigest": "sha256:f51fba37c041a63533513e88c68ceb7b9f23e57c8de09328ee643cfea11105a6",
+        "maskedDigest": "sha256:3c6ab96ab28a088db5c4bcf4836a13630c8e2734bf1d456624cc30ddb7d410e5"
       }
     },
     {
@@ -1758,16 +1654,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 73,
+        "introducedCount": 66,
         "maskedCount": 0,
-        "introducedDigest": "sha256:9c848aa9c578f8ca0290cbe2f6091ec467e385ec1e4f3f2c4db35074f41780d2",
+        "introducedDigest": "sha256:d52c97074a308ea38cfcc3d056c5460c87e63fefa1b1c52e728f7704431b61c8",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 46,
-        "maskedCount": 46,
-        "introducedDigest": "sha256:eca1594c5b9ddf56975fe337a64df00195d83f5c32aa87fc400fc19032e61bfe",
-        "maskedDigest": "sha256:76bf492f53a67773e9379c6e66a516f2e4e614f40c620ca805c0fb12e1833999"
+        "introducedCount": 42,
+        "maskedCount": 42,
+        "introducedDigest": "sha256:2c68aea30112a88bee35a68fdbccf9b0aae4e498b4410b1aeeac4bb6dcb82158",
+        "maskedDigest": "sha256:cdb304ded5ab7bda9e4a3a35cd6c816f798b26100dc7dc5b44433615cc2f9359"
       }
     },
     {
@@ -1854,16 +1750,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 65,
+        "introducedCount": 69,
         "maskedCount": 0,
-        "introducedDigest": "sha256:08e77845a393bd128240eb28b178f0480f186bf6939d53d61a7bba92be1bea94",
+        "introducedDigest": "sha256:c15873cca4791406ba7058078295446547383cdfdddaadcc49e61789b990db99",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 42,
-        "maskedCount": 42,
-        "introducedDigest": "sha256:4a302cd2f15d53dd1ae1cb453d63d7f8fe32334219c25dcc513192fb9da94c2d",
-        "maskedDigest": "sha256:5ded851449152ed7845f815e943f598f3e99daea16472da439044f18c53918a9"
+        "introducedCount": 45,
+        "maskedCount": 45,
+        "introducedDigest": "sha256:2f8ac7a0c4c73ff3cbc51725541c89a5daffd955b5c30766ee03b19033e9058f",
+        "maskedDigest": "sha256:3e5aad69531dd07c5d7febd04610b6004c0e2d19b841eacc526392931a691c93"
       }
     },
     {
@@ -1948,16 +1844,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 54,
+        "introducedCount": 51,
         "maskedCount": 0,
-        "introducedDigest": "sha256:10a5d9cc15cc73a8d1ad5adca515a7012dfe43950f287f315a31b612f616956b",
+        "introducedDigest": "sha256:2f92693f88f6763266f96f7c369afcabb4c599b39e680d542b7debf41237f669",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 50,
-        "introducedDigest": "sha256:d0ec69774bb1144864766959ef8e35e15366c3b033a7fa82633c030f6d149f9f",
-        "maskedDigest": "sha256:7314cde71f2cc3bf1cb3a26d03dd00ecf31339888b7092b5c4808c93e65cbb8e"
+        "introducedCount": 49,
+        "maskedCount": 49,
+        "introducedDigest": "sha256:8e15936578effa20ade77aeb75fba7086c5a11664f01f3be42fc9c5e92282f3a",
+        "maskedDigest": "sha256:3aa30b0d32dde96e31443e8f9dabbf25ca89d0af23174d81d102aa2674b901bd"
       }
     },
     {
@@ -2026,7 +1922,7 @@
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -2108,16 +2004,95 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 34,
+        "introducedCount": 40,
         "maskedCount": 0,
-        "introducedDigest": "sha256:14f9781b355d3060da34c5ef63614512e01f10b5c4b09bb18f75cf649a53151f",
+        "introducedDigest": "sha256:c2d2c03c926bf5da7f70502d8290d76c28c804615c9c5ca71edaa9fb82bba144",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 18,
-        "maskedCount": 18,
-        "introducedDigest": "sha256:662b7c00790b08b39b7d6e4c29fcb3f73e1c26fa0847b1691e999edba28b8542",
-        "maskedDigest": "sha256:dee09997a3c91c74fae13035dfde9003a469b7ed7a35728bcccdd0ec7f8eba8c"
+        "introducedCount": 21,
+        "maskedCount": 21,
+        "introducedDigest": "sha256:dc2cad3c0b33e5de9e6e4945803e1205ae4307408c2e2ee3df0f481d16f474fa",
+        "maskedDigest": "sha256:ec139783e4a680bfcc41f4ae9239523773adf2a9903923545b97869300c5db3e"
+      }
+    },
+    {
+      "caseId": "app_codebook_file:support:codebook-edit-category×filterZeroDurationSessions=false",
+      "roleId": "app_codebook_file",
+      "interventionId": "support:codebook-edit-category",
+      "optionKey": "filterZeroDurationSessions",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 67,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:b5965290772d39d96087ff6a7739187cb70798f425b0c8f89864a9941e85926c",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 37,
+        "maskedCount": 37,
+        "introducedDigest": "sha256:21d5b27da66e6c1461303bc762ef9cefe51bd6b628f8ea799ae217be12a618b2",
+        "maskedDigest": "sha256:7e0333ecc66d3085c5247cce757016b1cf59192cc879cd3ddf33f774044e6ed9"
       }
     },
     {
@@ -2190,16 +2165,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 64,
+        "introducedCount": 57,
         "maskedCount": 0,
-        "introducedDigest": "sha256:c77142e0a09a93bc6714ae05cb5d5311fd5cf8162ca003b36ab7a8fca3741222",
+        "introducedDigest": "sha256:060cb3c831148e23f3b5ab5b24d797cde37787b7440dabaf58cfa626e979184b",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 39,
-        "maskedCount": 39,
-        "introducedDigest": "sha256:c36e700d956cb0417e2d9d644cf78fe48d4e5cbc0e266ecf2f9db82f56bd8ece",
-        "maskedDigest": "sha256:9a989d87ca3ce4ef7cc3df4748a558889a033bfb753d565d5bfd0fdfc5d4a897"
+        "introducedCount": 33,
+        "maskedCount": 33,
+        "introducedDigest": "sha256:29e17ab20bb719d114476dd51f0aa7c88443f50dd38121bedc799e18085f9a4e",
+        "maskedDigest": "sha256:97d50565ca0db4f9a336fc2a9f31e4a8d5c6f33ef4ec99474acda495abc5146e"
       }
     },
     {
@@ -2277,7 +2252,7 @@
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -2346,14 +2321,14 @@
       "configCellConditioning": {
         "introducedCount": 9,
         "maskedCount": 0,
-        "introducedDigest": "sha256:67202597803544b6ff80ac88304ccaf29eb5f22900f024ad243013f474beb261",
+        "introducedDigest": "sha256:670ed063d49235a06277a1b60e7acc7acc923d6543e37fc071ec296f0fa2a31e",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
         "maskedCount": 58,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:39a79c205ba310f8ff624c086c8c3660f5c57cee8d4c1aa5db5ff0bf96dfd04b"
+        "maskedDigest": "sha256:d0501b898f482f3a873c5aa2c0c3997c06d15a00ed7fd17c55104b13c6148ece"
       }
     },
     {
@@ -2439,16 +2414,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 66,
+        "introducedCount": 65,
         "maskedCount": 0,
-        "introducedDigest": "sha256:69d49f1ee7a399db831d488c9920476b1a7273775ea1a561337f90bd2ebcb024",
+        "introducedDigest": "sha256:e1425c00ccf5f9f316406ed557aacf6ca45740901b3a479ce061abe9c6142671",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 44,
-        "maskedCount": 44,
-        "introducedDigest": "sha256:5d93fb021447803e634b262709fab56f7a84c49309eee0519fccfbd2cd55d522",
-        "maskedDigest": "sha256:91b33e43702b5ac9292d879b0238f7fd12a708e508ef2660fcd271d5dfc9d309"
+        "introducedCount": 41,
+        "maskedCount": 41,
+        "introducedDigest": "sha256:2efb68c402bad05815744c48c4f2f4a293b43aadec32e337639c873a8b89681f",
+        "maskedDigest": "sha256:52942ecb65668c23e5b690b668d3f90397f6a1513eaaff1d6b392774fc069f9c"
       }
     },
     {
@@ -2521,14 +2496,14 @@
       "configCellConditioning": {
         "introducedCount": 71,
         "maskedCount": 0,
-        "introducedDigest": "sha256:07c836fb0422aaea0e3413f36e82d6af424228a2894eebdb23493470793ca20d",
+        "introducedDigest": "sha256:43d46b35b0c81e1e493d250b3a041e7c3193bc2ddaffb0b0e2c3b2561f0c3703",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 39,
         "maskedCount": 39,
-        "introducedDigest": "sha256:8114315f41e73bc3c7d4ee36a7bde66712f10bc6219ad504790cc4f4afbe3139",
-        "maskedDigest": "sha256:f82d91d41b42bd031ba67b8286a777907764e7cec6e2075e96e250012bf2c4d3"
+        "introducedDigest": "sha256:c7b575a114da81bd8507cee488c42e2fc9aeedc56d33eeae7cc851e75359bcc2",
+        "maskedDigest": "sha256:06e2a54ec9d2b9d9f94d1f4eacbeba5b384415d6fd37d4883adf418a5e91270a"
       }
     },
     {
@@ -2636,16 +2611,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 65,
+        "introducedCount": 67,
         "maskedCount": 0,
-        "introducedDigest": "sha256:ce48b84e4a52d50f2ec3010029414c2eaf5311c9f91cac30df7877839db78e2b",
+        "introducedDigest": "sha256:c606d639f6f1806feda6fb04d4918ac5ff22fe0f2099fb01e871fbb0e3133a7d",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 35,
-        "maskedCount": 35,
-        "introducedDigest": "sha256:0d86b8aaa366d1c43ad3ce14163d7a543eeea2daa147a2f21f91dd2493980b77",
-        "maskedDigest": "sha256:dd6b7d1130ac13b6984f2de5b15e9465cf8ba9e38b88f82935e9691e57e217ee"
+        "introducedCount": 36,
+        "maskedCount": 36,
+        "introducedDigest": "sha256:7a909268e7bb328fb60fd63b99822896713a61e74d464a65803dbae344f14668",
+        "maskedDigest": "sha256:3a7b1400e37abcad59531de27df0060b4f8098f54a45522ee4ca2cd0554d51f7"
       }
     },
     {
@@ -2702,16 +2677,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 35,
+        "introducedCount": 29,
         "maskedCount": 0,
-        "introducedDigest": "sha256:883f7576920195a1da7e4d9a514bf822abfc25b507715cf574ce253d256b2ba1",
+        "introducedDigest": "sha256:d7a5012299af2e97cc872266595c92fb3b44ad7f83d6c7a35a4190e45ec39182",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 19,
-        "maskedCount": 19,
-        "introducedDigest": "sha256:e1f8416301af8511e6b1b07ae8d8bfcaed55fef3e76d47e945ad45eae9c04d0c",
-        "maskedDigest": "sha256:22d4c245db5d6bdf0a87eb0eabc13c30dfd9f7674fd2fd4cbdec74bbccdbbeea"
+        "introducedCount": 16,
+        "maskedCount": 16,
+        "introducedDigest": "sha256:b5ced28ed35e69f3f4643faf38f2b8db598f3e8a974ff0d8f15f473f7cfdbbbf",
+        "maskedDigest": "sha256:629cdb525fd4fb434720fce85a761beb2c7f50c67ba5cfefde1d39e09e93e400"
       }
     },
     {
@@ -2777,7 +2752,7 @@
         "introducedCount": 0,
         "maskedCount": 29,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:7d265fec111d18c1b87425231d12692000f447c2f427882871aa06d8f6c82b64"
+        "maskedDigest": "sha256:2ca84386cba69dab0e486d8183ae2fbdb34ff90f8d452387f310cd9d4b43d79f"
       }
     },
     {
@@ -2833,16 +2808,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 28,
+        "introducedCount": 29,
         "maskedCount": 0,
-        "introducedDigest": "sha256:ba35550ab36ac2b98b5ba23382bcfc4003117c5eceeef793242da663e96be0e0",
+        "introducedDigest": "sha256:5dfa872fe38700e7d1a1967ff6c5d878e2bcadb49933195ce5cc5981cb6ad596",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 29,
         "maskedCount": 29,
         "introducedDigest": "sha256:5dfa872fe38700e7d1a1967ff6c5d878e2bcadb49933195ce5cc5981cb6ad596",
-        "maskedDigest": "sha256:7d265fec111d18c1b87425231d12692000f447c2f427882871aa06d8f6c82b64"
+        "maskedDigest": "sha256:2ca84386cba69dab0e486d8183ae2fbdb34ff90f8d452387f310cd9d4b43d79f"
       }
     },
     {
@@ -2898,16 +2873,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 28,
+        "introducedCount": 29,
         "maskedCount": 0,
-        "introducedDigest": "sha256:ba35550ab36ac2b98b5ba23382bcfc4003117c5eceeef793242da663e96be0e0",
+        "introducedDigest": "sha256:5dfa872fe38700e7d1a1967ff6c5d878e2bcadb49933195ce5cc5981cb6ad596",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 29,
         "maskedCount": 29,
         "introducedDigest": "sha256:5dfa872fe38700e7d1a1967ff6c5d878e2bcadb49933195ce5cc5981cb6ad596",
-        "maskedDigest": "sha256:7d265fec111d18c1b87425231d12692000f447c2f427882871aa06d8f6c82b64"
+        "maskedDigest": "sha256:2ca84386cba69dab0e486d8183ae2fbdb34ff90f8d452387f310cd9d4b43d79f"
       }
     },
     {
@@ -2963,18 +2938,18 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 23,
+        "introducedCount": 22,
         "maskedCount": 0,
-        "introducedDigest": "sha256:c51f4594638959b0a8bc1043e0785c71fdc717877474f1a28290a626d2c3fd6f",
+        "introducedDigest": "sha256:0d902ff14c05a3e0ec38ea95a14de5c24d1db4ad07d0596f9ffbbf6e44d1a64d",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 13,
         "maskedCount": 13,
-        "introducedDigest": "sha256:50a161b6818ea28ac530df87f0260d59783bbd3cc7e031a873bcb1ff792e7ddb",
-        "maskedDigest": "sha256:e11963879aed5a5b85e02299cebfb4522a2f579ffe81ea17ad6e3a002eb35780"
+        "introducedDigest": "sha256:76a481bd55c8ba16aae24ea2205767edb6697a8772c9203e48122daeef1055e2",
+        "maskedDigest": "sha256:ef8e725ceebe5fd2994a20b58c22a44ae988a24a184a5d8667b3219505203160"
       }
     }
   ],
-  "caseSetDigest": "sha256:e6970a24d5d145acb95a24b4c2c0f94f39415c01c8e06ff488f6604e06298887"
+  "caseSetDigest": "sha256:bf14ea19a80f9621363aadacbf4886e8842041be395048e808dd774e6705f143"
 }

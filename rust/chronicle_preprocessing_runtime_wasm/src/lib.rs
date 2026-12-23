@@ -6725,7 +6725,7 @@ fn execute_prepared_workspace_closure(
             rows_removed_by_timezone: result.rows_removed_by_timezone,
             duplicate_timestamps_corrected: result.duplicate_timestamps_corrected,
             exact_duplicate_rows_removed: result.exact_duplicate_rows_removed,
-            cleaning_counts: result.cleaning_counts,
+            cleaning_counts: result.cleaning_counts.clone(),
             query_group_executions,
             query_executions,
             cache_sources,
@@ -7481,7 +7481,7 @@ fn execute_prepared_workspace_closure(
             scientific_evidence: scientific_evidence_summary,
             duplicate_timestamps_corrected: result.duplicate_timestamps_corrected,
             exact_duplicate_rows_removed: result.exact_duplicate_rows_removed,
-            cleaning_counts: result.cleaning_counts,
+            cleaning_counts: result.cleaning_counts.clone(),
         },
         journal_digest,
     };
@@ -13861,9 +13861,11 @@ S,P1,Chat,Activity Paused,pkg,2026-03-07 12:03:00,Middle_Earth/Shire"
         // app_codebook_schema_file root role, its bindings and field reads,
         // the `app_codebook_file.*` read family and the one wildcard codebook
         // output-cell family.
+        // Refreshed 2026-12-22 for phone timelines, receipt and captured
+        // event fields, and their edges in the schema-aware contract.
         assert_eq!(
             sha256(&bytes),
-            "sha256:099fad38999165ddf238ca3b9d8bcfba971c9caf37c55263bd3bf5342d1d0778"
+            "sha256:0d114be9f9a37aed8d8cbce52134049eed9d269822f802115935164023790e14"
         );
     }
 

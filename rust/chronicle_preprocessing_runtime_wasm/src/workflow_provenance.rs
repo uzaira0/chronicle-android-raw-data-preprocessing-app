@@ -749,9 +749,11 @@ mod tests {
         // app_codebook_schema_file root role, its bindings and field reads,
         // the `app_codebook_file.*` read family and the one wildcard codebook
         // output-cell family.
+        // Refreshed 2026-12-22 for phone timelines, receipt and captured
+        // event fields, and their edges in the schema-aware contract.
         assert_eq!(
             sha256(&bytes),
-            "sha256:a61d43bde925c59a6bb73cd4aed10588b2a4db3d1e83fc0a31720aa302566346"
+            "sha256:be7a19f5f9cb89411e7358086d9135c86bb152d4d2af9a8df61ce116d716abd9"
         );
     }
 }

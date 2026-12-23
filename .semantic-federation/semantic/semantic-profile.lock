@@ -2,12 +2,12 @@
   "protocol_version": "0.1",
   "root_profile": "urn:uzaira0:semantic-federation:chronicle-preprocessing",
   "root_version": "0.1.0",
-  "root_manifest_digest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
+  "root_manifest_digest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
   "entries": [
     {
       "profile_id": "urn:uzaira0:semantic-federation:chronicle-preprocessing",
       "version": "0.1.0",
-      "manifest_digest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
+      "manifest_digest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
       "resources": [
         {
           "path": "resources/identity-contract.json",
@@ -17,7 +17,7 @@
         },
         {
           "path": "capability-bindings.json",
-          "digest": "sha256:11454a369a279fdd1ba56042dc329fc44b0cc3bbcbe7e2a1f68ea3c6c3655150",
+          "digest": "sha256:99cd5d46a9698869fb0bec899c58f0a39656ce692473f23e664a252a7b0a1155",
           "media_type": "application/json",
           "role": "binding-source"
         },
@@ -29,7 +29,7 @@
         },
         {
           "path": "resources/chronicle.plan.json",
-          "digest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
+          "digest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
           "media_type": "application/json",
           "role": "binding-source"
         },
@@ -41,13 +41,13 @@
         },
         {
           "path": "resources/chronicle-research-ontology.linkml.yaml",
-          "digest": "sha256:b20c8301e469ad5736effe3f7be35fd1a04990f10d58f1c1b282d09e50334f32",
+          "digest": "sha256:15f2f543522fabae38b08864f111b446ed6fe209fbc61afe5f1faebf20ad20dc",
           "media_type": "application/yaml",
           "role": "ontology"
         },
         {
           "path": "resources/chronicle-research-ontology.merged.shacl.ttl",
-          "digest": "sha256:b7868e9d217690ec78fadb3db3022e65f4ab01bfe91680fa303c6c19bc815166",
+          "digest": "sha256:731166bbacb60c8d23df353a22bd9e80d8954dfce18d9b8572c9124540e3804f",
           "media_type": "text/turtle",
           "role": "shape"
         },
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "closure_digest": "sha256:ccc8af03f73f22f0a42ed9bb894a3822d6fc987d0fb5e612b94ed5c312191658"
+  "closure_digest": "sha256:a6c10df4640601bb0ef1605c9fc5c165415ed28f7eafd3a90d307fc71663c099"
 }

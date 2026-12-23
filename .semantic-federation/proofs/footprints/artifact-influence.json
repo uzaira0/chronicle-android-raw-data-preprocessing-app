@@ -8,11 +8,11 @@
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/b05_foundational_semantics.rs",
-      "digest": "sha256:38ffb3455aeebd8aafd96939b77655a528311fa51e706ae3d8f6f5181f46568b"
+      "digest": "sha256:ad0ddce71b657b92b4c450565aa40d47c82253715b8c1888214af984728f65f6"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/b06_maximum_duration.rs",
-      "digest": "sha256:0f1ae7f8e38ba4fd8c350410babff3b3c5a64e03704ad4d632b22da64d32fcc9"
+      "digest": "sha256:38190a0cc4739f6974278cdf1542033458f16f21b440690c3306ae00f4123da8"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/eyes_complement.rs",
@@ -36,11 +36,11 @@
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline_v2_incremental.rs",
-      "digest": "sha256:b9383e19514615056cff32ee853019dc782bd5ef0f2f757bdade7ec71b10a556"
+      "digest": "sha256:56cfcd1bc5fc0a3cd9d781cf997cb8c1cb5b64f4f44c6360dd9489b64b5a561c"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/checkpoint.rs",
-      "digest": "sha256:13b2796864937a353c157c59116b1d626cc4544856d8b509ed523374dcb17a16"
+      "digest": "sha256:ef1b2a891a1e970f2c6391b1459017aa8e502da0ff9381fd7ff326c38588990a"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/execution.rs",
@@ -60,19 +60,19 @@
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/incremental/persistence.rs",
-      "digest": "sha256:1ad5aede57f04ad07b1d7e0cf21cb8c739d19bfdd4e42e6d430d3a4de29a6bf8"
+      "digest": "sha256:2058f049c5bb252169e51b540b91f90c1faa718930d97cbbb4acfaa04f55f6e1"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/model.rs",
-      "digest": "sha256:a8a2b40a8fda746a7f61f7de9f0e7841b993363afc7126466a684b08067aab34"
+      "digest": "sha256:fd5703528a77f3b3ea498042304b21f07508c98f4e2c25824dc3362c73ba4961"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/options.rs",
-      "digest": "sha256:b2dfa4ae9e88c6665160558ca2c2c54d9b1c4abf7bab13ce335c581bf5b57544"
+      "digest": "sha256:114a2715ca4648c43a741cef0d54fbecbffcd92c25c46280c2b4e27e66ca9cc8"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/output.rs",
-      "digest": "sha256:6a32a7bc80a27e35b137c4a475e6f393b05cb71675c33f37c9af7ecf0c8f24f5"
+      "digest": "sha256:c899eab3f9d3b67d9e1b429f56d869fc85ca60ef33733bbcb6a902ebd9e0c3a2"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/payload.rs",
@@ -84,47 +84,47 @@
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/scientific.rs",
-      "digest": "sha256:90837daed87583e0aa1e2cff1a95a0096940462a2244392142541d8880fa18c1"
+      "digest": "sha256:41b18066373b02861d00003471ee6c1f13a38b525d7887adcf13f773be413001"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/sequential.rs",
-      "digest": "sha256:d0fee803e2ea148b4bd8e06781eedd452f8174fdb0d1b05d76cf744ccfdcd008"
+      "digest": "sha256:a7ae0e5eb89a6d7c5d287b0c47ddeb0842f885b68ee94a13a0a606357cc58d76"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stage_functions.rs",
-      "digest": "sha256:cbb45f61b8f5efbb4bb6deb955bf2cc8420f8dc1511d7bd6c5dd68e4e9f14f06"
+      "digest": "sha256:ad9dc8f568be38642354b9b566f9683ec60254c25de0de9d4f8253f7f9d30aae"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/annotations.rs",
-      "digest": "sha256:73fab18094acbfc2519e75a08eac1d03ecabe68a0a28e60adb41fc651b9833d5"
+      "digest": "sha256:df2c9e7646e6cef735bf2db5dfc23c91978ff0724dd0e5cff5642b8b5ce5ebb9"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/attribution.rs",
-      "digest": "sha256:f70cdf5764434c21f118e698f3828ae8c598ab52c32a57e95d40ad4daf5369bb"
+      "digest": "sha256:4e23940912c453fa276dffe6ce5fd3f3c07b0983ad5d41af81475cbac6f27e42"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/credit.rs",
-      "digest": "sha256:f0da55fedc4ed454c27bb2fa72938afc4cc7e940455d347a1c1e1c6c6a388155"
+      "digest": "sha256:12d06c24c83a9469ce7ac90cb413d94136d33d902f678a70ba066dc70e8bca4d"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/reconstruction.rs",
-      "digest": "sha256:aa68d27ca6a0cab9f127d393a91eb8e56a55133023beb34348355e7e322abb7a"
+      "digest": "sha256:241e132fdf6c09fa040ee3e7f2d1487ced53dfabf01c1351f7db41c77dc53638"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/screen.rs",
-      "digest": "sha256:e1b62ceec1da3cafcd5a7e9e47e85d44135e1c1efcc14fa90031c6313ce3b980"
+      "digest": "sha256:57c8c8f8e70aef50e38acc0df365248ad0e1f9c3a07484c52444a6cf33583634"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/source.rs",
-      "digest": "sha256:87f3da2408374a1cbe57e55163739d237e7273bb1357f1049f0b0bba4023d7ac"
+      "digest": "sha256:036f042963f64fc8adfcfba1bad5a4803980bff679b33c29ee9cef43e3803599"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/pipeline/stages/support.rs",
-      "digest": "sha256:d6bfa55691e428ba1e300f0ec950e02d62dc5f362b0a88ceb1c5b6963d9d60cf"
+      "digest": "sha256:817690b3044bab0bea8c0a9e4c48f6d583ea1358012ade0eb9e367e2479486c1"
     },
     {
       "path": "rust/chronicle_chrono_kernel_wasm/src/workflow_contract.rs",
-      "digest": "sha256:9b979763f6bce2db954a5182c15ec3ca3d6598286f0a1b9e2654acf699dca9bc"
+      "digest": "sha256:b7e0199d52ce651689bd682b19aef42ff040bb56ed9bcec1d8a4e2fe3af7f51b"
     },
     {
       "path": "rust/chronicle_preprocessing_runtime_wasm/src/binary_exports.rs",
@@ -144,7 +144,7 @@
     },
     {
       "path": "rust/chronicle_preprocessing_runtime_wasm/src/lib.rs",
-      "digest": "sha256:cfc491644d0818807d9a3a05702ca52281f88203c8c54477e3303547c4e383a0"
+      "digest": "sha256:e9af0484eb9c77768f84f4f5a4de030527cf93c622f4665e99b2ea35587d53c5"
     },
     {
       "path": "rust/chronicle_preprocessing_runtime_wasm/src/literature_input_adapters.rs",
@@ -190,12 +190,12 @@
       "/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/salsa-macro-rules-0.28.5/src/setup_tracked_fn.rs"
     ],
     "toolchain": [
-      "/rust-toolchain/lib/rustlib/src/rust/library/std/src/sys/thread_local/no_threads.rs"
+      "/rustc/913e4bea83424658d76712fee9c52452a3a9ef0e/library/std/src/sys/thread_local/no_threads.rs"
     ]
   },
-  "manifestClosureDigest": "sha256:28661014cba8ce6967f153a387cc78c3a9425b993ea112193fb653de3ad27549",
-  "harnessDigest": "sha256:c42e584fc57cc2f62232966cd2ccf3597f1eeaedc797ad2e9f5892106ea851a7",
-  "contractDigest": "sha256:9cad33ec9f0b8ed46252f120cb5eea4e6dc5118b6afb22f2413ed390c0a1351e",
-  "toolchain": "rustc 1.97.0-nightly (cb40c25f6 2026-05-04) | binary: rustc",
+  "manifestClosureDigest": "sha256:f1f846ebb23988f2f33fa13bb95afa22991aab13f0f4898293a4bd6ae85f9b2e",
+  "harnessDigest": "sha256:f60b80e3f0e39695a8b55f7056d42dd2bf26a3e637f651afe658b70f7fc7a810",
+  "contractDigest": "sha256:45260d71aee702a000f34a0e985dc14a92230214da10f9e075eb7733373d57d9",
+  "toolchain": "rustc 1.97.0-nightly (913e4bea8 2026-04-22) | binary: rustc",
   "claimBoundary": "Executed-production-file set for this record-mode campaign under LLVM coverage; each file pinned by the digest of its test-stripped normalized source. Conditions the right to inherit this campaign's committed ledger payload without re-measuring; never consulted for runtime invalidation."
 }

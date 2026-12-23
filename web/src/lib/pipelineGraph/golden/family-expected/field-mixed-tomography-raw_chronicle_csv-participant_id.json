@@ -4,12 +4,12 @@
   "claimBoundary": "One supplied source column, one empirically branch-activating intervention on it, crossed with every non-compound computational configuration axis the field-level workflow contract predicts can interact with that column, plus a deterministic control sample of axes it predicts cannot. For raw-column shards, Parry/Zhu/Schoedel alternates that would necessarily rebind the digest-bound capability sidecar are explicitly excluded and remain unestimated as compound raw+capability interactions; the configuration-space sourceSensitiveScientificCells domain separately proves the generic LF-sidecar to CRLF-raw Parry rebind mechanism, not every excluded pair. Under every configuration executed, every canonical output cell the intervention changes belongs to a declared output-cell family of that column, and no control axis introduces a family the base configuration did not move. Declared families no configuration moved are listed, not asserted: a declared edge no run exercised is not evidence the edge is unreal. Changed query checkpoints are recorded as context only, because a query checkpoint also moves when the query merely carries a changed field through its records.",
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "fixture": {
     "corpusId": "catalog-random",
@@ -421,6 +421,7 @@
     "credited-app-csv#broad_app_category",
     "credited-app-csv#data_time_gap_hours",
     "credited-app-csv#date",
+    "credited-app-csv#datetime_of_preprocessing",
     "credited-app-csv#day",
     "credited-app-csv#duration_minutes",
     "credited-app-csv#duration_seconds",
@@ -429,15 +430,24 @@
     "credited-app-csv#hour",
     "credited-app-csv#interaction_type",
     "credited-app-csv#participant_id",
+    "credited-app-csv#possible_device_model",
+    "credited-app-csv#preprocessor_version",
+    "credited-app-csv#quarter",
+    "credited-app-csv#shape/rows",
     "credited-app-csv#start_timestamp",
     "credited-app-csv#stop_timestamp",
+    "credited-app-csv#study_id",
+    "credited-app-csv#study_name",
+    "credited-app-csv#timezone",
     "credited-app-csv#usage_layer",
+    "credited-app-csv#username",
     "credited-app-csv#valid_app_new_engage_30s",
     "credited-app-csv#valid_app_new_engage_custom_*s",
     "credited-app-csv#valid_app_switched_app",
     "credited-app-csv#valid_app_usage_time_gap_hours",
     "credited-app-csv#weekdayMF",
     "credited-app-csv#weekdayMTh",
+    "credited-app-csv#weekdaySuTh",
     "day-coverage-csv#date",
     "day-coverage-csv#participant_id",
     "day-coverage-csv#shape/rows",
@@ -453,14 +463,14 @@
     "review-summary-json#/participants/*/totals/*",
     "screen-csv#app_package_name",
     "screen-csv#screen_usage_foreground_app_package",
+    "screen-csv#screen_usage_last_activity_timestamp",
     "screen-csv#screen_usage_tail_gap_seconds",
     "visualization-data-json#/appRows/*/*",
     "visualization-data-json#/eventTimestampsByParticipant/*/*",
     "visualization-data-json#/screenRows/*/*"
   ],
-  "baseConfigurationChangedCellAddresses": 7948,
+  "baseConfigurationChangedCellAddresses": 6687,
   "witnessedCellFamiliesAcrossAllConfigurations": [
-    "aggregate-category-time-budget-csv#session_count",
     "aggregate-daily-summary-csv#active_window_minutes",
     "aggregate-daily-summary-csv#app_session_count",
     "aggregate-daily-summary-csv#app_switches",
@@ -492,18 +502,6 @@
     "aggregate-participant-amount-summary-csv#sample_p99_minutes",
     "aggregate-participant-amount-summary-csv#shape/rows",
     "aggregate-participant-amount-summary-csv#total_app_usage_minutes",
-    "aggregate-top-apps-csv#app_package_name",
-    "aggregate-top-apps-csv#application_label",
-    "aggregate-top-apps-csv#background_minutes",
-    "aggregate-top-apps-csv#date",
-    "aggregate-top-apps-csv#foreground_minutes",
-    "aggregate-top-apps-csv#participant_id",
-    "aggregate-top-apps-csv#rank",
-    "aggregate-top-apps-csv#session_count",
-    "aggregate-top-apps-csv#shape/rows",
-    "aggregate-top-apps-csv#study_id",
-    "aggregate-top-apps-csv#study_name",
-    "aggregate-top-apps-csv#total_minutes",
     "aggregate-weekly-summary-csv#active_window_minutes",
     "aggregate-weekly-summary-csv#app_session_count",
     "aggregate-weekly-summary-csv#app_switches",
@@ -597,12 +595,14 @@
     "credited-app-csv#day",
     "credited-app-csv#duration_minutes",
     "credited-app-csv#duration_seconds",
+    "credited-app-csv#effective_endpoint_reason",
     "credited-app-csv#event_timestamp",
     "credited-app-csv#genreId_scraped",
     "credited-app-csv#hour",
     "credited-app-csv#interaction_type",
     "credited-app-csv#maximum_duration_aggregate_eligible",
     "credited-app-csv#maximum_duration_qualified",
+    "credited-app-csv#maximum_duration_trimmed_seconds",
     "credited-app-csv#micro_use_classification",
     "credited-app-csv#minimum_duration_aggregate_eligible",
     "credited-app-csv#minimum_duration_qualified",
@@ -631,7 +631,6 @@
     "day-coverage-csv#participant_id",
     "day-coverage-csv#shape/rows",
     "day-coverage-csv#status",
-    "review-summary-json#/microUseReceipt/classCounts/*",
     "review-summary-json#/participants/*/participantId",
     "review-summary-json#/participants/*/perDay/*/*",
     "review-summary-json#/participants/*/studyId",
@@ -663,21 +662,33 @@
     "aggregate-category-time-budget-csv#date",
     "aggregate-category-time-budget-csv#foreground_minutes",
     "aggregate-category-time-budget-csv#participant_id",
+    "aggregate-category-time-budget-csv#session_count",
     "aggregate-category-time-budget-csv#shape/rows",
     "aggregate-category-time-budget-csv#study_id",
     "aggregate-category-time-budget-csv#study_name",
     "aggregate-category-time-budget-csv#total_minutes",
     "aggregate-daily-summary-csv#metric",
     "aggregate-daily-summary-csv#value",
+    "aggregate-top-apps-csv#app_package_name",
+    "aggregate-top-apps-csv#application_label",
+    "aggregate-top-apps-csv#background_minutes",
+    "aggregate-top-apps-csv#date",
+    "aggregate-top-apps-csv#foreground_minutes",
+    "aggregate-top-apps-csv#participant_id",
+    "aggregate-top-apps-csv#rank",
+    "aggregate-top-apps-csv#session_count",
+    "aggregate-top-apps-csv#shape/rows",
+    "aggregate-top-apps-csv#study_id",
+    "aggregate-top-apps-csv#study_name",
+    "aggregate-top-apps-csv#total_minutes",
     "aggregate-weekly-summary-csv#metric",
     "aggregate-weekly-summary-csv#value",
     "app-csv#schoedel_completion",
     "app-csv#screen_interval_id",
-    "credited-app-csv#effective_endpoint_reason",
-    "credited-app-csv#maximum_duration_trimmed_seconds",
     "credited-app-csv#schoedel_completion",
     "credited-app-csv#screen_interval_id",
     "review-summary-json#/foundationalProvenance/*",
+    "review-summary-json#/microUseReceipt/classCounts/*",
     "review-summary-json#/participants/*/perDay/*/flags/*",
     "screen-csv#application_label",
     "screen-csv#data_time_gap_hours",
@@ -731,7 +742,6 @@
     "assign_usage_session_ids",
     "attach_device_models",
     "build_activity_witness_indexes",
-    "build_app_event_index",
     "build_participant_day_coverage",
     "canonicalize_source_rows",
     "classify_compliance_days",
@@ -750,7 +760,6 @@
     "disambiguate_duplicate_timestamps",
     "divide_sessions_at_day_boundary",
     "identify_credit_eligible_sessions",
-    "index_observed_usage_spans",
     "index_raw_dates",
     "infer_screen_session_skeletons",
     "join_app_codebook",
@@ -779,8 +788,8 @@
     {
       "axisId": "processAppUsage=false",
       "predictedAffected": true,
-      "changedCellAddresses": 189,
-      "changedCellFamilies": 5,
+      "changedCellAddresses": 185,
+      "changedCellFamilies": 6,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -845,6 +854,7 @@
         "credited-app-csv#broad_app_category",
         "credited-app-csv#data_time_gap_hours",
         "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
         "credited-app-csv#day",
         "credited-app-csv#duration_minutes",
         "credited-app-csv#duration_seconds",
@@ -853,15 +863,24 @@
         "credited-app-csv#hour",
         "credited-app-csv#interaction_type",
         "credited-app-csv#participant_id",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
         "credited-app-csv#start_timestamp",
         "credited-app-csv#stop_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
         "credited-app-csv#usage_layer",
+        "credited-app-csv#username",
         "credited-app-csv#valid_app_new_engage_30s",
         "credited-app-csv#valid_app_new_engage_custom_*s",
         "credited-app-csv#valid_app_switched_app",
         "credited-app-csv#valid_app_usage_time_gap_hours",
         "credited-app-csv#weekdayMF",
         "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh",
         "day-coverage-csv#date",
         "day-coverage-csv#participant_id",
         "day-coverage-csv#shape/rows",
@@ -881,13 +900,14 @@
     {
       "axisId": "processScreenUsage=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7940,
-      "changedCellFamilies": 93,
+      "changedCellAddresses": 6678,
+      "changedCellFamilies": 103,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
         "screen-csv#app_package_name",
         "screen-csv#screen_usage_foreground_app_package",
+        "screen-csv#screen_usage_last_activity_timestamp",
         "screen-csv#screen_usage_tail_gap_seconds",
         "visualization-data-json#/screenRows/*/*"
       ]
@@ -895,8 +915,8 @@
     {
       "axisId": "eventRetentionSet=parrytoth7",
       "predictedAffected": true,
-      "changedCellAddresses": 4210,
-      "changedCellFamilies": 71,
+      "changedCellAddresses": 4218,
+      "changedCellFamilies": 70,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -912,27 +932,39 @@
         "credited-app-csv#broad_app_category",
         "credited-app-csv#data_time_gap_hours",
         "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
         "credited-app-csv#day",
         "credited-app-csv#duration_minutes",
         "credited-app-csv#duration_seconds",
+        "credited-app-csv#event_timestamp",
         "credited-app-csv#genreId_scraped",
         "credited-app-csv#hour",
         "credited-app-csv#interaction_type",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
+        "credited-app-csv#start_timestamp",
         "credited-app-csv#stop_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
         "credited-app-csv#usage_layer",
+        "credited-app-csv#username",
         "credited-app-csv#valid_app_new_engage_30s",
         "credited-app-csv#valid_app_new_engage_custom_*s",
         "credited-app-csv#valid_app_switched_app",
         "credited-app-csv#valid_app_usage_time_gap_hours",
         "credited-app-csv#weekdayMF",
-        "credited-app-csv#weekdayMTh"
+        "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh"
       ]
     },
     {
       "axisId": "openerSet=resumedonly",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -940,149 +972,11 @@
     {
       "axisId": "episodeReconstructionStrategy=forward",
       "predictedAffected": true,
-      "changedCellAddresses": 5970,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "microUseClassificationPolicy=okoshilt5s",
-      "predictedAffected": true,
-      "changedCellAddresses": 8107,
-      "changedCellFamilies": 100,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "app-csv#micro_use_classification",
-        "credited-app-csv#micro_use_classification",
-        "review-summary-json#/microUseReceipt/classCounts/*"
-      ],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "allowStopEventReuse=true",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "useActivityStoppedAsFallback=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 5312,
-      "changedCellFamilies": 71,
+      "changedCellAddresses": 5620,
+      "changedCellFamilies": 98,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
-        "credited-app-csv#*",
-        "credited-app-csv#any_app_new_engage_30s",
-        "credited-app-csv#any_app_new_engage_custom_*s",
-        "credited-app-csv#any_app_switched_app",
-        "credited-app-csv#any_app_usage_flags",
-        "credited-app-csv#any_app_usage_time_gap_hours",
-        "credited-app-csv#app_package_name",
-        "credited-app-csv#app_usage_end_reason",
-        "credited-app-csv#application_label",
-        "credited-app-csv#broad_app_category",
-        "credited-app-csv#data_time_gap_hours",
-        "credited-app-csv#date",
-        "credited-app-csv#day",
-        "credited-app-csv#duration_minutes",
-        "credited-app-csv#duration_seconds",
-        "credited-app-csv#genreId_scraped",
-        "credited-app-csv#hour",
-        "credited-app-csv#interaction_type",
-        "credited-app-csv#stop_timestamp",
-        "credited-app-csv#usage_layer",
-        "credited-app-csv#valid_app_new_engage_30s",
-        "credited-app-csv#valid_app_new_engage_custom_*s",
-        "credited-app-csv#valid_app_switched_app",
-        "credited-app-csv#valid_app_usage_time_gap_hours",
-        "credited-app-csv#weekdayMF",
-        "credited-app-csv#weekdayMTh"
-      ]
-    },
-    {
-      "axisId": "applyThresholdToFallback=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "longDurationThresholdHours=h1",
-      "predictedAffected": true,
-      "changedCellAddresses": 5940,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "longDurationThresholdHoursExplicit=true",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "maximumDurationPolicy=strategynative",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "maximumDurationDisposition=notapplicable",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "maximumDurationThresholdSource=strategynative",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "maximumDurationThresholdNs=ns1",
-      "predictedAffected": true,
-      "changedCellAddresses": 8255,
-      "changedCellFamilies": 105,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "app-csv#effective_endpoint_reason",
-        "app-csv#maximum_duration_aggregate_eligible",
-        "app-csv#maximum_duration_qualified",
-        "app-csv#maximum_duration_trimmed_seconds",
-        "app-csv#raw_episode_duration_seconds",
-        "credited-app-csv#maximum_duration_aggregate_eligible",
-        "credited-app-csv#maximum_duration_qualified",
-        "credited-app-csv#raw_episode_duration_seconds"
-      ],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "correctDuplicateEventTimestamps=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 6689,
-      "changedCellFamilies": 108,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
         "credited-app-csv#datetime_of_preprocessing",
         "credited-app-csv#possible_device_model",
         "credited-app-csv#preprocessor_version",
@@ -1092,16 +986,166 @@
         "credited-app-csv#study_name",
         "credited-app-csv#timezone",
         "credited-app-csv#username",
-        "credited-app-csv#weekdaySuTh",
-        "screen-csv#screen_usage_last_activity_timestamp"
+        "credited-app-csv#weekdaySuTh"
+      ]
+    },
+    {
+      "axisId": "microUseClassificationPolicy=okoshilt5s",
+      "predictedAffected": true,
+      "changedCellAddresses": 6831,
+      "changedCellFamilies": 110,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [
+        "app-csv#micro_use_classification",
+        "credited-app-csv#micro_use_classification"
       ],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "allowStopEventReuse=true",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "useActivityStoppedAsFallback=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 5053,
+      "changedCellFamilies": 70,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [],
+      "maskedFamilies": [
+        "credited-app-csv#*",
+        "credited-app-csv#any_app_new_engage_30s",
+        "credited-app-csv#any_app_new_engage_custom_*s",
+        "credited-app-csv#any_app_switched_app",
+        "credited-app-csv#any_app_usage_flags",
+        "credited-app-csv#any_app_usage_time_gap_hours",
+        "credited-app-csv#app_package_name",
+        "credited-app-csv#app_usage_end_reason",
+        "credited-app-csv#application_label",
+        "credited-app-csv#broad_app_category",
+        "credited-app-csv#data_time_gap_hours",
+        "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
+        "credited-app-csv#day",
+        "credited-app-csv#duration_minutes",
+        "credited-app-csv#duration_seconds",
+        "credited-app-csv#event_timestamp",
+        "credited-app-csv#genreId_scraped",
+        "credited-app-csv#hour",
+        "credited-app-csv#interaction_type",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
+        "credited-app-csv#start_timestamp",
+        "credited-app-csv#stop_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
+        "credited-app-csv#usage_layer",
+        "credited-app-csv#username",
+        "credited-app-csv#valid_app_new_engage_30s",
+        "credited-app-csv#valid_app_new_engage_custom_*s",
+        "credited-app-csv#valid_app_switched_app",
+        "credited-app-csv#valid_app_usage_time_gap_hours",
+        "credited-app-csv#weekdayMF",
+        "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh"
+      ]
+    },
+    {
+      "axisId": "applyThresholdToFallback=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "longDurationThresholdHours=h1",
+      "predictedAffected": true,
+      "changedCellAddresses": 5879,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "longDurationThresholdHoursExplicit=true",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "maximumDurationPolicy=strategynative",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "maximumDurationDisposition=notapplicable",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "maximumDurationThresholdSource=strategynative",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "maximumDurationThresholdNs=ns1",
+      "predictedAffected": true,
+      "changedCellAddresses": 6968,
+      "changedCellFamilies": 118,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [
+        "app-csv#effective_endpoint_reason",
+        "app-csv#maximum_duration_aggregate_eligible",
+        "app-csv#maximum_duration_qualified",
+        "app-csv#maximum_duration_trimmed_seconds",
+        "app-csv#raw_episode_duration_seconds",
+        "credited-app-csv#effective_endpoint_reason",
+        "credited-app-csv#maximum_duration_aggregate_eligible",
+        "credited-app-csv#maximum_duration_qualified",
+        "credited-app-csv#maximum_duration_trimmed_seconds",
+        "credited-app-csv#raw_episode_duration_seconds"
+      ],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "correctDuplicateEventTimestamps=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
       "maskedFamilies": []
     },
     {
       "axisId": "deduplicateExactRows=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1109,8 +1153,8 @@
     {
       "axisId": "dropOutOfSourceOrderEvents=true",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1118,22 +1162,17 @@
     {
       "axisId": "selectedTimezone=america_new_york",
       "predictedAffected": true,
-      "changedCellAddresses": 7920,
-      "changedCellFamilies": 93,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 6671,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "credited-app-csv#date",
-        "credited-app-csv#day",
-        "credited-app-csv#weekdayMF",
-        "credited-app-csv#weekdayMTh"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "timezoneHandling=selected_filter",
       "predictedAffected": true,
-      "changedCellAddresses": 4613,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 4215,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1141,8 +1180,8 @@
     {
       "axisId": "dayBoundaryAttribution=splitmidnight",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1150,8 +1189,8 @@
     {
       "axisId": "useFilterFile=false",
       "predictedAffected": true,
-      "changedCellAddresses": 8961,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6720,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1159,8 +1198,8 @@
     {
       "axisId": "filterMatchField=application_label",
       "predictedAffected": true,
-      "changedCellAddresses": 8961,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6720,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1168,8 +1207,8 @@
     {
       "axisId": "applicationLabelExclusions=unknown_app",
       "predictedAffected": true,
-      "changedCellAddresses": 7235,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6645,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1177,8 +1216,8 @@
     {
       "axisId": "packageExclusionPreset=honorfilterflag",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1186,8 +1225,8 @@
     {
       "axisId": "useAppsForcingScreenOpenFile=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1195,8 +1234,8 @@
     {
       "axisId": "useBackgroundAppsFile=false",
       "predictedAffected": true,
-      "changedCellAddresses": 5956,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 5798,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1204,8 +1243,8 @@
     {
       "axisId": "useAppCodebook=false",
       "predictedAffected": true,
-      "changedCellAddresses": 5733,
-      "changedCellFamilies": 91,
+      "changedCellAddresses": 4154,
+      "changedCellFamilies": 102,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1220,8 +1259,8 @@
     {
       "axisId": "includeCategoryColumn=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7829,
-      "changedCellFamilies": 95,
+      "changedCellAddresses": 6552,
+      "changedCellFamilies": 106,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1232,8 +1271,8 @@
     {
       "axisId": "includeAppUsageEndReason=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7831,
-      "changedCellFamilies": 95,
+      "changedCellAddresses": 6581,
+      "changedCellFamilies": 106,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1244,11 +1283,10 @@
     {
       "axisId": "enableAggregates=true",
       "predictedAffected": true,
-      "changedCellAddresses": 8050,
-      "changedCellFamilies": 151,
+      "changedCellAddresses": 6778,
+      "changedCellFamilies": 149,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [
-        "aggregate-category-time-budget-csv#session_count",
         "aggregate-daily-summary-csv#active_window_minutes",
         "aggregate-daily-summary-csv#app_session_count",
         "aggregate-daily-summary-csv#app_switches",
@@ -1271,18 +1309,6 @@
         "aggregate-daily-summary-csv#weekdayMF",
         "aggregate-daily-summary-csv#weekdayMTh",
         "aggregate-daily-summary-csv#weekdaySuTh",
-        "aggregate-top-apps-csv#app_package_name",
-        "aggregate-top-apps-csv#application_label",
-        "aggregate-top-apps-csv#background_minutes",
-        "aggregate-top-apps-csv#date",
-        "aggregate-top-apps-csv#foreground_minutes",
-        "aggregate-top-apps-csv#participant_id",
-        "aggregate-top-apps-csv#rank",
-        "aggregate-top-apps-csv#session_count",
-        "aggregate-top-apps-csv#shape/rows",
-        "aggregate-top-apps-csv#study_id",
-        "aggregate-top-apps-csv#study_name",
-        "aggregate-top-apps-csv#total_minutes",
         "aggregate-weekly-summary-csv#active_window_minutes",
         "aggregate-weekly-summary-csv#app_session_count",
         "aggregate-weekly-summary-csv#app_switches",
@@ -1308,8 +1334,8 @@
     {
       "axisId": "aggregateShape=long",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1317,8 +1343,8 @@
     {
       "axisId": "aggregateTopAppsLimit=top5",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1326,8 +1352,8 @@
     {
       "axisId": "enableParticipantAmountSummary=true",
       "predictedAffected": true,
-      "changedCellAddresses": 7964,
-      "changedCellFamilies": 106,
+      "changedCellAddresses": 6703,
+      "changedCellFamilies": 117,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [
         "aggregate-participant-amount-summary-csv#daily_average_minutes",
@@ -1345,8 +1371,8 @@
     {
       "axisId": "neutralizeSpreadsheetFormulas=true",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1354,32 +1380,17 @@
     {
       "axisId": "minimumUsageDuration=s60",
       "predictedAffected": true,
-      "changedCellAddresses": 5479,
-      "changedCellFamilies": 83,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 7182,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "credited-app-csv#*",
-        "credited-app-csv#any_app_usage_flags",
-        "credited-app-csv#app_package_name",
-        "credited-app-csv#application_label",
-        "credited-app-csv#broad_app_category",
-        "credited-app-csv#data_time_gap_hours",
-        "credited-app-csv#date",
-        "credited-app-csv#day",
-        "credited-app-csv#duration_minutes",
-        "credited-app-csv#duration_seconds",
-        "credited-app-csv#genreId_scraped",
-        "credited-app-csv#hour",
-        "credited-app-csv#weekdayMF",
-        "credited-app-csv#weekdayMTh"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "minimumDurationComparator=inclusivele",
       "predictedAffected": true,
-      "changedCellAddresses": 8251,
-      "changedCellFamilies": 103,
+      "changedCellAddresses": 6966,
+      "changedCellFamilies": 114,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [
         "app-csv#minimum_duration_aggregate_eligible",
@@ -1394,8 +1405,8 @@
     {
       "axisId": "minimumDurationDisposition=retaincredit",
       "predictedAffected": true,
-      "changedCellAddresses": 8251,
-      "changedCellFamilies": 103,
+      "changedCellAddresses": 6966,
+      "changedCellFamilies": 114,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [
         "app-csv#minimum_duration_aggregate_eligible",
@@ -1410,17 +1421,42 @@
     {
       "axisId": "filterZeroDurationSessions=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
+      "changedCellAddresses": 5502,
+      "changedCellFamilies": 84,
+      "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
-      "maskedFamilies": []
+      "maskedFamilies": [
+        "credited-app-csv#*",
+        "credited-app-csv#any_app_usage_flags",
+        "credited-app-csv#app_package_name",
+        "credited-app-csv#application_label",
+        "credited-app-csv#broad_app_category",
+        "credited-app-csv#data_time_gap_hours",
+        "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
+        "credited-app-csv#day",
+        "credited-app-csv#event_timestamp",
+        "credited-app-csv#genreId_scraped",
+        "credited-app-csv#hour",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
+        "credited-app-csv#start_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
+        "credited-app-csv#username",
+        "credited-app-csv#weekdayMF",
+        "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh"
+      ]
     },
     {
       "axisId": "intervalQualityPolicy=culverhouse",
       "predictedAffected": true,
-      "changedCellAddresses": 7833,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1428,8 +1464,8 @@
     {
       "axisId": "sessionGroupingPolicy=zerrer60s",
       "predictedAffected": true,
-      "changedCellAddresses": 8025,
-      "changedCellFamilies": 99,
+      "changedCellAddresses": 6744,
+      "changedCellFamilies": 110,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [
         "app-csv#usage_session_id",
@@ -1440,8 +1476,8 @@
     {
       "axisId": "sessionGapBasis=runningmaxstop",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1449,8 +1485,8 @@
     {
       "axisId": "sessionBoundaryScope=participantstudy",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1458,8 +1494,8 @@
     {
       "axisId": "emitSessionBreakLineage=true",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1467,8 +1503,8 @@
     {
       "axisId": "customAppEngagementDuration=s0",
       "predictedAffected": true,
-      "changedCellAddresses": 8228,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6703,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1476,19 +1512,17 @@
     {
       "axisId": "longUsageDurationThresholds=empty",
       "predictedAffected": true,
-      "changedCellAddresses": 7906,
-      "changedCellFamilies": 96,
-      "sameFamiliesAsBaseConfiguration": false,
+      "changedCellAddresses": 6641,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
-      "maskedFamilies": [
-        "credited-app-csv#any_app_usage_flags"
-      ]
+      "maskedFamilies": []
     },
     {
       "axisId": "longDataTimeGapThresholds=empty",
       "predictedAffected": true,
-      "changedCellAddresses": 7946,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6680,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1496,8 +1530,8 @@
     {
       "axisId": "screenSessionClassificationPolicy=phone_check_inclusive_15s",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1505,8 +1539,8 @@
     {
       "axisId": "screenSessionMaximumDurationMinutes=m60",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1514,8 +1548,8 @@
     {
       "axisId": "screenSessionMaximumDurationDisposition=truncate",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1523,198 +1557,8 @@
     {
       "axisId": "lockedScreenAudioDisposition=exclude_from_phone_and_app_sessions",
       "predictedAffected": true,
-      "changedCellAddresses": 2616,
-      "changedCellFamilies": 89,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "credited-app-csv#datetime_of_preprocessing",
-        "credited-app-csv#possible_device_model",
-        "credited-app-csv#preprocessor_version",
-        "credited-app-csv#quarter",
-        "credited-app-csv#shape/rows",
-        "credited-app-csv#study_id",
-        "credited-app-csv#study_name",
-        "credited-app-csv#timezone",
-        "credited-app-csv#username",
-        "credited-app-csv#weekdaySuTh"
-      ],
-      "maskedFamilies": [
-        "app-csv#any_app_usage_flags",
-        "app-csv#data_time_gap_hours",
-        "app-csv#date",
-        "app-csv#datetime_of_preprocessing",
-        "app-csv#day",
-        "app-csv#hour",
-        "app-csv#interaction_type",
-        "app-csv#possible_device_model",
-        "app-csv#preprocessor_version",
-        "app-csv#quarter",
-        "app-csv#shape/rows",
-        "app-csv#study_id",
-        "app-csv#study_name",
-        "app-csv#timezone",
-        "app-csv#username",
-        "app-csv#weekdayMF",
-        "app-csv#weekdayMTh",
-        "app-csv#weekdaySuTh"
-      ]
-    },
-    {
-      "axisId": "screenUsageAutoLockTimeoutSeconds=s0",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "screenUsageAutoLockToleranceSeconds=s0",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "screenUsageManualLockMaxTailGapSeconds=s0",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "screenUsageKeyguardNearStopSeconds=s0",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "sameAppInteractionTypesToStopUsageAt=empty",
-      "predictedAffected": true,
-      "changedCellAddresses": 6783,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "otherInteractionTypesToStopUsageAt=empty",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "modelConcurrentUsage=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "applyMinimumUsageDurationToConcurrentSubintervals=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "interactionTypesToRemove=none",
-      "predictedAffected": true,
-      "changedCellAddresses": 8022,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "interactionTypeRemovalMode=unconditional",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "interactionTypeRemap=custom",
-      "predictedAffected": true,
-      "changedCellAddresses": 8095,
-      "changedCellFamilies": 93,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [],
-      "maskedFamilies": [
-        "screen-csv#app_package_name",
-        "screen-csv#screen_usage_foreground_app_package",
-        "screen-csv#screen_usage_tail_gap_seconds",
-        "visualization-data-json#/screenRows/*/*"
-      ]
-    },
-    {
-      "axisId": "proximityIntervalSeconds=s0",
-      "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
-      "sameFamiliesAsBaseConfiguration": true,
-      "introducedFamilies": [],
-      "maskedFamilies": []
-    },
-    {
-      "axisId": "addNoActivityPlaceholderDays=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 3030,
+      "changedCellAddresses": 3189,
       "changedCellFamilies": 69,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [],
-      "maskedFamilies": [
-        "app-csv#*",
-        "app-csv#any_app_usage_flags",
-        "app-csv#app_package_name",
-        "app-csv#application_label",
-        "app-csv#broad_app_category",
-        "app-csv#data_time_gap_hours",
-        "app-csv#date",
-        "app-csv#datetime_of_preprocessing",
-        "app-csv#day",
-        "app-csv#genreId_scraped",
-        "app-csv#hour",
-        "app-csv#possible_device_model",
-        "app-csv#preprocessor_version",
-        "app-csv#quarter",
-        "app-csv#shape/rows",
-        "app-csv#study_id",
-        "app-csv#study_name",
-        "app-csv#timezone",
-        "app-csv#weekdayMF",
-        "app-csv#weekdayMTh",
-        "app-csv#weekdaySuTh",
-        "review-summary-json#/participants/*/participantId",
-        "review-summary-json#/participants/*/studyId",
-        "review-summary-json#/participants/*/topAppsByDate",
-        "review-summary-json#/participants/*/topAppsByDate/*/*/appPackageName",
-        "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel",
-        "review-summary-json#/participants/*/topAppsByDate/*/*/category",
-        "review-summary-json#/participants/*/topAppsByDate/*/*/minutes"
-      ]
-    },
-    {
-      "axisId": "enableScreenGatedCrediting=false",
-      "predictedAffected": true,
-      "changedCellAddresses": 5527,
-      "changedCellFamilies": 68,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1730,6 +1574,7 @@
         "credited-app-csv#broad_app_category",
         "credited-app-csv#data_time_gap_hours",
         "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
         "credited-app-csv#day",
         "credited-app-csv#duration_minutes",
         "credited-app-csv#duration_seconds",
@@ -1738,22 +1583,213 @@
         "credited-app-csv#hour",
         "credited-app-csv#interaction_type",
         "credited-app-csv#participant_id",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
         "credited-app-csv#start_timestamp",
         "credited-app-csv#stop_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
         "credited-app-csv#usage_layer",
+        "credited-app-csv#username",
         "credited-app-csv#valid_app_new_engage_30s",
         "credited-app-csv#valid_app_new_engage_custom_*s",
         "credited-app-csv#valid_app_switched_app",
         "credited-app-csv#valid_app_usage_time_gap_hours",
         "credited-app-csv#weekdayMF",
-        "credited-app-csv#weekdayMTh"
+        "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh"
+      ]
+    },
+    {
+      "axisId": "screenUsageAutoLockTimeoutSeconds=s0",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "screenUsageAutoLockToleranceSeconds=s0",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "screenUsageManualLockMaxTailGapSeconds=s0",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "screenUsageKeyguardNearStopSeconds=s0",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "sameAppInteractionTypesToStopUsageAt=empty",
+      "predictedAffected": true,
+      "changedCellAddresses": 7391,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "otherInteractionTypesToStopUsageAt=empty",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "modelConcurrentUsage=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "applyMinimumUsageDurationToConcurrentSubintervals=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "interactionTypesToRemove=none",
+      "predictedAffected": true,
+      "changedCellAddresses": 6994,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "interactionTypeRemovalMode=unconditional",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "interactionTypeRemap=custom",
+      "predictedAffected": true,
+      "changedCellAddresses": 6777,
+      "changedCellFamilies": 103,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [],
+      "maskedFamilies": [
+        "screen-csv#app_package_name",
+        "screen-csv#screen_usage_foreground_app_package",
+        "screen-csv#screen_usage_last_activity_timestamp",
+        "screen-csv#screen_usage_tail_gap_seconds",
+        "visualization-data-json#/screenRows/*/*"
+      ]
+    },
+    {
+      "axisId": "proximityIntervalSeconds=s0",
+      "predictedAffected": true,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
+      "maskedFamilies": []
+    },
+    {
+      "axisId": "addNoActivityPlaceholderDays=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 6358,
+      "changedCellFamilies": 99,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [],
+      "maskedFamilies": [
+        "review-summary-json#/participants/*/participantId",
+        "review-summary-json#/participants/*/perDay/*/*",
+        "review-summary-json#/participants/*/studyId",
+        "review-summary-json#/participants/*/topAppsByDate",
+        "review-summary-json#/participants/*/topAppsByDate/*/*/appPackageName",
+        "review-summary-json#/participants/*/topAppsByDate/*/*/applicationLabel",
+        "review-summary-json#/participants/*/topAppsByDate/*/*/category",
+        "review-summary-json#/participants/*/topAppsByDate/*/*/minutes",
+        "review-summary-json#/participants/*/totals/*"
+      ]
+    },
+    {
+      "axisId": "enableScreenGatedCrediting=false",
+      "predictedAffected": true,
+      "changedCellAddresses": 5434,
+      "changedCellFamilies": 69,
+      "sameFamiliesAsBaseConfiguration": false,
+      "introducedFamilies": [],
+      "maskedFamilies": [
+        "credited-app-csv#*",
+        "credited-app-csv#any_app_new_engage_30s",
+        "credited-app-csv#any_app_new_engage_custom_*s",
+        "credited-app-csv#any_app_switched_app",
+        "credited-app-csv#any_app_usage_flags",
+        "credited-app-csv#any_app_usage_time_gap_hours",
+        "credited-app-csv#app_package_name",
+        "credited-app-csv#app_usage_end_reason",
+        "credited-app-csv#application_label",
+        "credited-app-csv#broad_app_category",
+        "credited-app-csv#data_time_gap_hours",
+        "credited-app-csv#date",
+        "credited-app-csv#datetime_of_preprocessing",
+        "credited-app-csv#day",
+        "credited-app-csv#duration_minutes",
+        "credited-app-csv#duration_seconds",
+        "credited-app-csv#event_timestamp",
+        "credited-app-csv#genreId_scraped",
+        "credited-app-csv#hour",
+        "credited-app-csv#interaction_type",
+        "credited-app-csv#participant_id",
+        "credited-app-csv#possible_device_model",
+        "credited-app-csv#preprocessor_version",
+        "credited-app-csv#quarter",
+        "credited-app-csv#shape/rows",
+        "credited-app-csv#start_timestamp",
+        "credited-app-csv#stop_timestamp",
+        "credited-app-csv#study_id",
+        "credited-app-csv#study_name",
+        "credited-app-csv#timezone",
+        "credited-app-csv#usage_layer",
+        "credited-app-csv#username",
+        "credited-app-csv#valid_app_new_engage_30s",
+        "credited-app-csv#valid_app_new_engage_custom_*s",
+        "credited-app-csv#valid_app_switched_app",
+        "credited-app-csv#valid_app_usage_time_gap_hours",
+        "credited-app-csv#weekdayMF",
+        "credited-app-csv#weekdayMTh",
+        "credited-app-csv#weekdaySuTh"
       ]
     },
     {
       "axisId": "screenGatingRule=screenonly",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1761,48 +1797,26 @@
     {
       "axisId": "creditedSessionCapMinutes=m0",
       "predictedAffected": true,
-      "changedCellAddresses": 6775,
-      "changedCellFamilies": 107,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "credited-app-csv#datetime_of_preprocessing",
-        "credited-app-csv#possible_device_model",
-        "credited-app-csv#preprocessor_version",
-        "credited-app-csv#quarter",
-        "credited-app-csv#shape/rows",
-        "credited-app-csv#study_id",
-        "credited-app-csv#study_name",
-        "credited-app-csv#timezone",
-        "credited-app-csv#username",
-        "credited-app-csv#weekdaySuTh"
-      ],
+      "changedCellAddresses": 6681,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
       "maskedFamilies": []
     },
     {
       "axisId": "deviceLivenessGapToleranceMinutes=m0",
       "predictedAffected": true,
-      "changedCellAddresses": 6775,
-      "changedCellFamilies": 107,
-      "sameFamiliesAsBaseConfiguration": false,
-      "introducedFamilies": [
-        "credited-app-csv#datetime_of_preprocessing",
-        "credited-app-csv#possible_device_model",
-        "credited-app-csv#preprocessor_version",
-        "credited-app-csv#quarter",
-        "credited-app-csv#shape/rows",
-        "credited-app-csv#study_id",
-        "credited-app-csv#study_name",
-        "credited-app-csv#timezone",
-        "credited-app-csv#username",
-        "credited-app-csv#weekdaySuTh"
-      ],
+      "changedCellAddresses": 6681,
+      "changedCellFamilies": 108,
+      "sameFamiliesAsBaseConfiguration": true,
+      "introducedFamilies": [],
       "maskedFamilies": []
     },
     {
       "axisId": "autoLockBridgeSeconds=s0",
       "predictedAffected": true,
-      "changedCellAddresses": 7983,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1810,8 +1824,8 @@
     {
       "axisId": "bridgeScreenOffToSessionEnd=true",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1819,8 +1833,8 @@
     {
       "axisId": "noWitnessMinDayApps=n0",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1828,8 +1842,8 @@
     {
       "axisId": "notificationProxyRule=seencontact",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1837,8 +1851,8 @@
     {
       "axisId": "polledEmulationMethod=rosssampledgap",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1846,8 +1860,8 @@
     {
       "axisId": "polledEmulationIntervalSeconds=cadence5s",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1855,8 +1869,8 @@
     {
       "axisId": "polledEmulationGapSeconds=gap0s",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1864,8 +1878,8 @@
     {
       "axisId": "intervalExpansionMethod=behapp_start_anchored_half_open_1s_v1",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1873,8 +1887,8 @@
     {
       "axisId": "enableStudyWindowFilter=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1882,8 +1896,8 @@
     {
       "axisId": "enablePersonAttribution=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7829,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6582,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1891,8 +1905,8 @@
     {
       "axisId": "enableComplianceScoring=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7932,
-      "changedCellFamilies": 87,
+      "changedCellAddresses": 6671,
+      "changedCellFamilies": 98,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1911,8 +1925,8 @@
     {
       "axisId": "complianceThresholdPercent=p0",
       "predictedAffected": true,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1920,8 +1934,8 @@
     {
       "axisId": "enableDayCoverage=false",
       "predictedAffected": true,
-      "changedCellAddresses": 7574,
-      "changedCellFamilies": 93,
+      "changedCellAddresses": 6313,
+      "changedCellFamilies": 104,
       "sameFamiliesAsBaseConfiguration": false,
       "introducedFamilies": [],
       "maskedFamilies": [
@@ -1934,8 +1948,8 @@
     {
       "axisId": "enableParquetExport=true",
       "predictedAffected": false,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []
@@ -1943,8 +1957,8 @@
     {
       "axisId": "enableSpssExport=true",
       "predictedAffected": false,
-      "changedCellAddresses": 7948,
-      "changedCellFamilies": 97,
+      "changedCellAddresses": 6687,
+      "changedCellFamilies": 108,
       "sameFamiliesAsBaseConfiguration": true,
       "introducedFamilies": [],
       "maskedFamilies": []

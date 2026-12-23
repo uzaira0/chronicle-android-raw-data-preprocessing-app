@@ -269,6 +269,45 @@ function firstApplicationRow(table: CsvTable): CsvRow {
   return row;
 }
 
+/** The columns Chronicle's usage export carries for each phone receipt (`ontology/chronicle.linkml.yaml`). */
+const PRODUCER_IDENTITY_FIELDS = [
+  "raw_chronicle_csv.client_event_id",
+  "raw_chronicle_csv.random_device_id",
+  "raw_chronicle_csv.uncertain_reread",
+];
+const FIRST_DEVICE = "11111111-1111-4111-8111-111111111111";
+const SECOND_DEVICE = "22222222-2222-4222-8222-222222222222";
+
+function receipt(index: number): string {
+  return `00000000-0000-4000-8000-${index.toString().padStart(12, "0")}`;
+}
+
+/**
+ * Give every raw row the export's receipt columns as Chronicle writes them for a certain read on one device, then
+ * insert a copy of the first application event with its own receipt (or, with `sameReceipt`, the receipt of the row
+ * it copies) and return that copy for the caller to place.
+ */
+function addProducerIdentity(table: CsvTable, sameReceipt = false): CsvRow {
+  for (const field of PRODUCER_IDENTITY_FIELDS) {
+    const column = field.slice("raw_chronicle_csv.".length);
+    if (table.fields.includes(column))
+      throw new Error(`raw fixture already has ${column}`);
+    table.fields.push(column);
+  }
+  table.rows.forEach((row, index) => {
+    row.client_event_id = receipt(index);
+    row.random_device_id = FIRST_DEVICE;
+    row.uncertain_reread = "false";
+  });
+  const row = firstApplicationRow(table);
+  const twin: CsvRow = {
+    ...row,
+    client_event_id: receipt(sameReceipt ? table.rows.indexOf(row) : table.rows.length),
+  };
+  table.rows.splice(table.rows.indexOf(row) + 1, 0, twin);
+  return twin;
+}
+
 function rawFieldIntervention(
   field: string,
   replacement: (current: string, row: CsvRow) => string,
@@ -498,6 +537,90 @@ export function buildArtifactInterventions(input: {
   ];
 
   const rowInterventions: ArtifactIntervention[] = [
+    // Before the row edits: the mixed artifact/configuration campaign takes the last branch-activating raw
+    // intervention as its representative, and that stays `raw-row:reorder`.
+    {
+      id: "raw-identity:certain-occurrence-on-second-device",
+      roleId: "raw_chronicle_csv",
+      mutationClass: "row-duplicate",
+      changedComponents: ["raw.rows", "raw.producer_identity"],
+      sourceFields: [...PRODUCER_IDENTITY_FIELDS, "source.raw_row_set"],
+      description:
+        "Give every row a Chronicle receipt on one device, then copy one application event to a second device with its own receipt",
+      expectedSemanticEffect: "required",
+      apply: (source) =>
+        mutateRawTable(source, (table) => {
+          const twin = addProducerIdentity(table);
+          twin.random_device_id = SECOND_DEVICE;
+          twin.uncertain_reread = "false";
+        }),
+    },
+    {
+      id: "raw-identity:uncertain-reread-on-same-device",
+      roleId: "raw_chronicle_csv",
+      mutationClass: "row-duplicate",
+      changedComponents: ["raw.rows", "raw.producer_identity"],
+      sourceFields: [...PRODUCER_IDENTITY_FIELDS, "source.raw_row_set"],
+      description:
+        "Give every row a Chronicle receipt on one device, then copy one application event as an uncertain reread on the same device",
+      expectedSemanticEffect: "required",
+      apply: (source) =>
+        mutateRawTable(source, (table) => {
+          const twin = addProducerIdentity(table);
+          twin.uncertain_reread = "true";
+        }),
+    },
+    // Each of the next two differs from one case above in one column and flips the result: the flag alone keeps a
+    // same-device copy, and the device alone keeps an uncertain copy. The third differs from the first of them in the
+    // receipt alone: a copy that carries the row's own receipt is the same occurrence and merges. Its control is the
+    // fixture without receipts, and the receipt columns enter every row's identity, so its queries move even though
+    // the copy merges; the merge itself is asserted by the kernel test a_receipt_merges_only_copies_of_one_captured_event.
+    {
+      id: "raw-identity:certain-occurrence-on-same-device",
+      roleId: "raw_chronicle_csv",
+      mutationClass: "row-duplicate",
+      changedComponents: ["raw.rows", "raw.producer_identity"],
+      sourceFields: [...PRODUCER_IDENTITY_FIELDS, "source.raw_row_set"],
+      description:
+        "Give every row a Chronicle receipt on one device, then copy one application event as a certain read with its own receipt on the same device",
+      expectedSemanticEffect: "required",
+      apply: (source) =>
+        mutateRawTable(source, (table) => {
+          const twin = addProducerIdentity(table);
+          twin.uncertain_reread = "false";
+        }),
+    },
+    {
+      id: "raw-identity:same-receipt-on-same-device",
+      roleId: "raw_chronicle_csv",
+      mutationClass: "row-duplicate",
+      changedComponents: ["raw.rows", "raw.producer_identity"],
+      sourceFields: [...PRODUCER_IDENTITY_FIELDS, "source.raw_row_set"],
+      description:
+        "Give every row a Chronicle receipt on one device, then copy one application event as a certain read carrying that row's own receipt",
+      expectedSemanticEffect: "required",
+      apply: (source) =>
+        mutateRawTable(source, (table) => {
+          const twin = addProducerIdentity(table, true);
+          twin.uncertain_reread = "false";
+        }),
+    },
+    {
+      id: "raw-identity:uncertain-reread-on-second-device",
+      roleId: "raw_chronicle_csv",
+      mutationClass: "row-duplicate",
+      changedComponents: ["raw.rows", "raw.producer_identity"],
+      sourceFields: [...PRODUCER_IDENTITY_FIELDS, "source.raw_row_set"],
+      description:
+        "Give every row a Chronicle receipt on one device, then copy one application event as an uncertain read on a second device",
+      expectedSemanticEffect: "required",
+      apply: (source) =>
+        mutateRawTable(source, (table) => {
+          const twin = addProducerIdentity(table);
+          twin.random_device_id = SECOND_DEVICE;
+          twin.uncertain_reread = "true";
+        }),
+    },
     {
       id: "raw-row:add",
       roleId: "raw_chronicle_csv",

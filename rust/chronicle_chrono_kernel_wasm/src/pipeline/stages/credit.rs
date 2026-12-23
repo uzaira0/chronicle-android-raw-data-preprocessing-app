@@ -2,6 +2,7 @@ use crate::pipeline_v2::{
     AHashSet, APP_USAGE, Arc, BTreeMap, BTreeSet, CheckpointHasher, CreditDecision, CreditEmission,
     CreditEmissionCounts, CreditInterval, CreditPartition, CreditReportOwned, CreditResult,
     DayApps, LineageSearchEvidence, LocalDateMemo, Row, RowCheckpointParts, ScreenChangePoint,
+    TimelineKey, phone_timeline_key,
     SCREEN_START_EVENTS, SCREEN_STOP_EVENTS, ScreenCreditState, ScreenCreditSubstrate,
     ScreenGatingRule, SourceDataRows, Tz,
     checkpoint_digest_field, empty_lineage_search_suffix_digest, lineage_search_range_digest,
@@ -80,11 +81,21 @@ fn witness_key(participant_id: &str) -> &str {
     }
 }
 
+/// Screen state, boots and liveness are one phone's: they are indexed per phone
+/// timeline (study, participant, device), so another phone's screen-off never
+/// ends this phone's credit. The lineage search index stays per participant:
+/// the window it names holds every event of the participant in the searched
+/// time range, a superset of the one phone's events that were read.
 pub(crate) fn build_screen_credit_substrate(raw_events: &[Row]) -> Result<ScreenCreditSubstrate, String> {
-    let mut by_participant: BTreeMap<String, Vec<(i64, String, SourceDataRows)>> = BTreeMap::new();
+    let mut by_participant: BTreeMap<String, Vec<(i64, SourceDataRows)>> = BTreeMap::new();
+    let mut by_timeline: BTreeMap<TimelineKey, Vec<(i64, String, SourceDataRows)>> = BTreeMap::new();
     for row in raw_events {
         by_participant
             .entry(witness_key(&row.participant_id).to_owned())
+            .or_default()
+            .push((row.event_timestamp_ns, row.source_data_rows.clone()));
+        by_timeline
+            .entry(phone_timeline_key(row))
             .or_default()
             .push((
                 row.event_timestamp_ns,
@@ -93,7 +104,27 @@ pub(crate) fn build_screen_credit_substrate(raw_events: &[Row]) -> Result<Screen
             ));
     }
     let mut substrate = ScreenCreditSubstrate::default();
-    for (participant_id, mut events) in by_participant {
+    for (participant_id, mut source_events) in by_participant {
+        source_events.sort_by_key(|event| event.0);
+        let mut source_event_suffix_digests = vec![String::new(); source_events.len() + 1];
+        source_event_suffix_digests[source_events.len()] =
+            empty_lineage_search_suffix_digest(source_events.len() as u32);
+        for index in (0..source_events.len()).rev() {
+            source_event_suffix_digests[index] = screen_source_event_suffix_digest(
+                source_events[index].0,
+                &source_events[index].1,
+                index,
+                &source_event_suffix_digests[index + 1],
+            );
+        }
+        substrate
+            .source_events
+            .insert(participant_id.clone(), source_events);
+        substrate
+            .source_event_suffix_digests
+            .insert(participant_id, source_event_suffix_digests);
+    }
+    for (timeline, mut events) in by_timeline {
         events.sort_by_key(|event| event.0);
         let mut points = Vec::new();
         let mut last = None;
@@ -125,10 +156,10 @@ pub(crate) fn build_screen_credit_substrate(raw_events: &[Row]) -> Result<Screen
                 .iter()
                 .any(|(_, kind, _)| SCREEN_STOP_EVENTS.contains(&kind.as_str()))
         {
-            substrate.capable.insert(participant_id.clone());
+            substrate.capable.insert(timeline.clone());
         }
         substrate.boots.insert(
-            participant_id.clone(),
+            timeline.clone(),
             events
                 .iter()
                 .filter(|(_, kind, _)| kind == "Device Startup")
@@ -136,31 +167,10 @@ pub(crate) fn build_screen_credit_substrate(raw_events: &[Row]) -> Result<Screen
                 .collect(),
         );
         substrate.all_timestamps.insert(
-            participant_id.clone(),
+            timeline.clone(),
             events.iter().map(|event| event.0).collect(),
         );
-        let source_events = events
-            .iter()
-            .map(|event| (event.0, event.2.clone()))
-            .collect::<Vec<_>>();
-        let mut source_event_suffix_digests = vec![String::new(); source_events.len() + 1];
-        source_event_suffix_digests[source_events.len()] =
-            empty_lineage_search_suffix_digest(source_events.len() as u32);
-        for index in (0..source_events.len()).rev() {
-            source_event_suffix_digests[index] = screen_source_event_suffix_digest(
-                source_events[index].0,
-                &source_events[index].1,
-                index,
-                &source_event_suffix_digests[index + 1],
-            );
-        }
-        substrate
-            .source_events
-            .insert(participant_id.clone(), source_events);
-        substrate
-            .source_event_suffix_digests
-            .insert(participant_id.clone(), source_event_suffix_digests);
-        substrate.points.insert(participant_id, points);
+        substrate.points.insert(timeline, points);
     }
     Ok(substrate)
 }
@@ -168,6 +178,7 @@ pub(crate) fn build_screen_credit_substrate(raw_events: &[Row]) -> Result<Screen
 pub(crate) fn credit_lineage_contributors(
     substrate: &ScreenCreditSubstrate,
     participant_id: &str,
+    timeline: &TimelineKey,
     start: i64,
     end: i64,
     tolerance_ns: i64,
@@ -198,7 +209,7 @@ pub(crate) fn credit_lineage_contributors(
     } else {
         None
     };
-    if let Some(points) = substrate.points.get(participant_id) {
+    if let Some(points) = substrate.points.get(timeline) {
         let first_after_start = points.partition_point(|point| point.timestamp_ns <= start);
         if let Some(point) = first_after_start
             .checked_sub(1)
@@ -491,9 +502,9 @@ pub(crate) fn screen_incapable_participants(
     let mut screen_incapable = Vec::new();
     let mut seen = AHashSet::new();
     for row in &partition.sessions {
-        let key = witness_key(&row.participant_id);
-        let incapable = substrate.points.get(key).is_none_or(Vec::is_empty)
-            || !substrate.capable.contains(key);
+        let key = phone_timeline_key(row);
+        let incapable = substrate.points.get(&key).is_none_or(Vec::is_empty)
+            || !substrate.capable.contains(&key);
         if incapable && seen.insert(row.participant_id.to_string()) {
             screen_incapable.push(row.participant_id.to_string());
         }
@@ -505,7 +516,7 @@ pub(crate) fn summarize_daily_apps(partition: &CreditPartition) -> DayApps {
     let mut day_apps = DayApps::new();
     for row in &partition.sessions {
         day_apps
-            .entry((row.participant_id.to_string(), row.date.to_string()))
+            .entry((phone_timeline_key(row), row.date.to_string()))
             .or_default()
             .insert(row.app_package_name.to_string());
     }
@@ -531,16 +542,13 @@ pub(crate) fn derive_credited_intervals(
     let alive_spans = substrate
         .all_timestamps
         .iter()
-        .map(|(participant_id, timestamps)| {
+        .map(|(timeline, timestamps)| {
             let boots = substrate
                 .boots
-                .get(participant_id)
+                .get(timeline)
                 .map(Vec::as_slice)
                 .unwrap_or_default();
-            (
-                participant_id.as_str(),
-                build_alive_spans(timestamps, tolerance_ns, boots),
-            )
+            (timeline, build_alive_spans(timestamps, tolerance_ns, boots))
         })
         .collect::<BTreeMap<_, _>>();
     partition
@@ -555,15 +563,15 @@ pub(crate) fn derive_credited_intervals(
                 return CreditDecision::Passthrough;
             }
             let end = raw_end.min(start.saturating_add(cap_ns));
-            let key = witness_key(&row.participant_id);
+            let key = phone_timeline_key(row);
             let points = substrate
                 .points
-                .get(key)
+                .get(&key)
                 .map(Vec::as_slice)
                 .unwrap_or_default();
             let alive = || {
                 let participant_alive_spans = alive_spans
-                    .get(key)
+                    .get(&key)
                     .map(Vec::as_slice)
                     .unwrap_or_default();
                 clip_alive_spans(participant_alive_spans, start, end)
@@ -574,7 +582,7 @@ pub(crate) fn derive_credited_intervals(
             let (intervals, no_witness_fallback) = if !screen_gating_rule.consults_screen_witness() {
                 (alive(), false)
             } else if points.is_empty()
-                || !substrate.capable.contains(key)
+                || !substrate.capable.contains(&key)
             {
                 if screen_gating_rule.requires_screen_witness() {
                     (Vec::new(), false)
@@ -592,7 +600,7 @@ pub(crate) fn derive_credited_intervals(
                         (Vec::new(), false)
                     } else {
                         let app_count = day_apps
-                            .get(&(row.participant_id.to_string(), row.date.to_string()))
+                            .get(&(key.clone(), row.date.to_string()))
                             .map(BTreeSet::len)
                             .unwrap_or_default();
                         if app_count >= no_witness_min_day_apps as usize {
@@ -682,6 +690,7 @@ pub(crate) fn materialize_credited_rows(
             let (contributors, search) = credit_lineage_contributors(
                 substrate,
                 witness_key(&credited_row.participant_id),
+                &phone_timeline_key(&credited_row),
                 *interval_start,
                 *interval_end,
                 tolerance_ns,

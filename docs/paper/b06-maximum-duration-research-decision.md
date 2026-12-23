@@ -211,22 +211,17 @@ reconstruction, classification, or B06 consumer subtracts two timestamps, it mus
 `delta = i128::from(right) - i128::from(left)`. No explicit-B06 path may evaluate `i64 - i64`, take
 an i64 absolute value, or cast a wrapped difference afterwards; a consumer that must materialize an
 i64 field range-checks first. `delta > i64::MAX` refuses the whole request with
-`maximum_duration_raw_duration_unrepresentable` before publishing anything. The inventory explicitly
-includes the pre-reconstruction duplicate-timestamp adjustment in
-`pipeline_v2.rs::unalign_duplicate_timestamps`, which may not run its unchecked
-`event_timestamp_ns -= offset`: it computes the rank delta and offset in i128, range-checks, and
-materializes i64 once. Two distinct rows tied at `i64::MIN` cannot be nudged earlier and must produce
-`maximum_duration_duplicate_timestamp_adjustment_unrepresentable` identically in debug and release —
-never a debug panic, never a release wrap, never partial output. The versioned GESIS adapter remains
+`maximum_duration_raw_duration_unrepresentable` before publishing anything. The pre-reconstruction
+duplicate-timestamp step (`order_duplicate_timestamps`) does no timestamp arithmetic: it orders
+same-instant rows of one phone through the row order key and leaves every timestamp as captured, so
+ties at `i64::MIN` are ordered like any other tie and need no refusal (7 Dec 2026; it previously
+moved tied rows earlier by microseconds and refused ties it could not move). The versioned GESIS adapter remains
 the one deliberate saturating exception: it records the mathematical i128 value first, then applies
 its pinned `saturating_sub`/`saturating_add`, and never reports a saturated result as exact source
 `start + 600 s`. Omission does not activate the B06 span/endpoint arithmetic (no B06 difference is
 evaluated, no receipt is built) and keeps the legacy output bytes exactly for every representable
-input. The duplicate-timestamp nudge is the one place the checked class runs unconditionally
-(`pipeline_v2::unalign_duplicate_timestamps` reads no B06 option): a tie within a few microseconds
-of `i64::MIN` refuses with the typed token instead of wrapping or panicking whether or not a policy
-is selected. That input is unreachable from real wall-clock exports, so the omitted golden bytes are
-unchanged; the class of failure it replaces was a debug panic / release wrap, not a published row.
+input. Duplicate-timestamp ordering runs whether or not a policy is selected and, doing no
+arithmetic, has no refusal of its own.
 
 ## 5. Decision log
 

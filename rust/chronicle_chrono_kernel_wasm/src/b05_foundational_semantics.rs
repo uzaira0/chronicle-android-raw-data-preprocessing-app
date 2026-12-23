@@ -1107,6 +1107,12 @@ pub struct RawB05Event {
     /// The three text fields share one allocation per distinct value with
     /// the decoded raw rows; they serialize as plain strings.
     pub participant_id: std::sync::Arc<String>,
+    /// The phone timeline within the participant: study and timeline device
+    /// (the row's device, or the participant's only device in the study for a
+    /// row without one). Screen construction and Schoedel membership never
+    /// combine two timelines; both are empty for single-stream inputs.
+    pub study_id: std::sync::Arc<String>,
+    pub timeline_device_id: std::sync::Arc<String>,
     pub timestamp_ns: Option<i64>,
     /// One-based row number in the original raw CSV, excluding no rows and
     /// before any participant partition is materialized.
@@ -1152,6 +1158,8 @@ impl RawB05Event {
         let signal = recognize_android_usage_signal_v1(&raw_interaction_type);
         Self {
             participant_id,
+            study_id: std::sync::Arc::default(),
+            timeline_device_id: std::sync::Arc::default(),
             timestamp_ns,
             source_data_row,
             source_data_rows: vec![source_data_row],
@@ -1160,6 +1168,26 @@ impl RawB05Event {
             package_name,
             app_opener_eligible: signal == AndroidUsageSignal::ActivityResumed,
         }
+    }
+
+    /// Place the event on one phone timeline of its participant.
+    pub fn with_timeline(
+        mut self,
+        study_id: std::sync::Arc<String>,
+        timeline_device_id: std::sync::Arc<String>,
+    ) -> Self {
+        self.study_id = study_id;
+        self.timeline_device_id = timeline_device_id;
+        self
+    }
+
+    /// (participant, study, timeline device): one phone's event stream.
+    pub fn timeline(&self) -> (&str, &str, &str) {
+        (
+            self.participant_id.as_str(),
+            self.study_id.as_str(),
+            self.timeline_device_id.as_str(),
+        )
     }
 
     pub fn with_app_opener_eligible(mut self, eligible: bool) -> Self {
@@ -2360,6 +2388,10 @@ impl ScreenIntervalCloseReason {
 pub struct ScreenIntervalEvidence {
     pub screen_interval_id: String,
     pub participant_id: String,
+    /// The phone timeline the interval was built on (see
+    /// `RawB05Event::study_id`); Schoedel reads only that timeline's events.
+    pub study_id: String,
+    pub timeline_device_id: String,
     pub strategy_id: ScreenSessionConstructionStrategyId,
     pub kind: ScreenIntervalKind,
     pub start_ns: i64,
@@ -2736,6 +2768,7 @@ pub fn validate_screen_construction_output(
         }
         let rebuilt = make_screen_interval_from_parts(
             &interval.participant_id,
+            (&interval.study_id, &interval.timeline_device_id),
             interval.strategy_id,
             interval.kind,
             interval.start_ns,
@@ -2906,6 +2939,8 @@ pub fn rebind_chronicle_screen_construction_receipt(
 #[serde(rename_all = "camelCase")]
 pub struct ChronicleScreenIntervalInput {
     pub participant_id: String,
+    pub study_id: String,
+    pub timeline_device_id: String,
     pub start_ns: i64,
     pub stop_ns: Option<i64>,
     pub start_boundary_source_row: u32,
@@ -2946,17 +2981,21 @@ pub fn construct_screen_intervals(
         });
     }
 
-    let mut partitions = BTreeMap::<String, Vec<&RawB05Event>>::new();
+    // One state machine per phone timeline: a participant's two phones, or
+    // the same participant in two studies, never close each other's screen.
+    let mut partitions = BTreeMap::<(&str, &str, &str), Vec<&RawB05Event>>::new();
     for event in raw_events {
-        partitions
-            .entry(event.participant_id.as_str().to_owned())
-            .or_default()
-            .push(event);
+        partitions.entry(event.timeline()).or_default().push(event);
     }
-    let participant_count = partitions.len() as u64;
+    let participant_count = partitions
+        .keys()
+        .map(|(participant_id, _, _)| *participant_id)
+        .collect::<BTreeSet<_>>()
+        .len() as u64;
     let mut intervals = Vec::new();
     let mut issues = Vec::new();
-    for (participant_id, rows) in partitions {
+    for ((participant_id, _, _), rows) in partitions {
+        let participant_id = participant_id.to_owned();
         let (mut participant_intervals, mut participant_issues) = match strategy {
             ScreenSessionConstructionStrategyId::ChronicleScreenInteractiveV1 => {
                 construct_chronicle_partition(&participant_id, &rows)
@@ -3109,6 +3148,7 @@ pub fn adapt_chronicle_screen_intervals_with_issues(
         .map(|interval| {
             make_screen_interval_from_parts(
                 &interval.participant_id,
+                (&interval.study_id, &interval.timeline_device_id),
                 ScreenSessionConstructionStrategyId::ChronicleScreenInteractiveV1,
                 ScreenIntervalKind::Session,
                 interval.start_ns,
@@ -3627,6 +3667,7 @@ fn make_screen_interval(
     let stop_boundary_source_row = stop.map(|event| event.source_data_row);
     make_screen_interval_from_parts(
         participant_id,
+        (start.study_id.as_str(), start.timeline_device_id.as_str()),
         strategy_id,
         kind,
         start_ns,
@@ -3642,6 +3683,7 @@ fn make_screen_interval(
 #[allow(clippy::too_many_arguments)]
 fn make_screen_interval_from_parts(
     participant_id: &str,
+    (study_id, timeline_device_id): (&str, &str),
     strategy_id: ScreenSessionConstructionStrategyId,
     kind: ScreenIntervalKind,
     start_ns: i64,
@@ -3660,6 +3702,8 @@ fn make_screen_interval_from_parts(
     let mut identity = Vec::new();
     digest_field(&mut identity, B05_FOUNDATIONAL_SEMANTICS_PROTOCOL_VERSION);
     digest_field(&mut identity, participant_id);
+    digest_field(&mut identity, study_id);
+    digest_field(&mut identity, timeline_device_id);
     digest_field(&mut identity, strategy_id.canonical_id());
     digest_field(&mut identity, kind.canonical_id());
     digest_field(&mut identity, &start_ns.to_string());
@@ -3688,6 +3732,8 @@ fn make_screen_interval_from_parts(
     ScreenIntervalEvidence {
         screen_interval_id,
         participant_id: participant_id.into(),
+        study_id: study_id.into(),
+        timeline_device_id: timeline_device_id.into(),
         strategy_id,
         kind,
         start_ns,
@@ -3707,6 +3753,8 @@ fn screen_interval_digest(intervals: &[ScreenIntervalEvidence]) -> String {
     for interval in intervals {
         digest_field(&mut material, &interval.screen_interval_id);
         digest_field(&mut material, &interval.participant_id);
+        digest_field(&mut material, &interval.study_id);
+        digest_field(&mut material, &interval.timeline_device_id);
         digest_field(&mut material, interval.strategy_id.canonical_id());
         digest_field(&mut material, interval.kind.canonical_id());
         digest_field(&mut material, &interval.start_ns.to_string());
@@ -4142,13 +4190,11 @@ pub fn reconstruct_bound_schoedel_prose(
         source_order_resolution: input.source_order_resolution.cloned(),
     };
 
-    let mut event_partitions = BTreeMap::<String, Vec<&RawB05Event>>::new();
+    // Members of an interval come from the phone timeline it was built on.
+    let mut event_partitions = BTreeMap::<(&str, &str, &str), Vec<&RawB05Event>>::new();
     for event in input.raw_events {
         if event.timestamp_ns.is_some() {
-            event_partitions
-                .entry(event.participant_id.as_str().to_owned())
-                .or_default()
-                .push(event);
+            event_partitions.entry(event.timeline()).or_default().push(event);
         }
     }
     for rows in event_partitions.values_mut() {
@@ -4159,7 +4205,7 @@ pub fn reconstruct_bound_schoedel_prose(
     let mut issues = Vec::new();
     for interval in &intervals {
         let rows = event_partitions
-            .get(&interval.participant_id)
+            .get(&interval_timeline(interval))
             .map(Vec::as_slice)
             .unwrap_or(&[]);
         let members = rows
@@ -4624,6 +4670,15 @@ fn invalid_screen_dependency(intervals: &[ScreenIntervalEvidence]) -> Option<Str
     None
 }
 
+/// The phone timeline `interval` was built on, as `RawB05Event::timeline`.
+fn interval_timeline(interval: &ScreenIntervalEvidence) -> (&str, &str, &str) {
+    (
+        interval.participant_id.as_str(),
+        interval.study_id.as_str(),
+        interval.timeline_device_id.as_str(),
+    )
+}
+
 fn row_is_inside_interval(row: &RawB05Event, interval: &ScreenIntervalEvidence) -> bool {
     if *row.participant_id != interval.participant_id {
         return false;
@@ -4806,8 +4861,9 @@ fn schoedel_decisive_equal_timestamp_groups(
     // probe stays intervals x events in comparisons; a partition_point range
     // over the sorted events is the upgrade if Schoedel meets very large files.
     let mut participant_events = Vec::<RawB05Event>::new();
-    let mut copied_participant: Option<&str> = None;
+    let mut copied_timeline: Option<(&str, &str, &str)> = None;
     for interval in intervals {
+        let timeline = interval_timeline(interval);
         // Every counterfactual
         // below swaps `source_data_row` values in place and restores them, so
         // no per-candidate deep clone of the event stream remains. Signatures
@@ -4815,13 +4871,13 @@ fn schoedel_decisive_equal_timestamp_groups(
         // participant-owned rows are ever mutated, so each counterfactual view
         // is byte-equivalent to the one the exhaustive form produced. Pinned by
         // optimized_decisiveness_probe_matches_the_exhaustive_probe.
-        if copied_participant != Some(interval.participant_id.as_str()) {
+        if copied_timeline != Some(timeline) {
             participant_events = events
                 .iter()
-                .filter(|event| *event.participant_id == interval.participant_id)
+                .filter(|event| event.timeline() == timeline)
                 .cloned()
                 .collect();
-            copied_participant = Some(interval.participant_id.as_str());
+            copied_timeline = Some(timeline);
         }
         let baseline = {
             let view = participant_events.iter().collect::<Vec<_>>();
@@ -5638,6 +5694,8 @@ mod tests {
         let output = adapt_chronicle_screen_intervals(
             applicability_input(&raw_digest, &events, None, &fragmented),
             &[ChronicleScreenIntervalInput {
+                study_id: String::new(),
+                timeline_device_id: String::new(),
                 participant_id: "P1".into(),
                 start_ns: 0,
                 stop_ns: Some(1),
@@ -5839,6 +5897,8 @@ mod tests {
         let fragmented = BTreeSet::new();
         let canonical = vec![
             ChronicleScreenIntervalInput {
+                study_id: String::new(),
+                timeline_device_id: String::new(),
                 participant_id: "P1".into(),
                 start_ns: 0,
                 stop_ns: Some(10),
@@ -5849,6 +5909,8 @@ mod tests {
                 close_reason: ScreenIntervalCloseReason::ScreenNonInteractive,
             },
             ChronicleScreenIntervalInput {
+                study_id: String::new(),
+                timeline_device_id: String::new(),
                 participant_id: "P2".into(),
                 start_ns: 5,
                 stop_ns: Some(15),
@@ -5945,6 +6007,8 @@ mod tests {
                     .map(
                         |(participant_id, (start, stop))| ChronicleScreenIntervalInput {
                             participant_id,
+                            study_id: String::new(),
+                            timeline_device_id: String::new(),
                             start_ns: start.timestamp_ns.expect("screen start timestamp"),
                             stop_ns: stop.timestamp_ns,
                             start_boundary_source_row: start.source_data_row,
@@ -6707,6 +6771,7 @@ mod tests {
     fn interval_and_episode_ids_commit_complete_immutable_evidence() {
         let baseline = make_screen_interval_from_parts(
             "P1",
+            ("", ""),
             ScreenSessionConstructionStrategyId::ParryToth2025SessionGlanceV1,
             ScreenIntervalKind::Session,
             0,
@@ -6719,6 +6784,7 @@ mod tests {
         );
         let lineage_changed = make_screen_interval_from_parts(
             "P1",
+            ("", ""),
             ScreenSessionConstructionStrategyId::ParryToth2025SessionGlanceV1,
             ScreenIntervalKind::Session,
             0,
@@ -6731,6 +6797,7 @@ mod tests {
         );
         let close_changed = make_screen_interval_from_parts(
             "P1",
+            ("", ""),
             ScreenSessionConstructionStrategyId::ParryToth2025SessionGlanceV1,
             ScreenIntervalKind::Session,
             0,

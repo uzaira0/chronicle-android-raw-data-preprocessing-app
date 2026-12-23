@@ -244,14 +244,158 @@ pub(crate) fn is_null_username(username: &str) -> bool {
     username.is_empty() || username == "nan"
 }
 
-pub(crate) fn is_target_child(username: &str) -> bool {
-    username.to_ascii_lowercase().contains("target child")
+/// The label attribution writes for usage it attributes to the study
+/// participant without an answer: a blank username on a device nobody else
+/// uses, and a kids shell on a shared one.
+pub(crate) const STUDY_PARTICIPANT_LABEL: &str = "Study Participant";
+/// The label of a Daily App Usage Survey answer that ticks both the study
+/// participant and someone else for one app and day: the day's uses of the
+/// app cannot be told apart (the Hourly survey answers per hour).
+pub(crate) const MIXED_LABEL: &str = "Mixed";
+const STUDY_PARTICIPANT_WITH_SOMEONE_ELSE_LABEL: &str = "Study Participant With Someone Else";
+const SOMEONE_ELSE_LABEL: &str = "Someone Else";
+const DONT_KNOW_LABEL: &str = "I Don't Know";
+const SURVEY_SUFFIX: &str = " (From Survey)";
+
+/// Whom a username or survey answer says was using the device.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum PersonClass {
+    StudyParticipant,
+    StudyParticipantWithSomeoneElse,
+    SomeoneElse,
+    /// Both the participant and someone else, not separable (`MIXED_LABEL`).
+    Mixed,
+    /// Blank, "None", "Not set" or "I Don't Know".
+    Unknown,
+}
+
+impl PersonClass {
+    /// Usage the participant took part in: alone or with someone else.
+    pub(crate) fn includes_study_participant(self) -> bool {
+        matches!(self, Self::StudyParticipant | Self::StudyParticipantWithSomeoneElse)
+    }
+}
+
+fn lower_answer(label: &str) -> String {
+    let label = label.trim();
+    let label = label.strip_suffix(SURVEY_SUFFIX).unwrap_or(label).trim();
+    label.to_lowercase().replace('\u{2019}', "'")
+}
+
+/// Classify a username or survey answer. Reads Chronicle's Shared Device Use
+/// answers in Title Case ("Study Participant", "Someone Else", "Study
+/// Participant With Someone Else", "I Don't Know"), the sentence-case
+/// spellings the Android prompt saved before them, upstream Chronicle's
+/// prompt ("Target child", "Other", "Not set") and upstream's Daily survey
+/// ("Child alone", "Parent alone", "Parent and child together", "Other family
+/// member"). Any other name is someone other than the participant.
+pub(crate) fn person_class(label: &str) -> PersonClass {
+    let lower = lower_answer(label);
+    match lower.as_str() {
+        "" | "nan" | "none" | "not set" | "i don't know" | "i dont know" => PersonClass::Unknown,
+        "study participant" | "target child" | "child alone" => PersonClass::StudyParticipant,
+        "study participant with someone else" | "parent and child together" => {
+            PersonClass::StudyParticipantWithSomeoneElse
+        }
+        "mixed" => PersonClass::Mixed,
+        // Upstream exports also carry decorated spellings ("Target child 2").
+        _ if lower.contains("target child") => PersonClass::StudyParticipant,
+        _ => PersonClass::SomeoneElse,
+    }
+}
+
+/// The Title Case spelling of a Shared Device Use answer written in another
+/// case, as the Android prompt saved it before 19 Dec 2026 ("Study
+/// participant"); `None` when the label is not one of the four answers or is
+/// already spelled that way.
+pub(crate) fn canonical_answer_spelling(label: &str) -> Option<&'static str> {
+    let canonical = match label.trim().to_lowercase().replace('\u{2019}', "'").as_str() {
+        "study participant" => STUDY_PARTICIPANT_LABEL,
+        "someone else" => SOMEONE_ELSE_LABEL,
+        "study participant with someone else" => STUDY_PARTICIPANT_WITH_SOMEONE_ELSE_LABEL,
+        "i don't know" => DONT_KNOW_LABEL,
+        _ => return None,
+    };
+    (label != canonical).then_some(canonical)
+}
+
+/// The label one survey answer set makes. One answer (ignoring "I Don't
+/// Know" beside others) is kept as written. Ticks that include the
+/// participant and someone else are `MIXED_LABEL`; the participant alone and
+/// with someone else is "Study Participant With Someone Else"; several
+/// people who are not the participant are "Someone Else".
+pub(crate) fn survey_answers_label<S: AsRef<str>>(answers: &[S]) -> Option<String> {
+    let mut given: Vec<&str> = Vec::new();
+    for answer in answers {
+        let answer = answer.as_ref().trim();
+        // "Study participant" and "Study Participant" are one answer.
+        if !answer.is_empty() && !given.iter().any(|seen| lower_answer(seen) == lower_answer(answer)) {
+            given.push(answer);
+        }
+    }
+    let known = given
+        .iter()
+        .copied()
+        .filter(|answer| person_class(answer) != PersonClass::Unknown)
+        .collect::<Vec<_>>();
+    let label = match (given.as_slice(), known.as_slice()) {
+        ([], _) => return None,
+        ([only], _) | (_, [only]) => (*only).to_string(),
+        (_, []) => DONT_KNOW_LABEL.to_string(),
+        (_, several) => {
+            let classes = several.iter().map(|answer| person_class(answer)).collect::<Vec<_>>();
+            let participant = classes.iter().any(|class| class.includes_study_participant());
+            let other = classes
+                .iter()
+                .any(|class| matches!(class, PersonClass::SomeoneElse | PersonClass::Mixed));
+            match (participant, other) {
+                (true, true) => MIXED_LABEL,
+                (true, false) => STUDY_PARTICIPANT_WITH_SOMEONE_ELSE_LABEL,
+                _ => SOMEONE_ELSE_LABEL,
+            }
+            .to_string()
+        }
+    };
+    Some(label)
+}
+
+/// The survey label for one row: its exact usage event first (upstream's
+/// per-event answers), then, for an App Usage row, every answered block of
+/// its app that the use overlaps. A use that spans hours answered
+/// differently, or a Daily answer ticking both people, is `MIXED_LABEL`.
+fn survey_label_for(row: &Row, survey: &SurveyLookup) -> Option<String> {
+    if let Some(user) = survey
+        .by_event
+        .get(&(row.participant_id.to_string(), row.event_timestamp_ns))
+    {
+        return Some(user.clone());
+    }
+    if row.interaction_type != APP_USAGE || survey.blocks.is_empty() {
+        return None;
+    }
+    let blocks = survey
+        .blocks
+        .get(&(row.participant_id.to_string(), row.app_package_name.to_string()))?;
+    let start = row.start_timestamp_ns.unwrap_or(row.event_timestamp_ns);
+    let stop = row.stop_timestamp_ns.unwrap_or(start).max(start);
+    let answers = blocks
+        .iter()
+        .filter(|block| {
+            if stop > start {
+                block.start_ns < stop && start < block.end_ns
+            } else {
+                block.start_ns <= start && start < block.end_ns
+            }
+        })
+        .flat_map(|block| block.answers.iter().map(String::as_str))
+        .collect::<Vec<_>>();
+    survey_answers_label(&answers)
 }
 
 pub(crate) fn attribute_person(
     mut rows: Vec<Row>,
     resolution: &SharingResolution,
-    survey: &BTreeMap<(String, i64), String>,
+    survey: &SurveyLookup,
 ) -> Result<(Vec<Row>, AttributionReport), String> {
     let mut report = AttributionReport {
         shared_participants: resolution.shared_participants.clone(),
@@ -271,34 +415,35 @@ pub(crate) fn attribute_person(
                     row.participant_id
                 )
             })?;
-        match status {
-            SharingStatus::NonShared => {
-                if is_null_username(&row.username) {
-                    row.username = "Target Child".into();
-                    report.null_usernames_filled += 1;
-                }
-            }
-            SharingStatus::Shared => {
-                if is_null_username(&row.username) {
-                    row.username = if KIDS_SHELL_PACKAGES.contains(&row.app_package_name.as_str()) {
-                        report.kids_shell_attributions += 1;
-                        "Target Child".into()
-                    } else {
-                        "None".into()
-                    };
-                    report.null_usernames_filled += 1;
-                }
-                if let Some(user) =
-                    survey.get(&(row.participant_id.to_string(), row.event_timestamp_ns))
-                {
-                    row.username = format!("{user} (From Survey)").into();
-                    report.survey_relabels += 1;
-                }
-                if row.interaction_type == APP_USAGE && !is_target_child(&row.username) {
-                    row.interaction_type = NON_TARGET_PARTICIPANT_APP_USAGE.into();
-                    report.non_target_rows += 1;
-                }
-            }
+        if is_null_username(&row.username) {
+            row.username = if status == SharingStatus::NonShared {
+                STUDY_PARTICIPANT_LABEL.into()
+            } else if KIDS_SHELL_PACKAGES.contains(&row.app_package_name.as_str()) {
+                report.kids_shell_attributions += 1;
+                STUDY_PARTICIPANT_LABEL.into()
+            } else {
+                "None".into()
+            };
+            report.null_usernames_filled += 1;
+        }
+        // Explicit answers override the enrollment default. Keep legacy free-text names on non-shared phones.
+        let answer = survey_label_for(row, survey);
+        let classify = status == SharingStatus::Shared
+            || answer.is_some()
+            || matches!(
+                row.username.as_str(),
+                SOMEONE_ELSE_LABEL | MIXED_LABEL | DONT_KNOW_LABEL
+            );
+        if let Some(user) = answer {
+            row.username = format!("{user}{SURVEY_SUFFIX}").into();
+            report.survey_relabels += 1;
+        }
+        if classify
+            && row.interaction_type == APP_USAGE
+            && !person_class(&row.username).includes_study_participant()
+        {
+            row.interaction_type = NON_TARGET_PARTICIPANT_APP_USAGE.into();
+            report.non_target_rows += 1;
         }
     }
     Ok((rows, report))
@@ -529,7 +674,7 @@ pub(crate) fn accumulate_minutes(rows: &[Row]) -> AttributionMinutes {
         let bucket = buckets
             .entry((row.participant_id.to_string(), row.date.to_string()))
             .or_default();
-        if is_null_username(&row.username) || row.username == "None" {
+        if person_class(&row.username) == PersonClass::Unknown {
             bucket.1 += minutes;
         } else {
             bucket.0 += minutes;
@@ -625,13 +770,25 @@ pub(crate) fn window_metadata(
 }
 
 pub(crate) fn survey_checkpoint_payload(survey: &SurveyLookup) -> Vec<serde_json::Value> {
-    survey.iter().map(|((participant_id, event_timestamp_ns), user)| {
+    let events = survey.by_event.iter().map(|((participant_id, event_timestamp_ns), user)| {
         serde_json::json!({
             "participantId": participant_id,
             "eventTimestampNs": event_timestamp_ns,
             "user": user,
         })
-    }).collect()
+    });
+    let blocks = survey.blocks.iter().flat_map(|((participant_id, app_package_name), blocks)| {
+        blocks.iter().map(move |block| {
+            serde_json::json!({
+                "participantId": participant_id,
+                "appPackageName": app_package_name,
+                "startNs": block.start_ns,
+                "endNs": block.end_ns,
+                "answers": block.answers,
+            })
+        })
+    });
+    events.chain(blocks).collect()
 }
 
 pub(crate) fn attribution_checkpoint_payload(

@@ -439,14 +439,6 @@ The participant-day spine is every (participant, date) pair seen on any APP-outp
             sh:path chron:meets_compliance_threshold ;
         ] ,
         [
-            sh:datatype xsd:boolean ;
-            sh:description "True when no App Usage or Non-Target Participant App Usage row on this participant-day was aggregate-eligible with nonzero minutes, so the share was 0/0. The engine's zero_real_usage column." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path chron:zero_eligible_usage ;
-        ] ,
-        [
             sh:description "Whether the participant's device is declared shared, as read from the device-sharing support file." ;
             sh:in (
                 "shared"
@@ -463,6 +455,14 @@ The participant-day spine is every (participant, date) pair seen on any APP-outp
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
             sh:path chron:date ;
+        ] ,
+        [
+            sh:datatype xsd:boolean ;
+            sh:description "True when no App Usage or Non-Target Participant App Usage row on this participant-day was aggregate-eligible with nonzero minutes, so the share was 0/0. The engine's zero_real_usage column." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path chron:zero_eligible_usage ;
         ] ,
         [
             sh:datatype xsd:float ;
@@ -7833,6 +7833,7 @@ chron:AttributionAssertion
             sh:in (
                 "target"
                 "known_non_target"
+                "mixed"
                 "unresolved"
             ) ;
             sh:maxCount 1 ;

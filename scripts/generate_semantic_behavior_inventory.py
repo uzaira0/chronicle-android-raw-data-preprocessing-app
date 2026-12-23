@@ -598,7 +598,7 @@ def load_and_verify() -> dict:
     )
     for function in (
         "parse_raw_rows",
-        "dedupe_exact_rows",
+        "deduplicate_exact_rows_with_report",
         "derive_time_gap_evidence",
         "derive_screen_usage_sessions_full",
         "process_usage_rows",

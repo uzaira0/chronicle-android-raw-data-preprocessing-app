@@ -179,9 +179,9 @@ const ITEMS: SearchItem[] = [
   },
   {
     key: "__surveyAttributionFile",
-    label: "Usage survey answers",
+    label: "App Usage Survey answers",
     sectionKey: "studyInputs",
-    keywords: "usage survey answers users attribution relabel table upload study inputs",
+    keywords: "app usage survey answers daily hourly users mixed attribution relabel table upload study inputs",
   },
   {
     key: "__enrolledDevicesFile",

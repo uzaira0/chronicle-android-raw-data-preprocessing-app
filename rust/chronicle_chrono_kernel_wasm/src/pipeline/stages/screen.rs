@@ -1,5 +1,6 @@
 use crate::pipeline_v2::{LockedScreenAudioDisposition, ScreenSessionClassificationPolicy, ScreenSessionMaximumDurationDisposition};
 use crate::pipeline_v2::{
+    TimelineKey, phone_timeline_key,
     AHashMap, AHashSet, B05ComputationPhase, B05SchoedelPreflightResult, BTreeMap, BTreeSet,
     FOREGROUND_EVENTS, HashMap, LOCK_SCREEN_EVENTS, LocalDateMemo, MEANINGFUL_ACTIVITY_EVENTS,
     PipelineV2Options, QueryCheckpointRecorder, RawRow, Row, SCREEN_START_EVENTS,
@@ -91,6 +92,8 @@ pub(crate) fn chronicle_interval_inputs(
             };
             b05::ChronicleScreenIntervalInput {
                 participant_id: start_row.participant_id.to_string(),
+                study_id: start_row.study_id.to_string(),
+                timeline_device_id: start_row.timeline_device_id.to_string(),
                 start_ns: close.state.start_timestamp_ns,
                 stop_ns: close.stop_timestamp_ns,
                 start_boundary_source_row: close
@@ -109,13 +112,15 @@ pub(crate) fn chronicle_interval_inputs(
 }
 
 pub(crate) fn chronicle_orphan_stop_issues(rows: &[Row]) -> Vec<b05::ScreenConstructionIssue> {
-    let mut open = BTreeSet::<SharedString>::new();
+    // A stop is orphaned when its own phone's timeline has no open start:
+    // another phone's screen-on does not open this one.
+    let mut open = BTreeSet::<TimelineKey>::new();
     let mut issues = Vec::new();
     for row in rows {
         if SCREEN_START_EVENTS.contains(&row.interaction_type.as_str()) {
-            open.insert(row.participant_id.clone());
+            open.insert(phone_timeline_key(row));
         } else if SCREEN_STOP_EVENTS.contains(&row.interaction_type.as_str())
-            && !open.remove(&row.participant_id)
+            && !open.remove(&phone_timeline_key(row))
         {
             if let Some(source_data_row) = row.source_data_rows.iter().next() {
                 issues.push(b05::ScreenConstructionIssue {
@@ -234,22 +239,26 @@ pub(crate) fn materialize_b05_screen_rows(
     Ok(rows)
 }
 
-pub(crate) fn index_keyguard_events(rows: &[Row]) -> BTreeMap<String, Vec<i64>> {
+/// Each phone timeline's keyguard event instants, sorted.
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
+pub struct KeyguardIndex(pub(super) BTreeMap<TimelineKey, Vec<i64>>);
+
+pub(crate) fn index_keyguard_events(rows: &[Row]) -> KeyguardIndex {
     let lock_events = LOCK_SCREEN_EVENTS.iter().copied().collect::<AHashSet<_>>();
-    let mut timestamps = BTreeMap::<String, Vec<i64>>::new();
+    let mut timestamps = BTreeMap::<TimelineKey, Vec<i64>>::new();
     for row in rows
         .iter()
         .filter(|row| lock_events.contains(row.interaction_type.as_str()))
     {
         timestamps
-            .entry(row.participant_id.to_string())
+            .entry(phone_timeline_key(row))
             .or_default()
             .push(row.event_timestamp_ns);
     }
-    for participant_timestamps in timestamps.values_mut() {
-        participant_timestamps.sort_unstable();
+    for timeline_timestamps in timestamps.values_mut() {
+        timeline_timestamps.sort_unstable();
     }
-    timestamps
+    KeyguardIndex(timestamps)
 }
 
 pub(crate) fn infer_screen_session_skeletons(rows: &[Row]) -> Vec<ScreenSessionClose> {
@@ -263,20 +272,22 @@ pub(crate) fn infer_screen_session_skeletons(rows: &[Row]) -> Vec<ScreenSessionC
         .copied()
         .collect::<AHashSet<_>>();
     let mut closes = Vec::new();
-    // Screen state is device/participant state. Keeping one global slot lets
-    // an interleaved participant close another participant's interval.
-    let mut states = AHashMap::<SharedString, ScreenState>::new();
+    // Screen state is one phone's state: one slot per timeline (study,
+    // participant, device). One slot per participant let a screen-off on one
+    // phone close a screen-on of the participant's other phone, or of the
+    // same participant in another study.
+    let mut states = AHashMap::<TimelineKey, ScreenState>::new();
     for (index, row) in rows.iter().enumerate() {
         let interaction = row.interaction_type.as_str();
         let package = (!row.app_package_name.is_empty()).then(|| row.app_package_name.clone());
-        let participant_id = row.participant_id.clone();
+        let timeline = phone_timeline_key(row);
         if start_events.contains(interaction) {
-            if let Some(current) = states.get_mut(&participant_id) {
+            if let Some(current) = states.get_mut(&timeline) {
                 current.source_data_rows.merge(&row.source_data_rows);
                 current.start_source_data_rows.merge(&row.source_data_rows);
             } else {
                 states.insert(
-                    participant_id,
+                    timeline,
                     ScreenState {
                         start_index: index,
                         start_timestamp_ns: row.event_timestamp_ns,
@@ -294,7 +305,7 @@ pub(crate) fn infer_screen_session_skeletons(rows: &[Row]) -> Vec<ScreenSessionC
             }
             continue;
         }
-        let Some(current) = states.get_mut(&participant_id) else {
+        let Some(current) = states.get_mut(&timeline) else {
             continue;
         };
         current.source_data_rows.merge(&row.source_data_rows);
@@ -320,8 +331,8 @@ pub(crate) fn infer_screen_session_skeletons(rows: &[Row]) -> Vec<ScreenSessionC
         }
         if stop_events.contains(interaction) {
             let current = states
-                .remove(&participant_id)
-                .expect("participant screen state is open");
+                .remove(&timeline)
+                .expect("the phone's screen state is open");
             closes.push(ScreenSessionClose {
                 state: current,
                 stop_timestamp_ns: Some(row.event_timestamp_ns),
@@ -369,7 +380,7 @@ pub struct ScreenClassificationSettings {
 pub(crate) fn classify_screen_sessions(
     rows: &[Row],
     closes: &[ScreenSessionClose],
-    keyguard_timestamps: &BTreeMap<String, Vec<i64>>,
+    keyguard_timestamps: &KeyguardIndex,
     apps_forcing: &HashMap<String, String>,
     settings: ScreenClassificationSettings,
 ) -> Vec<Row> {
@@ -385,7 +396,8 @@ pub(crate) fn classify_screen_sessions(
         }
         let start_row = &rows[state.start_index];
         let participant_keyguard_timestamps = keyguard_timestamps
-            .get(start_row.participant_id.as_str())
+            .0
+            .get(&phone_timeline_key(start_row))
             .map(Vec::as_slice)
             .unwrap_or_default();
         let mut session = start_row.clone();
@@ -586,11 +598,12 @@ pub(crate) fn bound_app_rows_to_interactive_screen(
     mut rows: Vec<Row>,
     screen_rows: &[Row],
 ) -> Vec<Row> {
-    let mut intervals = BTreeMap::<SharedString, Vec<(i64, Option<i64>)>>::new();
+    // An app row is bounded by a screen session of its own phone timeline.
+    let mut intervals = BTreeMap::<TimelineKey, Vec<(i64, Option<i64>)>>::new();
     for screen in screen_rows {
         if let Some(start) = screen.start_timestamp_ns {
             intervals
-                .entry(screen.participant_id.clone())
+                .entry(phone_timeline_key(screen))
                 .or_default()
                 .push((start, screen.stop_timestamp_ns));
         }
@@ -602,7 +615,7 @@ pub(crate) fn bound_app_rows_to_interactive_screen(
         let Some(start) = row.start_timestamp_ns else {
             return false;
         };
-        let Some(participant_intervals) = intervals.get(&row.participant_id) else {
+        let Some(participant_intervals) = intervals.get(&phone_timeline_key(row)) else {
             return false;
         };
         let candidate_count = participant_intervals.partition_point(|interval| interval.0 <= start);

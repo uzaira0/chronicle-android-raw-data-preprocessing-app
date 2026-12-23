@@ -7,33 +7,33 @@
   },
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "sourceLedgers": {
-    "configurationCaseSetDigest": "sha256:0a3f5151818c17466aef2e596466e49e8ff0de5f47006bce81aaf77b2ce35cc4",
-    "artifactCaseSetDigest": "sha256:b96e3514fdabddb565dba2787d9a3d768baadf8e6ad95a4254da4ea7c0198ad1",
-    "rawBoundaryCaseSetDigest": "sha256:ec1de40ab26498224de78d9bb7a5fd7188be5fb7e38f1bb132e3d9cea6268ffa"
+    "configurationCaseSetDigest": "sha256:96828777e0904f89c6dcdbd7a06b1e5550ab11ff19073b88f3db02a7ca7b5e2e",
+    "artifactCaseSetDigest": "sha256:ac2d96109b2af415a57beb116b36884e088ee3a3428c6f1b94c96eb2e138ee92",
+    "rawBoundaryCaseSetDigest": "sha256:5124373728c2d2feaec2fc956e1ad4737a660da76e4f92781cd3a25eb6fc5a39"
   },
-  "observationCount": 4882,
+  "observationCount": 4912,
   "counts": {
-    "total": 596,
-    "killed": 596,
+    "total": 600,
+    "killed": 600,
     "survived": 0,
     "byClass": {
-      "remove-edge": 173,
-      "reverse-edge": 173,
+      "remove-edge": 175,
+      "reverse-edge": 175,
       "remove-option-binding": 221,
       "remove-role-binding": 29
     },
-    "structuralCycles": 88,
+    "structuralCycles": 90,
     "structuralConditionBindings": 13,
     "structuralQueryBindings": 152,
-    "rustRequestReadBindings": 40
+    "rustRequestReadBindings": 39
   },
   "structuralProofs": {
     "rustSource": "rust/chronicle_chrono_kernel_wasm/src/workflow_contract.rs::tests::declared_query_edges_equal_direct_salsa_query_calls",
@@ -293,6 +293,24 @@
       "witnessId": "configuration:dropOutOfSourceOrderEvents:active:true:false:support-intersections"
     },
     {
+      "mutantId": "remove-edge:remove_missing_timestamps->coalesce_duplicate_event_keys",
+      "mutantClass": "remove-edge",
+      "sourceId": "remove_missing_timestamps",
+      "targetId": "coalesce_duplicate_event_keys",
+      "killed": true,
+      "killKind": "empirical-cluster-mismatch",
+      "witnessId": "artifact:raw-field:timezone"
+    },
+    {
+      "mutantId": "reverse-edge:remove_missing_timestamps->coalesce_duplicate_event_keys",
+      "mutantClass": "reverse-edge",
+      "sourceId": "remove_missing_timestamps",
+      "targetId": "coalesce_duplicate_event_keys",
+      "killed": true,
+      "killKind": "structural-cycle",
+      "witnessId": "plan-toposort"
+    },
+    {
       "mutantId": "remove-edge:coalesce_duplicate_event_keys->summarize_duplicate_groups",
       "mutantClass": "remove-edge",
       "sourceId": "coalesce_duplicate_event_keys",
@@ -329,13 +347,31 @@
       "witnessId": "configuration:deduplicateExactRows:active:true:false:support-intersections"
     },
     {
+      "mutantId": "remove-edge:remove_missing_timestamps->disambiguate_duplicate_timestamps",
+      "mutantClass": "remove-edge",
+      "sourceId": "remove_missing_timestamps",
+      "targetId": "disambiguate_duplicate_timestamps",
+      "killed": true,
+      "killKind": "empirical-cluster-mismatch",
+      "witnessId": "artifact:raw-field:timezone"
+    },
+    {
+      "mutantId": "reverse-edge:remove_missing_timestamps->disambiguate_duplicate_timestamps",
+      "mutantClass": "reverse-edge",
+      "sourceId": "remove_missing_timestamps",
+      "targetId": "disambiguate_duplicate_timestamps",
+      "killed": true,
+      "killKind": "structural-cycle",
+      "witnessId": "plan-toposort"
+    },
+    {
       "mutantId": "remove-edge:disambiguate_duplicate_timestamps->derive_time_gap_evidence",
       "mutantClass": "remove-edge",
       "sourceId": "disambiguate_duplicate_timestamps",
       "targetId": "derive_time_gap_evidence",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:disambiguate_duplicate_timestamps->derive_time_gap_evidence",
@@ -344,7 +380,7 @@
       "targetId": "derive_time_gap_evidence",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:derive_time_gap_evidence->mark_app_policy_matches",
@@ -353,7 +389,7 @@
       "targetId": "mark_app_policy_matches",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->mark_app_policy_matches",
@@ -362,7 +398,7 @@
       "targetId": "mark_app_policy_matches",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:derive_time_gap_evidence->index_keyguard_events",
@@ -371,7 +407,7 @@
       "targetId": "index_keyguard_events",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->index_keyguard_events",
@@ -380,7 +416,7 @@
       "targetId": "index_keyguard_events",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:derive_time_gap_evidence->infer_screen_session_skeletons",
@@ -389,7 +425,7 @@
       "targetId": "infer_screen_session_skeletons",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->infer_screen_session_skeletons",
@@ -398,7 +434,7 @@
       "targetId": "infer_screen_session_skeletons",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:decode_source_records->construct_screen_intervals",
@@ -425,7 +461,7 @@
       "targetId": "construct_screen_intervals",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:sameAppInteractionTypesToStopUsageAt:active:default:empty:support-intersections"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->construct_screen_intervals",
@@ -461,7 +497,7 @@
       "targetId": "classify_screen_sessions",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:sameAppInteractionTypesToStopUsageAt:active:default:empty:support-intersections"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->classify_screen_sessions",
@@ -551,7 +587,7 @@
       "targetId": "resolve_excluded_packages",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:mark_app_policy_matches->resolve_excluded_packages",
@@ -560,7 +596,7 @@
       "targetId": "resolve_excluded_packages",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:derive_time_gap_evidence->mask_excluded_app_events",
@@ -569,7 +605,7 @@
       "targetId": "mask_excluded_app_events",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:derive_time_gap_evidence->mask_excluded_app_events",
@@ -578,7 +614,7 @@
       "targetId": "mask_excluded_app_events",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:mask_excluded_app_events->build_app_event_index",
@@ -677,7 +713,7 @@
       "targetId": "materialize_candidate_episodes",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:selectedTimezone:active:america_chicago:america_new_york:catalog-random"
     },
     {
       "mutantId": "reverse-edge:mask_excluded_app_events->materialize_candidate_episodes",
@@ -1109,7 +1145,7 @@
       "targetId": "build_activity_witness_indexes",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:mark_app_policy_matches->build_activity_witness_indexes",
@@ -1118,7 +1154,7 @@
       "targetId": "build_activity_witness_indexes",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:construct_screen_intervals->build_activity_witness_indexes",
@@ -1829,7 +1865,7 @@
       "targetId": "index_raw_dates",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "reverse-edge:mark_app_policy_matches->index_raw_dates",
@@ -1838,7 +1874,7 @@
       "targetId": "index_raw_dates",
       "killed": true,
       "killKind": "empirical-cluster-mismatch",
-      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:support-intersections"
     },
     {
       "mutantId": "remove-edge:construct_screen_intervals->index_raw_dates",
@@ -3484,8 +3520,8 @@
       "sourceId": "correctDuplicateEventTimestamps",
       "targetId": "assemble_result_manifest",
       "killed": true,
-      "killKind": "rust-request-read-binding",
-      "witnessId": "workflow_contract::tests::declared_query_edges_equal_direct_salsa_query_calls"
+      "killKind": "empirical-cluster-mismatch",
+      "witnessId": "configuration:correctDuplicateEventTimestamps:active:true:false:catalog-random"
     },
     {
       "mutantId": "remove-option-binding:deduplicateExactRows->coalesce_duplicate_event_keys",

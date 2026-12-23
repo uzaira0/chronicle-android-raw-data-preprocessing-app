@@ -31,7 +31,7 @@
         "startEventIndex": 2,
         "endEventIndexExclusive": 5,
         "candidateEventCount": 3,
-        "candidateChainDigest": "blake3:79c8957346fba30159a24983b6d746884d86245421c34ed1cb829d972106f4be"
+        "candidateChainDigest": "blake3:15ec7297783c14fa31bbb15ddaea28ef0b5581a8f8e2047bf6197464d5a0a0c8"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -55,7 +55,7 @@
         "startEventIndex": 2,
         "endEventIndexExclusive": 5,
         "candidateEventCount": 3,
-        "candidateChainDigest": "blake3:79c8957346fba30159a24983b6d746884d86245421c34ed1cb829d972106f4be"
+        "candidateChainDigest": "blake3:15ec7297783c14fa31bbb15ddaea28ef0b5581a8f8e2047bf6197464d5a0a0c8"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -83,7 +83,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -111,7 +111,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -139,7 +139,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -167,7 +167,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       }
     ],
     "terminalQueryGroup": "outputs"
@@ -482,7 +482,7 @@
         "startEventIndex": 2,
         "endEventIndexExclusive": 5,
         "candidateEventCount": 3,
-        "candidateChainDigest": "blake3:79c8957346fba30159a24983b6d746884d86245421c34ed1cb829d972106f4be"
+        "candidateChainDigest": "blake3:15ec7297783c14fa31bbb15ddaea28ef0b5581a8f8e2047bf6197464d5a0a0c8"
       },
       {
         "protocolVersion": "chronicle-lineage-search/v1",
@@ -492,7 +492,7 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
@@ -503,15 +503,7 @@
     "sourceDataRowRanges": [
       {
         "first": 1,
-        "last": 1
-      },
-      {
-        "first": 5,
-        "last": 5
-      },
-      {
-        "first": 10,
-        "last": 10
+        "last": 3
       }
     ],
     "sourceDataRowCount": 3,
@@ -521,10 +513,10 @@
         "reason": "selected-qualifying-stop",
         "indexSpace": "pipeline-event-order",
         "startParticipantId": "P01",
-        "startEventIndex": 3,
-        "endEventIndexExclusive": 10,
-        "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "startEventIndex": 2,
+        "endEventIndexExclusive": 5,
+        "candidateEventCount": 3,
+        "candidateChainDigest": "blake3:15ec7297783c14fa31bbb15ddaea28ef0b5581a8f8e2047bf6197464d5a0a0c8"
       },
       {
         "protocolVersion": "chronicle-lineage-search/v1",
@@ -534,7 +526,7 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
@@ -566,7 +558,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       },
       {
         "protocolVersion": "chronicle-lineage-search/v1",
@@ -576,7 +568,7 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
@@ -608,7 +600,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       },
       {
         "protocolVersion": "chronicle-lineage-search/v1",
@@ -618,7 +610,7 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
@@ -650,7 +642,7 @@
         "startEventIndex": 3,
         "endEventIndexExclusive": 10,
         "candidateEventCount": 7,
-        "candidateChainDigest": "blake3:138ca7b50b220dcb9f8e42c8113e0cad1ed9b287f7022bc0f87b06bdc7d5cc57"
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
       },
       {
         "protocolVersion": "chronicle-lineage-search/v1",
@@ -660,7 +652,7 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
@@ -668,6 +660,48 @@
   {
     "outputKind": "credited-app-csv",
     "outputRowIndex": 5,
+    "sourceDataRowRanges": [
+      {
+        "first": 1,
+        "last": 1
+      },
+      {
+        "first": 5,
+        "last": 5
+      },
+      {
+        "first": 10,
+        "last": 10
+      }
+    ],
+    "sourceDataRowCount": 3,
+    "searches": [
+      {
+        "protocolVersion": "chronicle-lineage-search/v1",
+        "reason": "selected-qualifying-stop",
+        "indexSpace": "pipeline-event-order",
+        "startParticipantId": "P01",
+        "startEventIndex": 3,
+        "endEventIndexExclusive": 10,
+        "candidateEventCount": 7,
+        "candidateChainDigest": "blake3:270eab9d314e5cc94a8d002d053285f154e6810e49c56c5f223585f1f81ecfdc"
+      },
+      {
+        "protocolVersion": "chronicle-lineage-search/v1",
+        "reason": "screen-credit-liveness-window",
+        "indexSpace": "participant-source-event-order",
+        "startParticipantId": "P01",
+        "startEventIndex": 0,
+        "endEventIndexExclusive": 18,
+        "candidateEventCount": 18,
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
+      }
+    ],
+    "terminalQueryGroup": "effective_usage"
+  },
+  {
+    "outputKind": "credited-app-csv",
+    "outputRowIndex": 6,
     "sourceDataRowRanges": [
       {
         "first": 1,
@@ -698,14 +732,14 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
   },
   {
     "outputKind": "credited-app-csv",
-    "outputRowIndex": 6,
+    "outputRowIndex": 7,
     "sourceDataRowRanges": [
       {
         "first": 1,
@@ -744,14 +778,14 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
   },
   {
     "outputKind": "credited-app-csv",
-    "outputRowIndex": 7,
+    "outputRowIndex": 8,
     "sourceDataRowRanges": [
       {
         "first": 8,
@@ -790,14 +824,14 @@
         "startEventIndex": 0,
         "endEventIndexExclusive": 18,
         "candidateEventCount": 18,
-        "candidateChainDigest": "blake3:a95a6ef9aeeb4d983c7e71501fe24d21de94d2fc7c93779faaf7bf3043935eb5"
+        "candidateChainDigest": "blake3:a948855c2cc3f7e22f685f764e618b9b9e7531232f61c24bb30a98840b515484"
       }
     ],
     "terminalQueryGroup": "effective_usage"
   },
   {
     "outputKind": "credited-app-csv",
-    "outputRowIndex": 8,
+    "outputRowIndex": 9,
     "sourceDataRowRanges": [
       {
         "first": 1,
@@ -806,30 +840,6 @@
     ],
     "sourceDataRowCount": 1,
     "searches": [],
-    "terminalQueryGroup": "effective_usage"
-  },
-  {
-    "outputKind": "credited-app-csv",
-    "outputRowIndex": 9,
-    "sourceDataRowRanges": [
-      {
-        "first": 2,
-        "last": 3
-      }
-    ],
-    "sourceDataRowCount": 2,
-    "searches": [
-      {
-        "protocolVersion": "chronicle-lineage-search/v1",
-        "reason": "selected-qualifying-stop",
-        "indexSpace": "pipeline-event-order",
-        "startParticipantId": "P01",
-        "startEventIndex": 2,
-        "endEventIndexExclusive": 5,
-        "candidateEventCount": 3,
-        "candidateChainDigest": "blake3:79c8957346fba30159a24983b6d746884d86245421c34ed1cb829d972106f4be"
-      }
-    ],
     "terminalQueryGroup": "effective_usage"
   },
   {

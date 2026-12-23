@@ -4,7 +4,7 @@ use super::output::{MISSING_CODEBOOK_SCHEMA_ERROR, is_kernel_app_output_column};
 use crate::pipeline_v2::{
     AHashSet, Arc, BTreeMap, BTreeSet, CodebookEntry, CodebookSchema, CsvReader, HashMap,
     NaiveDate, PackageExclusionPreset, ReadFieldResult, SharingEntry, SharingStatus, StudyWindow, StudyWindowExclusion,
-    parse_chronicle_timestamp_ns,
+    SurveyBlock, SurveyLookup, TimeZone, Tz, parse_chronicle_timestamp_ns, survey_answers_label,
 };
 
 // ---- support file loaders ----------------------------------------------
@@ -961,9 +961,88 @@ pub(crate) fn parse_survey_timestamp_ns(value: &str) -> Result<i64, String> {
         .ok_or_else(|| "Survey attribution file: unparseable event_timestamp value".to_string())
 }
 
-pub(crate) fn parse_survey_lookup(bytes: &[u8]) -> Result<BTreeMap<(String, i64), String>, String> {
+/// The answers in one `users` cell: a Postgres array as the Chronicle server
+/// writes it (`{"Study Participant","Someone Else"}`, `{Other}`), a JSON-style
+/// list (`["Someone Else"]`), or one bare answer. Repeated answers are kept
+/// once, in the order given.
+pub(crate) fn parse_survey_answers(cell: &str) -> Vec<String> {
+    let cell = cell.trim();
+    let inner = cell
+        .strip_prefix('{')
+        .and_then(|rest| rest.strip_suffix('}'))
+        .or_else(|| cell.strip_prefix('[').and_then(|rest| rest.strip_suffix(']')));
+    let mut answers: Vec<String> = Vec::new();
+    let mut push = |answer: String| {
+        let answer = answer.trim().to_string();
+        if !answer.is_empty() && !answers.contains(&answer) {
+            answers.push(answer);
+        }
+    };
+    let Some(inner) = inner else {
+        push(cell.trim_matches('"').to_string());
+        return answers;
+    };
+    let mut current = String::new();
+    let mut quoted = false;
+    let mut was_quoted = false;
+    let mut characters = inner.chars();
+    while let Some(character) = characters.next() {
+        match character {
+            '\\' if quoted => {
+                if let Some(escaped) = characters.next() {
+                    current.push(escaped);
+                }
+            }
+            '"' => {
+                quoted = !quoted;
+                was_quoted = true;
+            }
+            ',' if !quoted => {
+                // An unquoted NULL is a Postgres array null, not an answer.
+                if was_quoted || !current.trim().eq_ignore_ascii_case("null") {
+                    push(std::mem::take(&mut current));
+                }
+                current.clear();
+                was_quoted = false;
+            }
+            _ => current.push(character),
+        }
+    }
+    if was_quoted || !current.trim().eq_ignore_ascii_case("null") {
+        push(current);
+    }
+    answers
+}
+
+/// The first instant of `date` in `zone`: local midnight, or the first local
+/// time after it on a day whose midnight a clock change skips.
+fn survey_day_start_ns(date: NaiveDate, zone: Tz) -> Option<i64> {
+    (0..=3).find_map(|hour| {
+        zone.from_local_datetime(&date.and_hms_opt(hour, 0, 0)?)
+            .earliest()
+            .and_then(|start| start.timestamp_nanos_opt())
+    })
+}
+
+/// One survey row before its block end is known: app, block start, answers.
+type AnsweredBlock = (String, i64, Vec<String>);
+
+/// Read an App Usage Survey file. A row with a `survey_date` answers one app
+/// (`app_package_name`) in one block of that survey day, which starts at its
+/// `event_timestamp`: the Daily survey asks once per app and day (the block
+/// is the day, starting at local midnight in the row's `timezone`), the
+/// Hourly survey once per hour. A participant is read as Daily when on every
+/// survey day each app has one row at the day's start; otherwise each row
+/// covers the hour from its start. (An Hourly participant whose every app was
+/// used only in the first hour of every day reads as Daily, which attributes
+/// the same uses.) A row with no
+/// `survey_date` answers the usage event at its exact `event_timestamp`
+/// (upstream Chronicle's export). Rows without a participant, timestamp or
+/// answer, such as the server's row confirming a day with no apps, are
+/// skipped.
+pub(crate) fn parse_survey_lookup(bytes: &[u8]) -> Result<SurveyLookup, String> {
     if bytes.is_empty() {
-        return Ok(BTreeMap::new());
+        return Ok(SurveyLookup::default());
     }
     let rows = parse_csv_to_records(bytes);
     require_support_columns(
@@ -971,7 +1050,9 @@ pub(crate) fn parse_survey_lookup(bytes: &[u8]) -> Result<BTreeMap<(String, i64)
         &rows,
         &["participant_id", "event_timestamp", "users"],
     )?;
-    let mut lookup = BTreeMap::new();
+    let mut lookup = SurveyLookup::default();
+    // (participant, survey date, zone) -> the day's answered blocks
+    let mut days: BTreeMap<(String, NaiveDate, String), Vec<AnsweredBlock>> = BTreeMap::new();
     for row in rows {
         let participant_id = support_value(&row, "participant_id")
             .unwrap_or_default()
@@ -979,21 +1060,73 @@ pub(crate) fn parse_survey_lookup(bytes: &[u8]) -> Result<BTreeMap<(String, i64)
         let timestamp = support_value(&row, "event_timestamp")
             .unwrap_or_default()
             .trim();
-        let user = support_value(&row, "users")
-            .unwrap_or_default()
-            .trim()
-            .trim_matches(|character| matches!(character, '{' | '}' | '"'));
-        if participant_id.is_empty() || timestamp.is_empty() || user.is_empty() {
+        let answers = parse_survey_answers(support_value(&row, "users").unwrap_or_default());
+        if participant_id.is_empty() || timestamp.is_empty() || answers.is_empty() {
             continue;
         }
-        lookup.insert(
-            (
-                participant_id.to_string(),
-                parse_survey_timestamp_ns(timestamp)
-                    .map_err(|error| format!("{error} (participant {participant_id})"))?,
-            ),
-            user.to_string(),
-        );
+        let at = parse_survey_timestamp_ns(timestamp)
+            .map_err(|error| format!("{error} (participant {participant_id})"))?;
+        let survey_date = support_value(&row, "survey_date").unwrap_or_default().trim();
+        if survey_date.is_empty() {
+            if let Some(label) = survey_answers_label(&answers) {
+                lookup.by_event.insert((participant_id.to_string(), at), label);
+            }
+            continue;
+        }
+        let app = support_value(&row, "app_package_name").unwrap_or_default().trim();
+        if app.is_empty() {
+            continue;
+        }
+        let date = normalize_support_date(survey_date)
+            .ok()
+            .and_then(|date| NaiveDate::parse_from_str(&date, "%Y-%m-%d").ok())
+            .ok_or_else(|| {
+                format!("Survey attribution file: unparseable survey_date for {participant_id}")
+            })?;
+        let zone = support_value(&row, "timezone").unwrap_or_default().trim().to_string();
+        days.entry((participant_id.to_string(), date, zone))
+            .or_default()
+            .push((app.to_string(), at, answers));
+    }
+    const HOUR_NS: i64 = 3_600_000_000_000;
+    // A study asks Daily or Hourly for its whole run, so one participant-day
+    // showing hours (a row after midnight, or an app twice) makes every day of
+    // that participant Hourly. That keeps a partly answered Hourly day whose
+    // only answers are for its first hour from reading as a whole day.
+    let zone_of = |name: &str| -> Tz { name.parse().unwrap_or(chrono_tz::UTC) };
+    let mut hourly_participants = BTreeSet::new();
+    for ((participant_id, date, zone_name), answered) in &days {
+        let day_start = survey_day_start_ns(*date, zone_of(zone_name));
+        let mut apps = BTreeSet::new();
+        let looks_daily = day_start.is_some()
+            && answered
+                .iter()
+                .all(|(app, at, _)| Some(*at) == day_start && apps.insert(app.as_str()));
+        if !looks_daily {
+            hourly_participants.insert(participant_id.clone());
+        }
+    }
+    for ((participant_id, date, zone_name), answered) in days {
+        // A missing or unknown zone reads as UTC, as raw rows do.
+        let zone = zone_of(&zone_name);
+        let day_end = date.succ_opt().and_then(|next| survey_day_start_ns(next, zone));
+        let daily = !hourly_participants.contains(&participant_id);
+        for (app, start_ns, answers) in answered {
+            let hour_end = start_ns.saturating_add(HOUR_NS);
+            let end_ns = match day_end {
+                Some(day_end) if daily => day_end,
+                Some(day_end) if day_end > start_ns => hour_end.min(day_end),
+                _ => hour_end,
+            };
+            lookup
+                .blocks
+                .entry((participant_id.clone(), app))
+                .or_default()
+                .push(SurveyBlock { start_ns, end_ns, answers });
+        }
+    }
+    for blocks in lookup.blocks.values_mut() {
+        blocks.sort_by_key(|block| (block.start_ns, block.end_ns));
     }
     Ok(lookup)
 }

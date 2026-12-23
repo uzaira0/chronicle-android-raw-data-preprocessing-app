@@ -66,6 +66,25 @@ if not linked:
 def own(component):
     return component["name"].startswith("chronicle_") or component["name"] == "chronicle-preprocessing-web"
 
+def syft_property(component, name):
+    return next((p["value"] for p in component.get("properties", []) if p["name"] == name), None)
+
+# A crates.io crate replaced through [patch.crates-io] with a vendored copy has
+# no `source` in Cargo.lock, so syft writes no purl for it. The copy keeps the
+# published name and version (vendor/<name>-<version>/BACKPORT.md records the
+# change), so it is named by its crates.io purl and the pedigree says it is patched.
+VENDORED = "rust/chronicle_preprocessing_runtime_wasm/vendor"
+for component in bom.get("components", []):
+    if component.get("purl") or syft_property(component, "syft:package:type") != "rust-crate":
+        continue
+    backport = f"{VENDORED}/{component['name']}-{component.get('version')}/BACKPORT.md"
+    try:
+        open(backport, encoding="utf-8").close()
+    except FileNotFoundError:
+        continue
+    component["purl"] = f"pkg:cargo/{component['name']}@{component['version']}"
+    component["pedigree"] = {"notes": f"Vendored with a backport through [patch.crates-io]; see {backport}"}
+
 kept, seen = [], set()
 for component in bom.get("components", []):
     purl = component.get("purl", "")

@@ -184,6 +184,8 @@ mod reconstruction_strategy_seam_tests {
             ));
             canonical_intervals.push(b05::ChronicleScreenIntervalInput {
                 participant_id,
+                study_id: String::new(),
+                timeline_device_id: String::new(),
                 start_ns,
                 stop_ns: Some(stop_ns),
                 start_boundary_source_row: start_source_row,
@@ -2542,6 +2544,26 @@ mod interval_quality_seam_tests {
     }
 
     #[test]
+    fn a_long_silence_marks_the_previous_day_of_the_same_phone() {
+        // Phone A is silent from 7 to 9 March; phone B reports on the 8th.
+        let mut rows = intervals(&[
+            (APP_USAGE, "com.example.a", "2026-03-07 12:00:00", 60),
+            (APP_USAGE, "com.example.b", "2026-03-08 12:00:00", 60),
+            (APP_USAGE, "com.example.a", "2026-03-09 12:00:00", 60),
+            (APP_USAGE, "com.example.a", "2026-03-10 12:00:00", 60),
+        ]);
+        for (index, row) in rows.iter_mut().enumerate() {
+            *row.edit_classification().timeline_device_id = if index == 1 { "B".into() } else { "A".into() };
+        }
+        *rows[2].edit_temporal().data_time_gap_hours = 48.0;
+        let flagged = interval_quality_step(rows, IntervalQualityPolicy::CulverhouseTrimAndLog);
+        let partial = |row: &Row| flags_of(row).contains(&"CULVERHOUSE PARTIAL DAY".to_string());
+        assert!(partial(&flagged[0]), "the day before phone A's silence");
+        assert!(!partial(&flagged[1]), "phone B's day is not next to A's silence");
+        assert!(partial(&flagged[2]), "the day after the silence");
+    }
+
+    #[test]
     fn interleaved_participant_day_flags_equal_separately_cleaned_streams() {
         let mut rows = intervals(&[
             (APP_USAGE, "com.example.p1", "2026-03-07 10:00:00", 60),
@@ -2675,6 +2697,11 @@ mod tests {
             study_id: "study-0001".into(),
             participant_id: "participant-0001".into(),
             username: "participant-0001".into(),
+            client_event_id: "00000000-0000-4000-8000-0000000000a1".into(),
+            random_device_id: "device-a".into(),
+            uncertain_reread: Some(false),
+            activity_class: "com.google.android.youtube.WatchWhileActivity".into(),
+            captured: "1:1|16:America/Chicago".into(),
         };
         let expected = row.event_timestamp.len()
             + row.timezone.len()
@@ -2683,7 +2710,11 @@ mod tests {
             + row.application_label.len()
             + row.study_id.len()
             + row.participant_id.len()
-            + row.username.len();
+            + row.username.len()
+            + row.client_event_id.len()
+            + row.random_device_id.len()
+            + row.activity_class.len()
+            + row.captured.len();
         let timestamp = row.event_timestamp.len();
         // The clone shares the seven interned strings and owns its timestamp.
         let rows = vec![row.clone(), row];
@@ -4207,7 +4238,7 @@ pub(super) mod tracked {
     ) -> Result<Option<DecodedReviewBase>, String> {
         db.record_internal_query_body("matching_review_base");
         let bytes = raw.review_base_bytes(db);
-        if bytes.is_empty() {
+        if bytes.is_empty() || written_under_another_version(&bytes, REVIEW_BASE_MAGIC) {
             return Ok(None);
         }
         let expected_key = review_base_input_key(db, raw, early, support)?;
@@ -4265,7 +4296,7 @@ pub(super) mod tracked {
         let _timer = QueryTimer::start("matching_reconstruction_base");
         db.record_internal_query_body("matching_reconstruction_base");
         let bytes = raw.reconstruction_base_bytes(db);
-        if bytes.is_empty() {
+        if bytes.is_empty() || written_under_another_version(&bytes, RECONSTRUCTION_BASE_MAGIC) {
             return Ok(None);
         }
         let expected_key = reconstruction_base_input_key(db, raw, early, config, support)?;
@@ -4626,10 +4657,12 @@ pub(super) mod tracked {
         if !config.deduplicate_exact_rows(db) {
             return Ok(unchanged_rows_step("coalesce_duplicate_event_keys", &rows));
         }
+        let raw_rows = remove_missing_timestamps(db, raw)?;
+        let identities = super::producer_identities(&raw_rows.value.lease()?);
         rows_step_reusing(db.payload_store(),
             "coalesce_duplicate_event_keys",
             &rows,
-            super::coalesce_duplicate_event_keys((*rows_payload).clone(), true),
+            super::coalesce_duplicate_event_keys((*rows_payload).clone(), true, &identities),
         )
     }
 
@@ -4671,6 +4704,8 @@ pub(super) mod tracked {
                 &rows,
             ));
         }
+        let identities =
+            super::producer_identities(&remove_missing_timestamps(db, raw)?.value.lease()?);
         rows_step_reusing(db.payload_store(),
             "disambiguate_duplicate_timestamps",
             &rows,
@@ -4679,7 +4714,8 @@ pub(super) mod tracked {
                 true,
                 &config.same_app_stop_types(db),
                 &config.other_stop_types(db),
-            )?,
+                &identities,
+            ),
         )
     }
 
@@ -4924,7 +4960,7 @@ pub(super) mod tracked {
         early: EarlyConfigInput,
         _config: UsageConfigInput,
         _support: UsageSupportInput,
-    ) -> Result<QueryValue<BTreeMap<String, Vec<i64>>>, String> {
+    ) -> Result<QueryValue<super::screen::KeyguardIndex>, String> {
         db.record_query_body("index_keyguard_events");
         // Screen reconstruction is policy-neutral. App filtering is a later
         // measurement decision and must not invalidate the device-state
@@ -8410,7 +8446,7 @@ pub(super) mod tracked {
         if !enabled {
             return value_payload_step(db.payload_store(),
                 "index_survey_responses",
-                BTreeMap::new(),
+                SurveyLookup::default(),
                 &serde_json::json!({"enabled": false}),
             );
         }
@@ -9606,6 +9642,10 @@ pub(super) mod tracked {
         duplicate_timestamps_corrected: u32,
         exact_duplicate_rows_removed: u32,
         out_of_order_events_dropped: u32,
+        producer_receipt_conflicts: u32,
+        uncertain_reread_rows_kept: u32,
+        producer_receipt_conflict_pairs: Vec<super::ReceiptConflictPair>,
+        device_less_rows_apart: u32,
         available_timezones: Vec<String>,
         timezone: String,
         timezone_action: String,
@@ -9617,6 +9657,36 @@ pub(super) mod tracked {
     /// query. A downstream review edit can then validate one aggregate instead
     /// of walking seventeen separately memoized steps just to collect their
     /// already-known checkpoints.
+    /// Exact-row deduplication's report over the rows
+    /// `coalesce_duplicate_event_keys` deduplicates: (kept rows in receipt
+    /// conflicts, uncertain rows kept, the conflict pairs), empty when
+    /// deduplication is off.
+    pub(super) fn early_producer_identity_report(
+        db: &dyn EarlyStepDb,
+        raw: EarlyRawInput,
+        config: EarlyConfigInput,
+    ) -> Result<(u32, u32, Vec<super::ReceiptConflictPair>), String> {
+        if !config.deduplicate_exact_rows(db) {
+            return Ok((0, 0, Vec::new()));
+        }
+        let identities =
+            super::producer_identities(&remove_missing_timestamps(db, raw)?.value.lease()?);
+        let report = super::producer_identity_report(
+            &standardize_event_clock(db, raw, config)?.value.lease()?,
+            true,
+            &identities,
+        );
+        Ok((
+            report.receipt_conflict_rows,
+            report.uncertain_rows_kept,
+            report
+                .receipt_conflicts
+                .iter()
+                .map(|&pair| super::ReceiptConflictPair::from(pair))
+                .collect(),
+        ))
+    }
+
     #[salsa::tracked(returns(clone))]
     fn collect_early_assembly(
         db: &dyn EarlyStepDb,
@@ -9656,14 +9726,16 @@ pub(super) mod tracked {
         let duplicate_groups = summarize_duplicate_groups(db, raw, early)?;
         let duplicate_groups_payload = duplicate_groups.value.lease()?;
         insert_checkpoint(&mut query_checkpoints, &duplicate_groups.checkpoint);
-        let nudged = disambiguate_duplicate_timestamps(db, raw, early)?;
-        insert_checkpoint(&mut query_checkpoints, &nudged.checkpoint);
+        let ordered = disambiguate_duplicate_timestamps(db, raw, early)?;
+        insert_checkpoint(&mut query_checkpoints, &ordered.checkpoint);
         let gaps = derive_time_gap_evidence(db, raw, early)?;
         insert_checkpoint(&mut query_checkpoints, &gaps.checkpoint);
         let policy = mark_app_policy_matches(db, raw, early, usage, usage_support)?;
         insert_checkpoint(&mut query_checkpoints, &policy.checkpoint);
         let rows_before_timezone_handling = sorted.value.len() as u32;
         let rows_after_timezone_handling = selected_payload.rows.len() as u32;
+        let (producer_receipt_conflicts, uncertain_reread_rows_kept, producer_receipt_conflict_pairs) =
+            early_producer_identity_report(db, raw, early)?;
         Ok(Arc::new(EarlyAssembly {
             query_checkpoints,
             parse_events: required_query_group_checkpoint(&sorted, "parse_events")?,
@@ -9687,6 +9759,10 @@ pub(super) mod tracked {
                 as u32,
             out_of_order_events_dropped: canonical.value.len().saturating_sub(sorted.value.len())
                 as u32,
+            producer_receipt_conflicts,
+            uncertain_reread_rows_kept,
+            producer_receipt_conflict_pairs,
+            device_less_rows_apart: super::count_device_less_rows_apart(&deduped.value.lease()?),
             available_timezones: timezones_payload.iter().cloned().collect(),
             timezone: selected_payload.target_timezone.clone(),
             timezone_action: selected_payload.action.clone(),
@@ -9944,6 +10020,10 @@ pub(super) mod tracked {
                     duplicate_timestamps_corrected: metadata.duplicate_timestamps_corrected,
                     exact_duplicate_rows_removed: metadata.exact_duplicate_rows_removed,
                     out_of_order_events_dropped: metadata.out_of_order_events_dropped,
+                    producer_receipt_conflicts: metadata.producer_receipt_conflicts,
+                    uncertain_reread_rows_kept: metadata.uncertain_reread_rows_kept,
+                    producer_receipt_conflict_pairs: metadata.producer_receipt_conflict_pairs.clone(),
+                    device_less_rows_apart: metadata.device_less_rows_apart,
                     available_timezones: metadata.available_timezones.clone(),
                     timezone: metadata.timezone.clone(),
                     timezone_action: metadata.timezone_action.clone(),
@@ -10170,6 +10250,10 @@ pub(super) mod tracked {
         let screen_row_count = screen_rows.len() as u32;
         let mut cleaning_counts = CleaningCounts {
             out_of_order_events_dropped: early_state.out_of_order_events_dropped,
+            producer_receipt_conflicts: early_state.producer_receipt_conflicts,
+            uncertain_reread_rows_kept: early_state.uncertain_reread_rows_kept,
+            producer_receipt_conflict_pairs: early_state.producer_receipt_conflict_pairs.clone(),
+            device_less_rows_apart: early_state.device_less_rows_apart,
             screen_sessions_capped: super::screen::capped_screen_session_count(&screen_rows),
             ..CleaningCounts::default()
         };
@@ -12417,9 +12501,11 @@ pub(super) mod tracked {
                 EpisodeReconstructionStrategy::Schoedel2026AppWithinScreenProseV1;
             options.filter_zero_duration_sessions = false;
 
-            // The normal pipeline correction is authoritative for Schoedel
-            // too. It deterministically separates the tied events by 1 us,
-            // so no external source-order capability is needed.
+            // Same-instant correction keeps captured times (it orders tied
+            // rows of one phone through Row::index), so it no longer makes a
+            // tie at a screen boundary disappear: Schoedel reads the captured
+            // instants and a decisive tie still needs source-order evidence,
+            // exactly as with the correction off.
             options.correct_duplicate_event_timestamps = true;
             let mut corrected_engine = TrackedEngine::default();
             let corrected = corrected_engine
@@ -12430,15 +12516,17 @@ pub(super) mod tracked {
                 .as_ref()
                 .expect("Schoedel reconstruction")
                 .applicability;
-            assert!(corrected_applicability.executable);
+            assert!(!corrected_applicability.executable);
             assert_eq!(
                 corrected_applicability.decisive_equal_timestamp_group_count,
-                0
+                2
             );
-            assert_eq!(corrected_applicability.refusal_reason, None);
+            assert_eq!(
+                corrected_applicability.refusal_reason,
+                Some(b05::SchoedelRefusalReason::AmbiguousEqualTimestamp)
+            );
 
-            // Disabling the correction deliberately restores raw equal-time
-            // semantics, where the fail-closed capability check still applies.
+            // With the correction off the same fail-closed check applies.
             options.correct_duplicate_event_timestamps = false;
 
             for state in [
@@ -14240,11 +14328,13 @@ pub(super) mod tracked {
             let invalid = verify_review_base_payload(&wrong_magic)
                 .expect_err("a review base with foreign magic");
             assert!(invalid.contains("invalid header"), "{invalid}");
-            let mut prior_protocol = review.clone();
-            prior_protocol[..REVIEW_BASE_MAGIC.len()].copy_from_slice(b"CHRRB019");
-            let invalid = verify_review_base_payload(&prior_protocol)
-                .expect_err("the prior review-base protocol must not be reused");
-            assert!(invalid.contains("invalid header"), "{invalid}");
+            for prior_magic in [b"CHRRB020", b"CHRRB021"] {
+                let mut prior_protocol = review.clone();
+                prior_protocol[..REVIEW_BASE_MAGIC.len()].copy_from_slice(prior_magic);
+                let invalid = verify_review_base_payload(&prior_protocol)
+                    .expect_err("the prior review-base protocol must not be reused");
+                assert!(invalid.contains("invalid header"), "{invalid}");
+            }
             let mut wrong_digest = review.clone();
             wrong_digest[REVIEW_BASE_MAGIC.len() + 4] ^= 0xff;
             let mismatch = verify_review_base_payload(&wrong_digest)
@@ -14293,11 +14383,13 @@ pub(super) mod tracked {
             let invalid = verify_reconstruction_base_payload(&wrong_magic)
                 .expect_err("a reconstruction base with foreign magic");
             assert!(invalid.contains("invalid header"), "{invalid}");
-            let mut prior_protocol = reconstruction.clone();
-            prior_protocol[..RECONSTRUCTION_BASE_MAGIC.len()].copy_from_slice(b"CHRRX025");
-            let invalid = verify_reconstruction_base_payload(&prior_protocol)
-                .expect_err("the prior reconstruction-base protocol must not be reused");
-            assert!(invalid.contains("invalid header"), "{invalid}");
+            for prior_magic in [b"CHRRX026", b"CHRRX027"] {
+                let mut prior_protocol = reconstruction.clone();
+                prior_protocol[..RECONSTRUCTION_BASE_MAGIC.len()].copy_from_slice(prior_magic);
+                let invalid = verify_reconstruction_base_payload(&prior_protocol)
+                    .expect_err("the prior reconstruction-base protocol must not be reused");
+                assert!(invalid.contains("invalid header"), "{invalid}");
+            }
             let mut wrong_digest = reconstruction.clone();
             wrong_digest[RECONSTRUCTION_BASE_MAGIC.len() + 4] ^= 0xff;
             let mismatch = verify_reconstruction_base_payload(&wrong_digest)
@@ -25048,7 +25140,7 @@ pub(super) mod tracked {
                 &raw_rows,
                 "America/Chicago",
                 &std::collections::BTreeMap::new(),
-                "Android",
+                &std::collections::BTreeMap::new(),
             )
             .unwrap();
             let bench = std::time::Instant::now();

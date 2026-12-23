@@ -26326,7 +26326,7 @@ const screenPairBindings = [
   { contract_slot: "screen_session_construction_strategy", contract_value_json: '"chronicle_screen_interactive_v1"' },
 ] as const;
 const screenPairFixtureId = "reconstruction.screen-on-next-screen-off.v1";
-const screenPairResultDigest = "sha256:898912712a7fe57a486afabc0d5e5b18cc2f5dc5fc6cd529848eeffae897b3b6";
+const screenPairResultDigest = "sha256:bde1c52dc0d99614b8e705424862bc5dd5510bb238eaf181b23913e9e5717bb2";
 const registeredSessionConstructionPolicies = [
   {
     sourceWorkId: "doi:10.4088/jcp.15m10310",

@@ -743,6 +743,35 @@ fn main() -> Result<(), String> {
         let manifest: serde_json::Value = serde_json::from_str(&handle.manifest_json())
             .map_err(|error| format!("parse runtime manifest: {error}"))?;
         previous_workspace_root = manifest["workspaceRootDigest"].as_str().map(str::to_string);
+        // One stderr line per receipt conflict, naming both data rows: the
+        // pairs are the run's own deduplication result, carried in the
+        // manifest's cleaning counts beside their count.
+        if iteration == 0 {
+            let pairs = manifest["processingSummary"]["cleaningCounts"]["producerReceiptConflictPairs"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default();
+            for pair in pairs {
+                let (first, second) = (
+                    pair["firstDataRow"].as_u64().unwrap_or(0),
+                    pair["secondDataRow"].as_u64().unwrap_or(0),
+                );
+                eprintln!(
+                    "receipt conflict: data rows {first} and {second} share study_id, \
+                     participant_id, random_device_id and client_event_id but record \
+                     different events; both rows were kept"
+                );
+            }
+            let apart = manifest["processingSummary"]["cleaningCounts"]["deviceLessRowsApart"]
+                .as_u64()
+                .unwrap_or(0);
+            if apart > 0 {
+                eprintln!(
+                    "device-less rows: {apart} rows have no random_device_id and their participant \
+                     has two or more devices in the study; they were kept on a timeline of their own"
+                );
+            }
+        }
         if arguments.list_artifacts {
             println!(
                 "cache_sources={}",

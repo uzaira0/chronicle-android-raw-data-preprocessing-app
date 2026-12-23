@@ -51,6 +51,7 @@ use super::{
     classify_screen_sessions,
     coalesce_duplicate_event_keys,
     collect_timezone_observations,
+    early_producer_identity_report,
     construct_screen_intervals,
     decode_source_records,
     derive_time_gap_evidence,
@@ -93,11 +94,20 @@ use super::{
     // v17: B06 row fields (maximum_duration_*, effective_endpoint_reason).
     // v18 removes the output-only preprocessing timestamp checkpoint and key.
     // v19 adds interval-wide app-observation evidence to serialized RowData.
-    // v21: `codebook_genre_fields_cleared` carries the cleared genre positions
-    // of the request's codebook schema instead of a flag.
-    pub(crate) const REVIEW_BASE_PROTOCOL: &str = "chronicle-review-base/v21";
+    // v21: codebook genre positions are stored with rows.
+    // v22: rows carry their phone timeline (timeline_device_id) and keep
+    // captured times; the metadata carries the run's receipt conflict pairs,
+    // its kept-uncertain count and its device-less count.
+    pub(crate) const REVIEW_BASE_PROTOCOL: &str = "chronicle-review-base/v22";
 
-    pub(crate) const REVIEW_BASE_MAGIC: &[u8; 8] = b"CHRRB021";
+    pub(crate) const REVIEW_BASE_MAGIC: &[u8; 8] = b"CHRRB022";
+
+    /// A stored base of this family written under another version. It is not
+    /// read: the run rebuilds what it held from the source file, as it would
+    /// with no base at all.
+    pub(crate) fn written_under_another_version(bytes: &[u8], magic: &[u8; 8]) -> bool {
+        bytes.len() >= magic.len() && bytes[..5] == magic[..5] && &bytes[..magic.len()] != magic
+    }
 
     pub(crate) const REVIEW_BASE_HEADER_BYTES: usize = REVIEW_BASE_MAGIC.len() + 4 + 32 + 32 + 32;
 
@@ -111,11 +121,11 @@ use super::{
     // v23: B06 row fields, binding request, and the optional B06 receipt.
     // v24 carries the v18 early metadata without an output timestamp.
     // v25 adds interval-wide app-observation evidence to serialized RowData.
-    // v27: serialized RowData carries the cleared codebook genre positions,
-    // and the annotation checkpoint key binds the codebook schema.
-    pub(crate) const RECONSTRUCTION_BASE_PROTOCOL: &str = "chronicle-reconstruction-base/v27";
+    // v27: codebook schema is part of the annotation key.
+    // v28: the v22 review-base row and metadata changes.
+    pub(crate) const RECONSTRUCTION_BASE_PROTOCOL: &str = "chronicle-reconstruction-base/v28";
 
-    pub(crate) const RECONSTRUCTION_BASE_MAGIC: &[u8; 8] = b"CHRRX027";
+    pub(crate) const RECONSTRUCTION_BASE_MAGIC: &[u8; 8] = b"CHRRX028";
 
     pub(crate) const RECONSTRUCTION_BASE_HEADER_BYTES: usize = RECONSTRUCTION_BASE_MAGIC.len() + 4 + 32 + 32;
 
@@ -134,6 +144,10 @@ use super::{
         pub(crate) duplicate_timestamps_corrected: u32,
         pub(crate) exact_duplicate_rows_removed: u32,
         pub(crate) out_of_order_events_dropped: u32,
+        pub(crate) producer_receipt_conflicts: u32,
+        pub(crate) uncertain_reread_rows_kept: u32,
+        pub(crate) producer_receipt_conflict_pairs: Vec<crate::pipeline_v2::ReceiptConflictPair>,
+        pub(crate) device_less_rows_apart: u32,
         pub(crate) available_timezones: Vec<String>,
         pub(crate) timezone: String,
         pub(crate) timezone_action: String,
@@ -918,7 +932,9 @@ use super::{
         options: &PipelineV2Options,
         support: PipelineV2SupportFiles<'_>,
     ) -> Result<PersistedReviewBaseSelection, String> {
-        if review_base_bytes.is_empty() {
+        if review_base_bytes.is_empty()
+            || written_under_another_version(review_base_bytes, REVIEW_BASE_MAGIC)
+        {
             return Ok(PersistedReviewBaseSelection::None);
         }
         let review_header = review_base_header(review_base_bytes)?;
@@ -944,7 +960,9 @@ use super::{
         if source_b05_active || schoedel_is_active(options) {
             return Ok(PersistedReviewBaseSelection::Review);
         }
-        if reconstruction_base_bytes.is_empty() {
+        if reconstruction_base_bytes.is_empty()
+            || written_under_another_version(reconstruction_base_bytes, RECONSTRUCTION_BASE_MAGIC)
+        {
             return Ok(PersistedReviewBaseSelection::Review);
         }
         let app_policy_checkpoint = format!(
@@ -2110,6 +2128,8 @@ use super::{
         let timezone_retained_source_rows_digest =
             timezone_retained_source_rows_digest(&selected_payload.rows.lease()?);
         let timezone_stage_digest = timezone_stage_digest(&restamped.value.lease()?);
+        let (producer_receipt_conflicts, uncertain_reread_rows_kept, producer_receipt_conflict_pairs) =
+            early_producer_identity_report(db, raw, early)?;
 
         Ok(ReviewBaseMetadata {
             query_checkpoints,
@@ -2128,6 +2148,10 @@ use super::{
                 as u32,
             out_of_order_events_dropped: canonical.value.len().saturating_sub(sorted.value.len())
                 as u32,
+            producer_receipt_conflicts,
+            uncertain_reread_rows_kept,
+            producer_receipt_conflict_pairs,
+            device_less_rows_apart: super::super::count_device_less_rows_apart(&deduped.value.lease()?),
             available_timezones: timezones_payload.iter().cloned().collect(),
             timezone: selected_payload.target_timezone.clone(),
             timezone_action: selected_payload.action.clone(),

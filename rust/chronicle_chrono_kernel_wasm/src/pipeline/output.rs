@@ -76,6 +76,58 @@ pub(super) fn push_offset(out: &mut Vec<u8>, (sign, hours, minutes): (u8, u32, u
     push_two_digits(out, minutes);
 }
 
+/// The captured fraction of a second as chrono's `%.f`: nothing for a whole
+/// second, else a dot and 3, 6 or 9 digits, the fewest that keep it exact.
+pub(super) fn push_fraction(out: &mut Vec<u8>, nanos: u32) {
+    let (value, digits) = if nanos == 0 {
+        return;
+    } else if nanos.is_multiple_of(1_000_000) {
+        (nanos / 1_000_000, 3)
+    } else if nanos.is_multiple_of(1_000) {
+        (nanos / 1_000, 6)
+    } else {
+        (nanos, 9)
+    };
+    out.push(b'.');
+    push_digits(out, value, digits);
+}
+
+/// The fraction at a fixed six digits, or nine when the captured instant has
+/// sub-microsecond digits (screen columns always print a fraction).
+pub(super) fn push_fixed_fraction(out: &mut Vec<u8>, nanos: u32) {
+    out.push(b'.');
+    if nanos.is_multiple_of(1_000) {
+        push_digits(out, nanos / 1_000, 6);
+    } else {
+        push_digits(out, nanos, 9);
+    }
+}
+
+fn push_digits(out: &mut Vec<u8>, value: u32, digits: u32) {
+    for place in (0..digits).rev() {
+        out.push(b'0' + (value / 10_u32.pow(place) % 10) as u8);
+    }
+}
+
+/// `%.6f`, or `%.9f` when the nanoseconds need it: the `_fmt` form of
+/// [`push_fixed_fraction`].
+fn fixed_fraction_text(local: &DateTime<Tz>) -> String {
+    if local.nanosecond().is_multiple_of(1_000) {
+        local.format("%.6f").to_string()
+    } else {
+        local.format("%.9f").to_string()
+    }
+}
+
+/// True when this local wall time occurs twice (the repeated hour when the
+/// clock goes back), so a timestamp without an offset would name two instants.
+pub(super) fn in_repeated_local_hour(local: &DateTime<Tz>) -> bool {
+    matches!(
+        local.timezone().offset_from_local_datetime(&local.naive_local()),
+        chrono::LocalResult::Ambiguous(..)
+    )
+}
+
 /// Write event_timestamp matching the established CSV contract without
 /// allocating an intermediate String for every output row.
 pub(super) fn emit_event_timestamp(out: &mut Vec<u8>, ts_ns: i64, tz: Tz, first: &mut bool) {
@@ -87,19 +139,21 @@ pub(super) fn emit_event_timestamp(out: &mut Vec<u8>, ts_ns: i64, tz: Tz, first:
     push_iso_date(out, year, &local);
     out.push(b' ');
     push_clock(out, &local);
+    push_fraction(out, local.nanosecond());
     push_offset(out, offset);
 }
 
 pub(super) fn write_event_timestamp_fmt(out: &mut Vec<u8>, local: &DateTime<Tz>) {
     write!(
         out,
-        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}{}",
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}{}{}",
         local.year(),
         local.month(),
         local.day(),
         local.hour(),
         local.minute(),
         local.second(),
+        local.format("%.f"),
         local.format("%:z"),
     )
     .expect("writing a timestamp to Vec cannot fail");
@@ -109,7 +163,7 @@ pub(super) fn emit_session_timestamp(out: &mut Vec<u8>, ts_ns: Option<i64>, tz: 
     begin_csv_field(out, first);
     let Some(ns) = ts_ns else { return };
     let local = ts_to_local(ns, tz);
-    let Some(year) = direct_year(&local) else {
+    let (Some(year), Some(offset)) = (direct_year(&local), direct_offset(&local)) else {
         return write_session_timestamp_fmt(out, &local);
     };
     push_two_digits(out, local.month());
@@ -119,28 +173,40 @@ pub(super) fn emit_session_timestamp(out: &mut Vec<u8>, ts_ns: Option<i64>, tz: 
     push_year(out, year);
     out.push(b' ');
     push_clock(out, &local);
+    push_fraction(out, local.nanosecond());
+    if in_repeated_local_hour(&local) {
+        push_offset(out, offset);
+    }
 }
 
+/// `MM-DD-YYYY HH:MM:SS`, the captured fraction when there is one, and the
+/// offset only inside a repeated local hour, where the wall time alone names
+/// two instants.
 pub(super) fn write_session_timestamp_fmt(out: &mut Vec<u8>, local: &DateTime<Tz>) {
     write!(
         out,
-        "{:02}-{:02}-{:04} {:02}:{:02}:{:02}",
+        "{:02}-{:02}-{:04} {:02}:{:02}:{:02}{}",
         local.month(),
         local.day(),
         local.year(),
         local.hour(),
         local.minute(),
         local.second(),
+        local.format("%.f"),
     )
     .expect("writing a timestamp to Vec cannot fail");
+    if in_repeated_local_hour(local) {
+        write!(out, "{}", local.format("%:z")).expect("writing a timestamp to Vec cannot fail");
+    }
 }
 
 // Aggregate writers build a small row of owned fields before serializing it.
 // Keep their existing helper while the high-volume row writers emit directly.
 pub(super) fn fmt_session_timestamp(ts_ns: Option<i64>, tz: Tz) -> String {
-    ts_ns
-        .map(|ns| ts_to_local(ns, tz).format("%m-%d-%Y %H:%M:%S").to_string())
-        .unwrap_or_default()
+    let mut out = Vec::new();
+    let mut first = true;
+    emit_session_timestamp(&mut out, ts_ns, tz, &mut first);
+    String::from_utf8(out).expect("timestamp digits are ASCII")
 }
 
 pub(super) fn emit_screen_timestamp(out: &mut Vec<u8>, ts_ns: Option<i64>, tz: Tz, first: &mut bool) {
@@ -153,20 +219,21 @@ pub(super) fn emit_screen_timestamp(out: &mut Vec<u8>, ts_ns: Option<i64>, tz: T
     push_iso_date(out, year, &local);
     out.push(b' ');
     push_clock(out, &local);
-    out.extend_from_slice(b".000000");
+    push_fixed_fraction(out, local.nanosecond());
     push_offset(out, offset);
 }
 
 pub(super) fn write_screen_timestamp_fmt(out: &mut Vec<u8>, local: &DateTime<Tz>) {
     write!(
         out,
-        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.000000{}",
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}{}{}",
         local.year(),
         local.month(),
         local.day(),
         local.hour(),
         local.minute(),
         local.second(),
+        fixed_fraction_text(local),
         local.format("%:z"),
     )
     .expect("writing a timestamp to Vec cannot fail");
@@ -178,13 +245,14 @@ pub(super) fn emit_screen_last_activity(out: &mut Vec<u8>, ts_ns: Option<i64>, t
     let local = ts_to_local(ns, tz);
     write!(
         out,
-        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.000000{}",
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}{}{}",
         local.year(),
         local.month(),
         local.day(),
         local.hour(),
         local.minute(),
         local.second(),
+        fixed_fraction_text(&local),
         local.format("%z"),
     )
     .expect("writing a timestamp to Vec cannot fail");

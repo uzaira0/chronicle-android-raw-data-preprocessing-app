@@ -111,6 +111,30 @@ export function buildCleaningSummary(
     }
   }
 
+  const receiptFindings =
+    cleaningCounts.producerReceiptConflicts + cleaningCounts.uncertainRereadRowsKept;
+  if (options.deduplicateExactRows && receiptFindings > 0) {
+    // The pairs are the ones this run's deduplication found, as data rows of the input file.
+    const pairs = cleaningCounts.producerReceiptConflictPairs
+      .map((pair) => `${pair.firstDataRow} and ${pair.secondDataRow}`)
+      .join("; ");
+    steps.push({
+      step: "Phone receipts",
+      detail:
+        `Kept ${cleaningCounts.producerReceiptConflicts} rows that share a phone receipt (study, participant, device and client_event_id) with a row recording a different event, and ${cleaningCounts.uncertainRereadRowsKept} possible rereads that could not be matched uniquely to an earlier event on the same phone.` +
+        (pairs ? ` Conflicting data rows: ${pairs}.` : ""),
+      count: receiptFindings,
+    });
+  }
+
+  if (cleaningCounts.deviceLessRowsApart > 0) {
+    steps.push({
+      step: "Rows without a device",
+      detail: `Kept ${cleaningCounts.deviceLessRowsApart} rows that have no random_device_id on a timeline of their own, because their participant has two or more devices in the study.`,
+      count: cleaningCounts.deviceLessRowsApart,
+    });
+  }
+
   if (options.enableScreenGatedCrediting) {
     steps.push({
       step: "Count screen-on app time",

@@ -7,12 +7,12 @@
   },
   "implementationReceipt": {
     "implementation": "chronicle_preprocessing_runtime_wasm/0.1.0",
-    "implementationDigest": "sha256:e2d45949fd4495256adf75b7830b0598ae29ebfd9b43c7824aad47e02e4c6d81",
-    "planDigest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
-    "profileDigest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
-    "profileLockDigest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+    "implementationDigest": "sha256:7c133d389a81954192760b09dd4b185ca4f3d4256d066f17c89e2fe4dcf81f34",
+    "planDigest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
+    "profileDigest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
+    "profileLockDigest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
     "runtimeAuthorityDigest": "sha256:7807fe99a35b4ede2c85d8e8868ec3dcb2accb22e8265c4643966eb9840ce4e4",
-    "productContractDigest": "sha256:dd9769b844e3ee831182093bc0bf7a9cf78731d78653df42c7e7b44adc28c9e6"
+    "productContractDigest": "sha256:ddc45f48b9add10f9634bba7a832b5fdd62e5c4f899aaef034503d0ae8aaf337"
   },
   "roleRepresentatives": {
     "survey_attribution_file": {
@@ -56,7 +56,7 @@
     "incrementalExecutions": 744,
     "totalRustExecutions": 994,
     "warmColdComparisons": 744,
-    "nonAdditiveOrMaskedPairs": 31
+    "nonAdditiveOrMaskedPairs": 59
   },
   "interactions": [
     {
@@ -121,20 +121,76 @@
         "masked": [
           "attribute_person.classificationDigest",
           "day_coverage.classificationDigest",
+          "day_coverage.payloadDigest",
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest",
           "outputs.payloadDigest"
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 82,
+        "maskedCount": 6,
+        "introducedDigest": "sha256:6742b48b9481574c7f8bd75aa7cb4cf62868f59c4f7a71d062c9c81c6dd21260",
+        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 606,
+        "maskedCount": 5007,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:f309576656efe1115a4b69c22541c2ab004bb8372c1ec33a85ba4c606dd0becd"
+        "maskedDigest": "sha256:0953b8468545dc2f537b5b072e602039828f1563b46733f470de340547b07459"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×processScreenUsage=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "processScreenUsage",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "apply_participant_windows",
+        "assemble_result_manifest",
+        "resolve_participant_windows"
+      ],
+      "configAfterDataDeactivatedSteps": [
+        "classify_screen_sessions",
+        "construct_screen_intervals",
+        "index_keyguard_events",
+        "infer_screen_session_skeletons"
+      ],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:bbff96e3842fcf55c52bdddab93bccc08e65ab38b9da197635144edd6ef8a175",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
     {
@@ -203,16 +259,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 12,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:6f008a7d3bc5f0391a9d897cf7efe44a6928b470c9e967d1563fb602a90792bf",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1273,
+        "maskedCount": 1279,
+        "introducedDigest": "sha256:7a7e9a4a4fd02732bb596f72f0bb3a7de7ae2e8cea656aa04168264bc4f99b8d",
+        "maskedDigest": "sha256:5ff4cf748ab637f325e471eba0d5c9ef517ef2f0466b1bf938bb65fc270ffb65"
       },
       "dataCellConditioning": {
-        "introducedCount": 94,
-        "maskedCount": 282,
-        "introducedDigest": "sha256:cacf32c6acac3c8c7c6adbe7c7a525a70635a88aedcf7fd53da744009577c67f",
-        "maskedDigest": "sha256:1a0d978300d24a63b3f9574ed405c43b5cb79178d4a8a94182407696b1a02bc6"
+        "introducedCount": 1671,
+        "maskedCount": 2809,
+        "introducedDigest": "sha256:49e481ad6807c27c39888af8b4be835ea5f7737d4459bd7cccd12287a621c229",
+        "maskedDigest": "sha256:202a138651d989f855cc336d30a0d8d0cb35fe2be7f3815883048786e781e93a"
       }
     },
     {
@@ -281,16 +337,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:5414bf0e1262b274093c3bd2eaa53ec52f8c2eb9227a32494b66c0a817283c85",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 1019,
+        "maskedCount": 1002,
+        "introducedDigest": "sha256:a2bb3efa204a965a7ec692a7d2cb5aa3ab86529625b46c5d8530291e25b2276a",
+        "maskedDigest": "sha256:0c390f06cc7d4ef87f5c966b118a7f39fb237f81b394751ec2769142d774040e"
       },
       "dataCellConditioning": {
-        "introducedCount": 132,
-        "maskedCount": 182,
-        "introducedDigest": "sha256:5c97fe20d3f7cabdfcbe9cd108292cd07a801057d5036c502ee09b0eb6de4c54",
-        "maskedDigest": "sha256:8ad786880d2a6fed266d37500ecccb41b3a362677d0b883f3c64fed06797ad90"
+        "introducedCount": 1553,
+        "maskedCount": 2674,
+        "introducedDigest": "sha256:847ce64513c7cc0d9dc7ac669b28c2d1d1d3ae93354c5082e095e63462a01596",
+        "maskedDigest": "sha256:6e57832e54ebce362dc3fcda1f48f4c38e817bfd151b6240b142fcb43cb3e071"
       }
     },
     {
@@ -359,16 +415,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:5414bf0e1262b274093c3bd2eaa53ec52f8c2eb9227a32494b66c0a817283c85",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 1019,
+        "maskedCount": 1002,
+        "introducedDigest": "sha256:a2bb3efa204a965a7ec692a7d2cb5aa3ab86529625b46c5d8530291e25b2276a",
+        "maskedDigest": "sha256:0c390f06cc7d4ef87f5c966b118a7f39fb237f81b394751ec2769142d774040e"
       },
       "dataCellConditioning": {
-        "introducedCount": 132,
-        "maskedCount": 182,
-        "introducedDigest": "sha256:5c97fe20d3f7cabdfcbe9cd108292cd07a801057d5036c502ee09b0eb6de4c54",
-        "maskedDigest": "sha256:8ad786880d2a6fed266d37500ecccb41b3a362677d0b883f3c64fed06797ad90"
+        "introducedCount": 1553,
+        "maskedCount": 2674,
+        "introducedDigest": "sha256:847ce64513c7cc0d9dc7ac669b28c2d1d1d3ae93354c5082e095e63462a01596",
+        "maskedDigest": "sha256:6e57832e54ebce362dc3fcda1f48f4c38e817bfd151b6240b142fcb43cb3e071"
       }
     },
     {
@@ -437,16 +493,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:5414bf0e1262b274093c3bd2eaa53ec52f8c2eb9227a32494b66c0a817283c85",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 1011,
+        "maskedCount": 994,
+        "introducedDigest": "sha256:e15dcb22991ab1aa4a1e370f5807063a388d4cc4ce0645580a923ab7003d2c92",
+        "maskedDigest": "sha256:243a1e696681d713c6e84fac03e1362535773f10f19aa49f1d89cdca6646568f"
       },
       "dataCellConditioning": {
-        "introducedCount": 132,
-        "maskedCount": 186,
-        "introducedDigest": "sha256:5c97fe20d3f7cabdfcbe9cd108292cd07a801057d5036c502ee09b0eb6de4c54",
-        "maskedDigest": "sha256:ff9749c64c5ff94128d53b9698280a2b84a23b26f0933953535a038029279c85"
+        "introducedCount": 1569,
+        "maskedCount": 2743,
+        "introducedDigest": "sha256:7d2ddeba9e80139e77fe622419073d4f7c5a6763fe52ef78d15e30acb5272a71",
+        "maskedDigest": "sha256:4dfa3da2e5c74171bb15379e12c8d1dd36fecd6c6de5a1749422ccdf37041f4c"
       }
     },
     {
@@ -513,16 +569,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:795ad434b353139cb06b6c42f67e55892324ae21c94e34422bcafa6dd5f5b702",
-        "maskedDigest": "sha256:cfe581530a2dbba3ff23000ef48ec3ffe0c10822604e1296aa3dd8143590c75e"
+        "introducedCount": 1018,
+        "maskedCount": 988,
+        "introducedDigest": "sha256:23f11d54360b323ba58226acec3088f9a47d27b05a6854e3fd90dd52f9d9857e",
+        "maskedDigest": "sha256:6791fa0e3e22fb14318296a6e244d03fbb72917e963329d1b489b9997d199110"
       },
       "dataCellConditioning": {
-        "introducedCount": 26,
-        "maskedCount": 388,
-        "introducedDigest": "sha256:291cf026961d65895dc0a86987a4a3594e82155329b8cc8bcecfdda0be057479",
-        "maskedDigest": "sha256:db2e1424ec7d709c884f9525bea4c7657a49d2b418b60820b2a6785f36a53bf0"
+        "introducedCount": 1777,
+        "maskedCount": 3214,
+        "introducedDigest": "sha256:344af105fc06cad2d164567bb0e1147233a147146ece47c55626e2dae5abc930",
+        "maskedDigest": "sha256:79ea85bbfc5192233fe9bae99e665f76342b5aac47f43c0fdde8a1655711b645"
       }
     },
     {
@@ -589,16 +645,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 12,
-        "maskedCount": 2,
-        "introducedDigest": "sha256:aff5e2dd06b01e96d0401d393550e4e8c300f25f9defda604634ca4dfff0539c",
-        "maskedDigest": "sha256:e7377a0d9b6812b4b401e48f04b8b214bcff0650a00a4a854ff59b6bc876fa94"
+        "introducedCount": 1060,
+        "maskedCount": 1066,
+        "introducedDigest": "sha256:22114e679248d7e5a0c51e6062efa827fba42903228ccc65e8da0a25061c3a24",
+        "maskedDigest": "sha256:44dbed6ac12ae3cbdee77a2512d8a3496e832792e789356863d314c5fd0b536d"
       },
       "dataCellConditioning": {
-        "introducedCount": 34,
-        "maskedCount": 386,
-        "introducedDigest": "sha256:c49c503ac0555d2cbd61c4e9712834711d3f7132615ec45792356d966792df7f",
-        "maskedDigest": "sha256:d33c04d041a108416dcec5b48e5317bc48163425df45b53dc930f72bb5e8125d"
+        "introducedCount": 1744,
+        "maskedCount": 2935,
+        "introducedDigest": "sha256:e26f3f0e99cc0cdc736e8ecd1ca59e9f9de472690f9896d4308a0bb112193a10",
+        "maskedDigest": "sha256:c86df3afcf62bae665833cc27a3b058e1403f2fa9cb171cd66097d251735bf42"
       }
     },
     {
@@ -665,16 +721,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:795ad434b353139cb06b6c42f67e55892324ae21c94e34422bcafa6dd5f5b702",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 852,
+        "maskedCount": 858,
+        "introducedDigest": "sha256:b6af03a2dda2b0385731e8e4382adc55bb7c2cdf6033c9733a40ac0845c3cf88",
+        "maskedDigest": "sha256:60ef6c1aa9bbc020e290275ed2d43a87633e21a19f6e7405703585dec12d47c5"
       },
       "dataCellConditioning": {
-        "introducedCount": 26,
-        "maskedCount": 388,
-        "introducedDigest": "sha256:291cf026961d65895dc0a86987a4a3594e82155329b8cc8bcecfdda0be057479",
-        "maskedDigest": "sha256:db2e1424ec7d709c884f9525bea4c7657a49d2b418b60820b2a6785f36a53bf0"
+        "introducedCount": 1620,
+        "maskedCount": 2988,
+        "introducedDigest": "sha256:8dd2cbf63b33d7d4b61f59fdbd71b9d27926affb23af4c3c314981788b811340",
+        "maskedDigest": "sha256:973e81c1b05ae2e1ed93d0cc9b56652c7a2d874cc2258e6dac42c37581402220"
       }
     },
     {
@@ -741,16 +797,89 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 2,
-        "maskedCount": 2,
-        "introducedDigest": "sha256:dae559ee1f7746ceca83f2070b17e2bb5c821f766ee36a749ef47a65116f56fc",
-        "maskedDigest": "sha256:e7377a0d9b6812b4b401e48f04b8b214bcff0650a00a4a854ff59b6bc876fa94"
+        "introducedCount": 647,
+        "maskedCount": 632,
+        "introducedDigest": "sha256:0a44ee5fb3e344bab7660f4b8288848ecb565e2522f81509d355a850d2ba8558",
+        "maskedDigest": "sha256:e7acd738861b49936393d76f121c2b418c0ab3bcb0cfc799848bb2a4885be437"
       },
       "dataCellConditioning": {
-        "introducedCount": 66,
-        "maskedCount": 430,
-        "introducedDigest": "sha256:35bc38768890f5687acbee60013f5816b6e1e3d83969d7e2393e8d47552de4e5",
-        "maskedDigest": "sha256:2fee3c45e64ec17c3c6c73ff42d97655ab2a8318ac9b4d85948106172f9fd000"
+        "introducedCount": 1306,
+        "maskedCount": 3692,
+        "introducedDigest": "sha256:77eef2e42d6baa0df4728cb19366f828c1fdccec100a7b5f3d68ff46a71bfa2d",
+        "maskedDigest": "sha256:32afd54a7f3bae2ef748fbbfa5100aaf9394bc466d28b9fcf7cd8785e6756b44"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×microUseClassificationPolicy=okoshilt5s",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "microUseClassificationPolicy",
+      "alternate": {
+        "label": "okoshilt5s",
+        "value": "okoshi_lt_5s"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 2,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:6808125606c1cb57be1d2c422e1fd8dead06c0a62d3df5e1725f604d4f038996",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 132,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:814c4b68de1de15afd3b4028f110ef68b4515fd573cc7f4af9478807b66c6072",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
     {
@@ -817,16 +946,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:85d453668ccbce5081aac26f5476c1aa5501aeb418ef43ae3b9184a680624fb7",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 1426,
+        "maskedCount": 1396,
+        "introducedDigest": "sha256:d01433872e15cb8d442b804092bd83b38eafb3d86cfcd553648bb50d156d4622",
+        "maskedDigest": "sha256:f1a717ef4b6d31099aff6e328f9f848f9ef6e52f920f7ac222d48e700bb8694d"
       },
       "dataCellConditioning": {
-        "introducedCount": 112,
-        "maskedCount": 162,
-        "introducedDigest": "sha256:d19b14cb4bf22e7e5a0423865f9ac97456880038286c23e9b494f3c8460d292d",
-        "maskedDigest": "sha256:ef9384e67da8768e78cb76e80dd4093247fb5c4d171cbc3cf6f34d2f8339bdee"
+        "introducedCount": 1800,
+        "maskedCount": 2053,
+        "introducedDigest": "sha256:ff7e1a553e0b334e807d0d18fbb8085d813c804f0b3715158bc0d08c13959610",
+        "maskedDigest": "sha256:4c813267272ade134efd761968cb1db3bc817651869e258077626393df55aeca"
       }
     },
     {
@@ -893,26 +1022,26 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:795ad434b353139cb06b6c42f67e55892324ae21c94e34422bcafa6dd5f5b702",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 834,
+        "maskedCount": 840,
+        "introducedDigest": "sha256:1a42a94032a9cf1038db19fa7c841fb806ee00f6e12fb2887cce3b5fad74c9c0",
+        "maskedDigest": "sha256:cdaa4120662c36e10a9749920483e6ae84a4ab3729d425e8815e37b8034ae3dd"
       },
       "dataCellConditioning": {
-        "introducedCount": 26,
-        "maskedCount": 394,
-        "introducedDigest": "sha256:291cf026961d65895dc0a86987a4a3594e82155329b8cc8bcecfdda0be057479",
-        "maskedDigest": "sha256:ff751f6176fd0d26fd104502cfa46051c66b1231dcc769e984b5e3d99853aaa0"
+        "introducedCount": 1700,
+        "maskedCount": 3023,
+        "introducedDigest": "sha256:074c542a456543456ccbd6b8d3817f6ba86c5ba20b0de876ebcf2cf08ac39575",
+        "maskedDigest": "sha256:ba5f16e4ae76b8ade630e512b491ccdb3aa823d59a6f7ef50ec9ecb30722fb05"
       }
     },
     {
-      "caseId": "survey_attribution_file:support:survey-target-to-other×correctDuplicateEventTimestamps=false",
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationPolicy=postreconstrictmax",
       "roleId": "survey_attribution_file",
       "interventionId": "support:survey-target-to-other",
-      "optionKey": "correctDuplicateEventTimestamps",
+      "optionKey": "maximumDurationPolicy",
       "alternate": {
-        "label": "false",
-        "value": false
+        "label": "postreconstrictmax",
+        "value": "post_reconstruction_strict_max_v1"
       },
       "configAfterDataActualSteps": [
         "aggregate_attribution_minutes",
@@ -923,35 +1052,21 @@
         "assemble_result_manifest",
         "assess_screen_evidence_capability",
         "assign_usage_session_ids",
-        "build_activity_witness_indexes",
-        "build_app_event_index",
         "build_participant_day_coverage",
         "classify_episode_durations",
         "classify_person_attribution",
-        "classify_screen_sessions",
         "collapse_app_genre",
         "compute_attribution_completeness",
-        "construct_screen_intervals",
         "derive_broad_category",
         "derive_credited_intervals",
         "derive_engagement_basis",
-        "derive_time_gap_evidence",
-        "disambiguate_duplicate_timestamps",
         "divide_sessions_at_day_boundary",
         "identify_credit_eligible_sessions",
-        "index_keyguard_events",
-        "index_raw_dates",
-        "infer_screen_session_skeletons",
         "join_app_codebook",
-        "mark_app_policy_matches",
-        "mask_excluded_app_events",
-        "match_app_episodes",
-        "materialize_candidate_episodes",
         "materialize_credited_rows",
         "order_app_episodes",
         "remove_selected_interaction_types",
         "remove_zero_duration_rows",
-        "resolve_excluded_packages",
         "resolve_participant_windows",
         "resolve_sharing_status",
         "segment_concurrent_usage",
@@ -972,31 +1087,608 @@
       ],
       "dataAfterConfigDeactivatedSteps": [],
       "configConditioning": {
-        "introduced": [
-          "day_coverage.payloadDigest"
-        ],
+        "introduced": [],
         "masked": []
       },
       "dataConditioning": {
-        "introduced": [
-          "day_coverage.payloadDigest",
-          "day_coverage.rowMembershipDigest",
-          "day_coverage.rowOrderDigest",
-          "day_coverage.temporalStateDigest"
-        ],
+        "introduced": [],
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 824,
-        "maskedCount": 1661,
-        "introducedDigest": "sha256:d90ac1405756dbc9bcac84ca2d4a2b15e08215774e5180fcf2cdd4e77cd2b10c",
-        "maskedDigest": "sha256:d06904275745cb109e33ef582fa03f02fa1e81b0c16629053b3ea0952a2704ae"
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
-        "introducedCount": 4444,
-        "maskedCount": 44,
-        "introducedDigest": "sha256:a891ae7876ade6f25101fcd1759332db73b1609647561df3775a49df6b5cd179",
-        "maskedDigest": "sha256:1c6d334456a5647be0b17dd5236396444e05035d2d6f49753cad7be40a47b629"
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationDisposition=flagretain",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationDisposition",
+      "alternate": {
+        "label": "flagretain",
+        "value": "flag_and_retain"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationDisposition=retainexclude",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationDisposition",
+      "alternate": {
+        "label": "retainexclude",
+        "value": "retain_but_exclude"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationDisposition=truncate",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationDisposition",
+      "alternate": {
+        "label": "truncate",
+        "value": "truncate_to_threshold"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationDisposition=droprow",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationDisposition",
+      "alternate": {
+        "label": "droprow",
+        "value": "drop_row"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationThresholdSource=fixedparameter",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationThresholdSource",
+      "alternate": {
+        "label": "fixedparameter",
+        "value": "fixed_parameter"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationThresholdNs=ns1",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationThresholdNs",
+      "alternate": {
+        "label": "ns1",
+        "value": "1"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationThresholdNs=ns1h",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationThresholdNs",
+      "alternate": {
+        "label": "ns1h",
+        "value": "3600000000000"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 241,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:37d8c59da842cfed4526b697ce16c09bd78d252221d57133289ef10eff8c7050",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×maximumDurationThresholdNs=ns12h",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "maximumDurationThresholdNs",
+      "alternate": {
+        "label": "ns12h",
+        "value": "43200000000000"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_app_inclusion_policy",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_episode_durations",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "order_app_episodes",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "segment_concurrent_usage",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 5,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:9c3962b7418941642973cd1243bcb30f4577fb448ece37ee386d002544c97b07",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 227,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:c3dc3874372a3561a3a1f7345a6c6a790ef474083cd3cae7154b27e7ec362ed0",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
     {
@@ -1081,16 +1773,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 2,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:9b51c8c5129ebaac5586bbd8234b7c9fc311db331e4860afc184b7deb5840e4d"
+        "introducedCount": 1245,
+        "maskedCount": 1277,
+        "introducedDigest": "sha256:425849b4334f2d0dcd4c6d83293657d8f6541691842c7c8421b42905b2e97c5d",
+        "maskedDigest": "sha256:4a96da3b9a1fce87d02065410200bc2bbd823748d502a7c649aff5c041f0012d"
       },
       "dataCellConditioning": {
-        "introducedCount": 121,
-        "maskedCount": 121,
-        "introducedDigest": "sha256:9d4d36316a6a78578bef5fa59d230e5acc3df6d4d5eed15658951eeac4c61717",
-        "maskedDigest": "sha256:a5a68830dfb5843a3e53e45c66b41a2f40b20c83e22770fbcdfd1ce90ab317ec"
+        "introducedCount": 1237,
+        "maskedCount": 1202,
+        "introducedDigest": "sha256:df55429d01069a4527ec242acf19261c3de5d543142be193f0ec1787b080913b",
+        "maskedDigest": "sha256:fbc92fdd6f88e769ebae6197fce10721dacdfe4f4a5f04d474f4d11369701464"
       }
     },
     {
@@ -1174,16 +1866,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:135888b49fadd52bc4c87d0f3cb748aee87bed1421bfc243bf8664c0f07a12f4",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 837,
+        "maskedCount": 843,
+        "introducedDigest": "sha256:bff153bea55db71ad0b17cf6ad8c20b2ffb3cc78ffc379283a67108b8e961da2",
+        "maskedDigest": "sha256:b5dd8b0e8dcb6bdd3edf2aa1084d0286451f96066ce846d24b6e5eccc8f8c8fa"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 362,
-        "introducedDigest": "sha256:9eb8f43ab5aaa11de379f855fbe872c8d951814f277953d4ab742b06a1fae3a9",
-        "maskedDigest": "sha256:83451cfe03b8d70f9fd9c671598dc9335fb8cf62260851ace5e9af9533ecbc40"
+        "introducedCount": 1250,
+        "maskedCount": 3517,
+        "introducedDigest": "sha256:7b35b09d995e2c18bec7a8b0c442c0fb0ea2149610e972a3387afebd6a08676b",
+        "maskedDigest": "sha256:a7de396b308638f702343ee1683aab77557dea8cb968632aeb5fb6c1f2505d44"
       }
     },
     {
@@ -1267,16 +1959,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:135888b49fadd52bc4c87d0f3cb748aee87bed1421bfc243bf8664c0f07a12f4",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 837,
+        "maskedCount": 843,
+        "introducedDigest": "sha256:bff153bea55db71ad0b17cf6ad8c20b2ffb3cc78ffc379283a67108b8e961da2",
+        "maskedDigest": "sha256:b5dd8b0e8dcb6bdd3edf2aa1084d0286451f96066ce846d24b6e5eccc8f8c8fa"
       },
       "dataCellConditioning": {
-        "introducedCount": 50,
-        "maskedCount": 362,
-        "introducedDigest": "sha256:9eb8f43ab5aaa11de379f855fbe872c8d951814f277953d4ab742b06a1fae3a9",
-        "maskedDigest": "sha256:83451cfe03b8d70f9fd9c671598dc9335fb8cf62260851ace5e9af9533ecbc40"
+        "introducedCount": 1250,
+        "maskedCount": 3517,
+        "introducedDigest": "sha256:7b35b09d995e2c18bec7a8b0c442c0fb0ea2149610e972a3387afebd6a08676b",
+        "maskedDigest": "sha256:a7de396b308638f702343ee1683aab77557dea8cb968632aeb5fb6c1f2505d44"
       }
     },
     {
@@ -1346,16 +2038,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 24,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:7af83e977c473be608c7063f4c7cc67455330c9027a47f745e80b092d82c691b",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1338,
+        "maskedCount": 1344,
+        "introducedDigest": "sha256:bd181fc39f0e3d7db5713fda32548a84d4168d5cef4690e5e12d996c5ef5fc8c",
+        "maskedDigest": "sha256:ce89ce6d6b96c4fb1d03857d732f17f54a86de30121a6f81e272de0977f9618a"
       },
       "dataCellConditioning": {
-        "introducedCount": 240,
-        "maskedCount": 154,
-        "introducedDigest": "sha256:4b25004966bae4fd4776379b1b8d013feef8acf95330351bbc55879f10ea3877",
-        "maskedDigest": "sha256:e01c500a08d1d3aed666ddccbd2e5fffa2535e27f0781fad261f26a047c09840"
+        "introducedCount": 2341,
+        "maskedCount": 1921,
+        "introducedDigest": "sha256:8ca85b2419e4d6ea8810d60f16d092789f925e3273f97840ee2c68a2569acf72",
+        "maskedDigest": "sha256:a6c38cc637903c2f150437fbbc0c47f0d7cfbf2bf733b6d57f14000dc6c50c21"
       }
     },
     {
@@ -1425,16 +2117,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 24,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:7af83e977c473be608c7063f4c7cc67455330c9027a47f745e80b092d82c691b",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1338,
+        "maskedCount": 1344,
+        "introducedDigest": "sha256:bd181fc39f0e3d7db5713fda32548a84d4168d5cef4690e5e12d996c5ef5fc8c",
+        "maskedDigest": "sha256:ce89ce6d6b96c4fb1d03857d732f17f54a86de30121a6f81e272de0977f9618a"
       },
       "dataCellConditioning": {
-        "introducedCount": 240,
-        "maskedCount": 154,
-        "introducedDigest": "sha256:4b25004966bae4fd4776379b1b8d013feef8acf95330351bbc55879f10ea3877",
-        "maskedDigest": "sha256:e01c500a08d1d3aed666ddccbd2e5fffa2535e27f0781fad261f26a047c09840"
+        "introducedCount": 2341,
+        "maskedCount": 1921,
+        "introducedDigest": "sha256:8ca85b2419e4d6ea8810d60f16d092789f925e3273f97840ee2c68a2569acf72",
+        "maskedDigest": "sha256:a6c38cc637903c2f150437fbbc0c47f0d7cfbf2bf733b6d57f14000dc6c50c21"
       }
     },
     {
@@ -1501,16 +2193,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:b1eb9e9cf4a14057a9e79613560eb0a4521a78867fb1829d1318c5fd8988c73a",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 1118,
+        "maskedCount": 1124,
+        "introducedDigest": "sha256:4c71acc7b264bc87904f388aaba108b4d87277e33bc259359a278fd5ea163112",
+        "maskedDigest": "sha256:63d0631bb3ef969a44b3eaaf68a7d987b5fcabfd7e93f6cdc33f4d9dac8e2d98"
       },
       "dataCellConditioning": {
-        "introducedCount": 102,
-        "maskedCount": 224,
-        "introducedDigest": "sha256:1c5bd8b61ca9e82e3b50b3d347e1ad9257e55a5727e0541162042e4e23f75ec4",
-        "maskedDigest": "sha256:8dd280416cbd2243dabb8d1af7e4875b329671c225e9aaa809fafea3ecb946b0"
+        "introducedCount": 1569,
+        "maskedCount": 1898,
+        "introducedDigest": "sha256:e2942d1133f1d7bbfc0d4632908b253c12dbec31cbb1f761a1fe75a635035efe",
+        "maskedDigest": "sha256:f1331d0213c6a128abb7f56889f68d39d86967e1635da36915cfccc357c87fae"
       }
     },
     {
@@ -1580,16 +2272,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 24,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e6505c5145d90a949f97df85fe79d38776bde5e29ce5c3dbc4a3243fb8ccd2b5",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1323,
+        "maskedCount": 1329,
+        "introducedDigest": "sha256:1d78d8d4ae8115d68c12a558b2982cd53e4c3175ed6c03c9802b79f02c333939",
+        "maskedDigest": "sha256:5a5fdffdd031beb24b7a03173dd96a936c623ad732759f30bd37537d25e9da68"
       },
       "dataCellConditioning": {
-        "introducedCount": 226,
-        "maskedCount": 150,
-        "introducedDigest": "sha256:932821d29b37b677b051e45ad1db86bcffe3a40da39d4e92d4d75ff19d1548b1",
-        "maskedDigest": "sha256:123da147116ab007bf7ea2152ec9152c9d35e1fdcbdc2aa3fc2911865d4513a4"
+        "introducedCount": 2228,
+        "maskedCount": 1849,
+        "introducedDigest": "sha256:ca75fa435ce6d4e7820fa7ea92a9828004e09df0352f3eb064cb015b4db9d013",
+        "maskedDigest": "sha256:9b1fce483f9a79a2764e3b1946f1a1418be79e019fa8642c3f59fdf23cf657a2"
       }
     },
     {
@@ -1657,16 +2349,175 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 8,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:795ad434b353139cb06b6c42f67e55892324ae21c94e34422bcafa6dd5f5b702",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 845,
+        "maskedCount": 851,
+        "introducedDigest": "sha256:99f42c8031db833d3d36299bef17878bb2a7f757624a9073d6f01f5ae9eac9cb",
+        "maskedDigest": "sha256:b87ceb7923cb95101aea3f57eff0b3e6690002edae164a60b316577644013dea"
       },
       "dataCellConditioning": {
-        "introducedCount": 26,
-        "maskedCount": 388,
-        "introducedDigest": "sha256:291cf026961d65895dc0a86987a4a3594e82155329b8cc8bcecfdda0be057479",
-        "maskedDigest": "sha256:db2e1424ec7d709c884f9525bea4c7657a49d2b418b60820b2a6785f36a53bf0"
+        "introducedCount": 1615,
+        "maskedCount": 3048,
+        "introducedDigest": "sha256:94d3dc18ed507153c4ad01c1e73974620263700a4d1f4be1b2e73014b80460ea",
+        "maskedDigest": "sha256:8bdef7ee0f80c141937bc66134fa607d29f3bb762e0ddf3fbc6c4f80ddaaec1b"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×useAppCodebook=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "useAppCodebook",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "collapse_app_genre",
+        "compute_attribution_completeness",
+        "derive_broad_category",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "join_app_codebook",
+        "materialize_credited_rows",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 37,
+        "maskedCount": 1,
+        "introducedDigest": "sha256:2b7088de1f5cca01b0cee0c1a6a4ca94d843748bf7fcd6fbbc1552f62699c59f",
+        "maskedDigest": "sha256:dc1d022f1a5240df47f4d6e09da1173b503bfeeecfab24e7371c987188d078ea"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 1342,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:5b9f52056d1c935b01ff886c41951bbfd4a42e2ed115a1589eb37f5ff002ed95"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×includeCategoryColumn=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "includeCategoryColumn",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e9d45ade26ba09f075134ce520f8fa6f783e2e2cfcc945490da46500d1769c65",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 66,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:02ba2bbb3c71f9cecfb0b287f370d0e11ca8c65384fd2d7d8497cd04f94e3174"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×includeAppUsageEndReason=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "includeAppUsageEndReason",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:8f927a516169495c1a5176cf7e7b4b5d4abede328db36b9dfc0b757f1840a1ab",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 77,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:12b7a408c61ceab19623a66518e160749dcf8b39cbc317eca467e0718345444a"
       }
     },
     {
@@ -1703,14 +2554,14 @@
       },
       "configCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 589,
+        "maskedCount": 631,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:f4552214cb22a40b5fabda9569945d4b5a2ec6a6fd9b37fc00f0103eadfb77e4"
+        "maskedDigest": "sha256:c82fa7e555d79730344d94c57d6cd5eb04ee0c333a4733834a56c4b4b4c13a9b"
       },
       "dataCellConditioning": {
-        "introducedCount": 641,
+        "introducedCount": 650,
         "maskedCount": 0,
-        "introducedDigest": "sha256:d3605e85b05c1be8dbba849bac5c846ade486ee160d3bc2322cd0c4adcc65592",
+        "introducedDigest": "sha256:2a7aeb53360bb17ca06ecad69826aecbd3b7257e5c4ba6a8e2f2e9c7c75e1408",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -1813,28 +2664,270 @@
       ],
       "dataAfterConfigDeactivatedSteps": [],
       "configConditioning": {
-        "introduced": [
-          "day_coverage.payloadDigest"
-        ],
+        "introduced": [],
         "masked": []
       },
       "dataConditioning": {
-        "introduced": [
-          "day_coverage.payloadDigest"
-        ],
+        "introduced": [],
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 1,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:689feb63e4ec1c6119017cf4d1a7cc37c40bcdf19fd56d7b1a0e8dcf85c71d1b",
-        "maskedDigest": "sha256:4feb892638459f5bb31a8a5d9e0e6ca9fce1fa537365023a04c571ab3cdddf74"
+        "introducedCount": 56,
+        "maskedCount": 60,
+        "introducedDigest": "sha256:dbbd0c273bd64a97ad1bac04c8f8fb4b0daa8bc669a9a0cc5eec728f155e831d",
+        "maskedDigest": "sha256:55b3b4b1e860f7628874b4ae173a807ce45ca7425d5ccec39ac10edaa71ef546"
       },
       "dataCellConditioning": {
-        "introducedCount": 1,
+        "introducedCount": 0,
+        "maskedCount": 48,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:38504960d2f651fcfe396e34706a195c82a27e03f5688ac472064353828bcae6"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×minimumDurationComparator=inclusivele",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "minimumDurationComparator",
+      "alternate": {
+        "label": "inclusivele",
+        "value": "inclusive_le"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_episode_durations"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 3,
         "maskedCount": 0,
-        "introducedDigest": "sha256:689feb63e4ec1c6119017cf4d1a7cc37c40bcdf19fd56d7b1a0e8dcf85c71d1b",
+        "introducedDigest": "sha256:2f1a192a7844858ecd811c3654b1461691379a7109b072c682591da1e7aee713",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 223,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:a0f50eb0ce32be542a0d5cc55566b706adef9612be0fd7d228cd48d3594fbb57",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×minimumDurationDisposition=retaincredit",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "minimumDurationDisposition",
+      "alternate": {
+        "label": "retaincredit",
+        "value": "retain_and_credit"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_episode_durations"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 3,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2f1a192a7844858ecd811c3654b1461691379a7109b072c682591da1e7aee713",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 223,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:a0f50eb0ce32be542a0d5cc55566b706adef9612be0fd7d228cd48d3594fbb57",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×minimumDurationDisposition=retainexclude",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "minimumDurationDisposition",
+      "alternate": {
+        "label": "retainexclude",
+        "value": "retain_but_exclude"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_episode_durations"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 3,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2f1a192a7844858ecd811c3654b1461691379a7109b072c682591da1e7aee713",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 223,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:a0f50eb0ce32be542a0d5cc55566b706adef9612be0fd7d228cd48d3594fbb57",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×minimumDurationDisposition=droprow",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "minimumDurationDisposition",
+      "alternate": {
+        "label": "droprow",
+        "value": "drop_row"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_episode_durations"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 3,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2f1a192a7844858ecd811c3654b1461691379a7109b072c682591da1e7aee713",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 223,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:a0f50eb0ce32be542a0d5cc55566b706adef9612be0fd7d228cd48d3594fbb57",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×filterZeroDurationSessions=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "filterZeroDurationSessions",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1419,
+        "maskedCount": 1385,
+        "introducedDigest": "sha256:0da12d19a00ccbd8d8d66b182e77346b016b94ed855719e9eac3fe9a58082360",
+        "maskedDigest": "sha256:2709a8d57319edc2ea5d18abd0cf04ea998a1a5687f2a3f18e6e5f17bb2fa77a"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 1589,
+        "maskedCount": 1367,
+        "introducedDigest": "sha256:38e55502ca1866c72c612f3726d4bf2ec9ee1a6cb9e735bdcc068f35940eb808",
+        "maskedDigest": "sha256:27cf71f058579d999a939b00fa97d6ce802c7de5485ab83c35122cc685efb203"
       }
     },
     {
@@ -1890,16 +2983,558 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 4,
-        "introducedDigest": "sha256:858c311691dc90714c4e3d2a47442e0dce70ee6663a982b81b92793883c1ac56",
-        "maskedDigest": "sha256:ae5fa59c1e28919555b45778a2a89097b8a1f47df7b6e67de295a10df1a08ed1"
+        "introducedCount": 956,
+        "maskedCount": 960,
+        "introducedDigest": "sha256:85d92019f98c14972bd3d45b9aa623b03da7c5d0797b9aad9f1d17922247ca5a",
+        "maskedDigest": "sha256:9ac0b25162f32a9521895062764c9906d5e87f9ae3faee945d9cfc2ab9c7c007"
       },
       "dataCellConditioning": {
-        "introducedCount": 92,
-        "maskedCount": 124,
-        "introducedDigest": "sha256:12cc0f6f56e6f43508d48a1518545465dc79ee805d15f6a5a5d4f58b2a57eb31",
-        "maskedDigest": "sha256:526e51cdecd22f6dcfb6d0e6c0ad2d2b4c3e9dcacce40d846bd440ea84185254"
+        "introducedCount": 1127,
+        "maskedCount": 1165,
+        "introducedDigest": "sha256:990a446a64b33143864ed9f9c3639b894bb2307d7761501c9d8e5e6b56c0d53e",
+        "maskedDigest": "sha256:77b22e8083901edb307092a0e608feb8033888193096fdf7803cb3311e226f53"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×sessionGroupingPolicy=zerrer60s",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "sessionGroupingPolicy",
+      "alternate": {
+        "label": "zerrer60s",
+        "value": "zerrer_60s"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2e4610d93d5b8c7a86c7c7a2ccf3217fc5846f36ab98600393f7a3721fd73a8c",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 63,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:371de8a6b63a0a46bb02ef4ca9ed099ef7fc899448db6ad72e338d8c850e3a69",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×sessionGroupingPolicy=smartphonewellbeinglt5s",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "sessionGroupingPolicy",
+      "alternate": {
+        "label": "smartphonewellbeinglt5s",
+        "value": "smartphone_wellbeing_strict_lt_5s"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2e4610d93d5b8c7a86c7c7a2ccf3217fc5846f36ab98600393f7a3721fd73a8c",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 64,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:1cdb0fa878d3aa24aaeb66ed81b2118443bc7b0428f8f311b3b79c0f021d3412",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×sessionGroupingPolicy=ross15s",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "sessionGroupingPolicy",
+      "alternate": {
+        "label": "ross15s",
+        "value": "ross_15s"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2e4610d93d5b8c7a86c7c7a2ccf3217fc5846f36ab98600393f7a3721fd73a8c",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 126,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:118a2c9b90590e911577aca7cc9e95a4ab65084a217c860195f3401804a2af6b",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×sessionGroupingPolicy=pengzhumedian",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "sessionGroupingPolicy",
+      "alternate": {
+        "label": "pengzhumedian",
+        "value": "peng_zhu_2020_participant_median"
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:2e4610d93d5b8c7a86c7c7a2ccf3217fc5846f36ab98600393f7a3721fd73a8c",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 168,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:7f38c52aeea022a8790cf3ce85e93dc493ac13a61da3081f19f8d292ceff2628",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×customAppEngagementDuration=s0",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "customAppEngagementDuration",
+      "alternate": {
+        "label": "s0",
+        "value": 0
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "derive_engagement_basis",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 4,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:88976a962f09ddbff696579bd73b13cf4444d988816a1cfded44176300e38764",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 298,
+        "maskedCount": 122,
+        "introducedDigest": "sha256:cd8328d4ea3e3c49429479795d82d7922bd0ef28996d3bd1a41fbc16196ee7e9",
+        "maskedDigest": "sha256:a21400ffdd9eb306f8d04f8c6ec626182db87b7d5a25f7319528f8894e6095e1"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×longUsageDurationThresholds=empty",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "longUsageDurationThresholds",
+      "alternate": {
+        "label": "empty",
+        "value": []
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 15,
+        "maskedCount": 15,
+        "introducedDigest": "sha256:ac46372269747573aea1fb486dcbaa407e9deccb1b3a290120abafeebbc6d2ca",
+        "maskedDigest": "sha256:2cdc3b2de7c2d2b49f5b083110fb4259bd927ae5f391b6bfc2e100bb1ed6fc1a"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 28,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:a3f69066a5315ec41209644b48ccc7ac1805014285ca69571d3382328f76a4e9"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×longDataTimeGapThresholds=empty",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "longDataTimeGapThresholds",
+      "alternate": {
+        "label": "empty",
+        "value": []
+      },
+      "configAfterDataActualSteps": [
+        "aggregate_attribution_minutes",
+        "apply_episode_flags",
+        "apply_participant_windows",
+        "assemble_credit_outputs",
+        "assemble_result_manifest",
+        "assess_screen_evidence_capability",
+        "assign_usage_session_ids",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "derive_credited_intervals",
+        "divide_sessions_at_day_boundary",
+        "identify_credit_eligible_sessions",
+        "materialize_credited_rows",
+        "remove_selected_interaction_types",
+        "remove_zero_duration_rows",
+        "resolve_participant_windows",
+        "resolve_sharing_status",
+        "summarize_daily_apps",
+        "suppress_excluded_timing",
+        "synthesize_placeholder_rows"
+      ],
+      "configAfterDataDeactivatedSteps": [],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 2,
+        "maskedCount": 2,
+        "introducedDigest": "sha256:718046c4b89c80083028c79b79aba8ab5725c5dbf061998ac534a41f48f039c7",
+        "maskedDigest": "sha256:d58a37d434997a05787c8df17469a40647742bc64eb848e5fa173d7cf43fe66d"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 2,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:cdc4620030f8f2ce425a461e59b0f6e6dd014f136af2dbb8ee51725a8be88baf"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×screenSessionConstructionStrategy=zhuscreen",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "screenSessionConstructionStrategy",
+      "alternate": {
+        "label": "zhuscreen",
+        "value": "zhu_2018_unlock_lock_v1"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_screen_sessions",
+        "construct_screen_intervals",
+        "resolve_participant_windows"
+      ],
+      "configAfterDataDeactivatedSteps": [
+        "index_keyguard_events",
+        "infer_screen_session_skeletons"
+      ],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:bbff96e3842fcf55c52bdddab93bccc08e65ab38b9da197635144edd6ef8a175",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:bbff96e3842fcf55c52bdddab93bccc08e65ab38b9da197635144edd6ef8a175",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×screenSessionConstructionStrategy=unlocklock",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "screenSessionConstructionStrategy",
+      "alternate": {
+        "label": "unlocklock",
+        "value": "unlock_to_lock_v1"
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest",
+        "classify_screen_sessions",
+        "construct_screen_intervals",
+        "resolve_participant_windows"
+      ],
+      "configAfterDataDeactivatedSteps": [
+        "index_keyguard_events",
+        "infer_screen_session_skeletons"
+      ],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "build_participant_day_coverage",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "configCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 1,
+        "maskedCount": 0,
+        "introducedDigest": "sha256:bbff96e3842fcf55c52bdddab93bccc08e65ab38b9da197635144edd6ef8a175",
+        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
     {
@@ -1961,20 +3596,24 @@
         "masked": [
           "attribute_person.classificationDigest",
           "day_coverage.classificationDigest",
+          "day_coverage.payloadDigest",
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest",
           "outputs.payloadDigest"
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 0,
+        "introducedCount": 82,
         "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "introducedDigest": "sha256:6742b48b9481574c7f8bd75aa7cb4cf62868f59c4f7a71d062c9c81c6dd21260",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 606,
+        "maskedCount": 5007,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:f309576656efe1115a4b69c22541c2ab004bb8372c1ec33a85ba4c606dd0becd"
+        "maskedDigest": "sha256:0953b8468545dc2f537b5b072e602039828f1563b46733f470de340547b07459"
       }
     },
     {
@@ -2039,16 +3678,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 10,
-        "maskedCount": 6,
-        "introducedDigest": "sha256:f4c36c52cbaa345a74a13c231b6f6a59a1d01fac4cfc32c281afd90c98a33d55",
-        "maskedDigest": "sha256:30d0607a2dfd594db103fae49651c40a868fbfde50560d90727ae96571c38a1d"
+        "introducedCount": 671,
+        "maskedCount": 665,
+        "introducedDigest": "sha256:9dc2e6cdda52b346d2ffc27550d9b08da27bf12cf5c83be27073badfd0fdef82",
+        "maskedDigest": "sha256:60a2b51a93d887b1d3916baca95725f66303bb29f3c30620d750e5ba01be68c2"
       },
       "dataCellConditioning": {
-        "introducedCount": 74,
-        "maskedCount": 380,
-        "introducedDigest": "sha256:89dbd545722fd2ecd42267bb9bc0e275e2525428e57031e17deec661ed662d7f",
-        "maskedDigest": "sha256:e9d2fe84cdce0ecf53d29b9cb9051e42a2ad0522acb8b0812a6d0b1c7190425f"
+        "introducedCount": 1417,
+        "maskedCount": 3687,
+        "introducedDigest": "sha256:14980ee4c9a81bfdfbe97e74f3206cb51c3d659472739e94705b034405f33832",
+        "maskedDigest": "sha256:a4bef8163ee85e75322c5e26aacd44eba7aa287e88cf19d5d3321ed32110e7e8"
       }
     },
     {
@@ -2117,16 +3756,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 12,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:567a0db864d09fdcbb4fd0fc25ba7c47d1898f095d9aa755f68dfae430b06973",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1347,
+        "maskedCount": 1353,
+        "introducedDigest": "sha256:4ef07cd6cdff7aaccd2941fa5137da712118df23edfbae40efceba4a74aa899b",
+        "maskedDigest": "sha256:a5bc8b8e0fa3be3579f8edcc88528753d95ce028c17733c97af4299ecbf2d88b"
       },
       "dataCellConditioning": {
-        "introducedCount": 104,
-        "maskedCount": 272,
-        "introducedDigest": "sha256:d90cb208728a4ebefd95216772a383b2fc69704166d3a69b75d7fe7a1fb373f2",
-        "maskedDigest": "sha256:d36edc84fb511d17412b0aa8d92274b51ed90853594dc40e59205f4259ef54af"
+        "introducedCount": 1754,
+        "maskedCount": 2232,
+        "introducedDigest": "sha256:57728aad30594855d8ec737d2c1f3b24c16ee9ab735c12a7b2bfcb2d552a0ecc",
+        "maskedDigest": "sha256:c290de13e898bbd4b248e09d377894b4fdd95ff88006ed81ee6766b8c6497bfd"
       }
     },
     {
@@ -2180,16 +3819,16 @@
         "masked": []
       },
       "configCellConditioning": {
-        "introducedCount": 6,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:7f913ce65a5bd8062fe4a9a891327a5364b24339025a345ee354ed001928ee71",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1373,
+        "maskedCount": 1373,
+        "introducedDigest": "sha256:e82a564207ff8655a5a666a173e552a653773e6b45be1f959ad714c6f13d1aec",
+        "maskedDigest": "sha256:82c75aa256434df31410666d3bde14c8bdf783ae03b25331d82359053e831550"
       },
       "dataCellConditioning": {
-        "introducedCount": 130,
-        "maskedCount": 130,
-        "introducedDigest": "sha256:5eaa7be28ac31a533956dd9f700792cc5d5d509049a06d5ad410e9dca8308246",
-        "maskedDigest": "sha256:eb6e12a7ec37498573e54d51c494c93cb4090da9e4124dcc86a4354c3cbd551b"
+        "introducedCount": 1577,
+        "maskedCount": 1511,
+        "introducedDigest": "sha256:96782301d19de016f12f07d5532258fdfae4416428bceec9d70998055dad660b",
+        "maskedDigest": "sha256:338b6d70e4cbbd8fa0fadc6050c81a9095fbf3a4a0081a39b2b2b9788e154c5b"
       }
     },
     {
@@ -2272,24 +3911,31 @@
       ],
       "dataAfterConfigDeactivatedSteps": [],
       "configConditioning": {
-        "introduced": [],
+        "introduced": [
+          "day_coverage.payloadDigest"
+        ],
         "masked": []
       },
       "dataConditioning": {
         "introduced": [],
-        "masked": []
+        "masked": [
+          "day_coverage.payloadDigest",
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest"
+        ]
       },
       "configCellConditioning": {
-        "introducedCount": 114,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:6112a692b2a7497e62e02b8b6139c5e9f699aeb564ea74364cd455239e4cf213",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1966,
+        "maskedCount": 1043,
+        "introducedDigest": "sha256:3af628ed2b69f4da2128a0be23330f04b150a1be3d66d0189c95ebbb56fbe0a4",
+        "maskedDigest": "sha256:7ce139bc8bc6806ca81298d82f3499740dab3d40880a9d27bc8d38ef4004d894"
       },
       "dataCellConditioning": {
-        "introducedCount": 64,
-        "maskedCount": 324,
-        "introducedDigest": "sha256:c7177c8f5e1eb39c607990c53783ba7191387c7eb2ce91e1a1e970feba97e982",
-        "maskedDigest": "sha256:0bed9f89e281a6072a1cd950511679f15466de99b055ee5fd66ca95cd4e34c36"
+        "introducedCount": 14,
+        "maskedCount": 4687,
+        "introducedDigest": "sha256:e5efaeae3d4120692c1798013f62aa7badc95ff54da3dd2b22e0ed4190c4e8c7",
+        "maskedDigest": "sha256:7e41cce36db298ffdad2626effd6bc852e507c2fac98d98355316cde39459f2f"
       }
     },
     {
@@ -2326,19 +3972,23 @@
       },
       "dataConditioning": {
         "introduced": [],
-        "masked": []
+        "masked": [
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest"
+        ]
       },
       "configCellConditioning": {
-        "introducedCount": 0,
-        "maskedCount": 0,
-        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "introducedCount": 1259,
+        "maskedCount": 1072,
+        "introducedDigest": "sha256:7d4dd435e91bbdd5ed8ef0b5c297a9dd51214b39908ce6e7af7af68a8aefb951",
+        "maskedDigest": "sha256:20fba42318c96e34e1742d632a44a5f0e9a6d44a565df6c6c2793cd7b03d07d6"
       },
       "dataCellConditioning": {
-        "introducedCount": 118,
-        "maskedCount": 118,
-        "introducedDigest": "sha256:4ae5044cdddf91059b444abc0984b607acc4255698bc02a9094f85df16646131",
-        "maskedDigest": "sha256:9a14c9a86225cc5b664d178dc6b6174ffc6b15b6421b2d0990ab0e6a2fd9cb43"
+        "introducedCount": 22,
+        "maskedCount": 4442,
+        "introducedDigest": "sha256:66f9a9a82ffebb0e3ab9b02c92f6281d564560b83c72712abf00e17916774cbd",
+        "maskedDigest": "sha256:9284e764bf394d1d270ac608dec795ac4c974832ea5681af8a1a462972235d8a"
       }
     },
     {
@@ -2366,7 +4016,12 @@
       "dataAfterConfigActualSteps": [],
       "dataAfterConfigDeactivatedSteps": [],
       "configConditioning": {
-        "introduced": [],
+        "introduced": [
+          "day_coverage.payloadDigest",
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest"
+        ],
         "masked": []
       },
       "dataConditioning": {
@@ -2374,22 +4029,74 @@
         "masked": [
           "attribute_person.classificationDigest",
           "day_coverage.classificationDigest",
+          "day_coverage.payloadDigest",
+          "day_coverage.rowMembershipDigest",
+          "day_coverage.rowOrderDigest",
+          "day_coverage.temporalStateDigest",
           "outputs.payloadDigest"
         ]
       },
       "configCellConditioning": {
-        "introducedCount": 292,
+        "introducedCount": 4701,
+        "maskedCount": 60,
+        "introducedDigest": "sha256:9f4752bac49ee4fde4925757cb6ef64b25a38f33f3e9b0e855a86b721c808676",
+        "maskedDigest": "sha256:e813913497ea920f03e18dd150dc56e4cf9f578dd11a75ef013671e208a66767"
+      },
+      "dataCellConditioning": {
+        "introducedCount": 0,
+        "maskedCount": 5007,
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "maskedDigest": "sha256:0953b8468545dc2f537b5b072e602039828f1563b46733f470de340547b07459"
+      }
+    },
+    {
+      "caseId": "survey_attribution_file:support:survey-target-to-other×enableDayCoverage=false",
+      "roleId": "survey_attribution_file",
+      "interventionId": "support:survey-target-to-other",
+      "optionKey": "enableDayCoverage",
+      "alternate": {
+        "label": "false",
+        "value": false
+      },
+      "configAfterDataActualSteps": [
+        "assemble_result_manifest"
+      ],
+      "configAfterDataDeactivatedSteps": [
+        "build_participant_day_coverage"
+      ],
+      "dataAfterConfigActualSteps": [
+        "aggregate_attribution_minutes",
+        "assemble_result_manifest",
+        "classify_person_attribution",
+        "compute_attribution_completeness",
+        "divide_sessions_at_day_boundary",
+        "index_survey_responses",
+        "synthesize_placeholder_rows"
+      ],
+      "dataAfterConfigDeactivatedSteps": [],
+      "configConditioning": {
+        "introduced": [],
+        "masked": []
+      },
+      "dataConditioning": {
+        "introduced": [],
+        "masked": [
+          "day_coverage.payloadDigest"
+        ]
+      },
+      "configCellConditioning": {
+        "introducedCount": 0,
         "maskedCount": 0,
-        "introducedDigest": "sha256:39b3c11d046d39b6ce28a6c43f0ec3b284d30cbf382be8a3324b849972c52717",
+        "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "maskedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "dataCellConditioning": {
         "introducedCount": 0,
-        "maskedCount": 606,
+        "maskedCount": 1,
         "introducedDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "maskedDigest": "sha256:f309576656efe1115a4b69c22541c2ab004bb8372c1ec33a85ba4c606dd0becd"
+        "maskedDigest": "sha256:689feb63e4ec1c6119017cf4d1a7cc37c40bcdf19fd56d7b1a0e8dcf85c71d1b"
       }
     }
   ],
-  "caseSetDigest": "sha256:58210192856f34c31db741f2d7e8ccd8175a258ba2d4e23a7705fffd418237b0"
+  "caseSetDigest": "sha256:48058fb8c91d4dc221e25abfd18e5159484f2065e57220a54d6503d1a42a6a37"
 }

@@ -1,16 +1,16 @@
 {
   "protocol_version": "0.1",
-  "root_digest": "sha256:0721e80cf614981ecd556ad54aac350a24140e3f4566e67bb6fd3114f0fbd6cd",
+  "root_digest": "sha256:db5d64f07efc3a92fbd2454ce6195e70ca58f084c31a8c95b4dd2e297ce750c9",
   "artifacts": [
     {
       "artifact_id": "capability-bindings.json",
-      "digest": "sha256:11454a369a279fdd1ba56042dc329fc44b0cc3bbcbe7e2a1f68ea3c6c3655150",
+      "digest": "sha256:99cd5d46a9698869fb0bec899c58f0a39656ce692473f23e664a252a7b0a1155",
       "media_type": "application/json",
       "size": 102059
     },
     {
       "artifact_id": "conformance-report.json",
-      "digest": "sha256:3f7aabad5ce66a5446520538242599f56de1c5b4946d4fed73a053b48734e565",
+      "digest": "sha256:c528effaf644d05be996bab5ed50d405b042aa55b874fd15c75ea4b27c065c0b",
       "media_type": "application/json",
       "size": 630
     },
@@ -28,15 +28,15 @@
     },
     {
       "artifact_id": "resources/chronicle-research-ontology.linkml.yaml",
-      "digest": "sha256:b20c8301e469ad5736effe3f7be35fd1a04990f10d58f1c1b282d09e50334f32",
+      "digest": "sha256:15f2f543522fabae38b08864f111b446ed6fe209fbc61afe5f1faebf20ad20dc",
       "media_type": "application/yaml",
-      "size": 312572
+      "size": 313487
     },
     {
       "artifact_id": "resources/chronicle-research-ontology.merged.shacl.ttl",
-      "digest": "sha256:b7868e9d217690ec78fadb3db3022e65f4ab01bfe91680fa303c6c19bc815166",
+      "digest": "sha256:731166bbacb60c8d23df353a22bd9e80d8954dfce18d9b8572c9124540e3804f",
       "media_type": "text/turtle",
-      "size": 422154
+      "size": 422178
     },
     {
       "artifact_id": "resources/chronicle-views.schema.json",
@@ -46,9 +46,9 @@
     },
     {
       "artifact_id": "resources/chronicle.plan.json",
-      "digest": "sha256:003f8eae723ac97dd56ed82fcda9f6a59c6786c60e0829c5e8e583a77c4f6af4",
+      "digest": "sha256:87185c849a069593f649b917e38dad149a5a65eb351a1797d9edf9fe31feae80",
       "media_type": "application/json",
-      "size": 125222
+      "size": 125462
     },
     {
       "artifact_id": "resources/existing-ontology-sources.json",
@@ -76,16 +76,16 @@
     },
     {
       "artifact_id": "semantic-profile.json",
-      "digest": "sha256:7216863a4dba28d96be4db4a1ba3441e6afbd3ab469201114e1e96268be60739",
+      "digest": "sha256:344543d432b53c23cfe83089505c743549606d59d44994882e857580b4191469",
       "media_type": "application/json",
       "size": 4450
     },
     {
       "artifact_id": "semantic-profile.lock",
-      "digest": "sha256:79e42c3e11cb1f55c7c38839164566930ba2f8fd6904b2ca024a23838e820dce",
+      "digest": "sha256:fababf4288090eb1a2ff5a77f504f4388577648624e301496c2fb92518235f30",
       "media_type": "application/octet-stream",
       "size": 3111
     }
   ],
-  "closure_digest": "sha256:17cbd662eb76f073cc82870c85384a953cef726345b6fc43c1c6d6eb52d53f9c"
+  "closure_digest": "sha256:7c54a8639824ccbffa7230167579e50743b103adb0fffc83692530535e76b6d1"
 }

@@ -23,10 +23,12 @@ meaning of each checkpoint remain Chronicle-owned.
 
 ## Checked scope
 
-The checked catalog contains 34 intervention kinds applied independently to
-all six synthetic corpus profiles (204 source/target cases):
+The checked catalog contains 39 intervention kinds applied independently to
+all six synthetic corpus profiles (234 source/target cases):
 
-- all eleven supplied raw columns;
+- the eleven baseline raw columns
+- five phone identity tests covering repeat receipts, distinct events and
+  uncertain rereads on one or two devices
 - raw row addition, removal, exact duplication, and reordering;
 - one branch-activating substantive mutation for each of the nine support
   roles;
@@ -230,7 +232,7 @@ The ledger also commits to the compressed
 `artifact-output-cell-correspondence.json.gz` sidecar. For every intervention,
 that sidecar maps the named changed raw/support component to every changed cell
 address in the canonical Rust-produced CSV and JSON outputs. The checked
-2026-10-20 replay contains 249,407 changed-cell addresses across the 204 cases. The ledger retains a
+2026-12-22 replay contains 314,514 changed-cell addresses across the 234 cases. The ledger retains a
 per-case address digest and a compact wildcarded column/path scope so it stays
 human-reviewable. Parquet, SPSS, and Arrow remain byte/digest-verified derived
 artifacts; they are not falsely decoded as independent semantic cell surfaces.
@@ -257,7 +259,7 @@ The independent boundary ledger is
 It records 648 Rust/WASM executions, 162 exact warm/cold comparisons, 162
 justified-execution and cache-badge comparisons, 162 typed-component
 comparisons, 162 artifact-to-role qualification correspondence comparisons,
-and 728,650 changed canonical output-cell addresses in the checked
+and 688,119 changed canonical output-cell addresses in the checked
 `raw-boundary-output-cell-correspondence.json.gz` sidecar.
 
 ```sh

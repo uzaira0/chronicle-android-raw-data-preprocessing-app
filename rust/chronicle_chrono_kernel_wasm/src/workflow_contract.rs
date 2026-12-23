@@ -685,7 +685,7 @@ const OPERATION_SPECS: &[OperationSpec] = &[
         "coalesce_duplicate_event_keys",
         "quality.coalesce_duplicate_event_keys",
         "Merge repeated events",
-        "Keep the first copy of each repeated event.",
+        "Merge copies of one Chronicle receipt that record the same event, and rows without a receipt that share an event key, keeping one row with the lineage of all.",
         "standardize_timeline",
         StandardizeRepair,
         Derived,
@@ -707,11 +707,11 @@ const OPERATION_SPECS: &[OperationSpec] = &[
         "disambiguate_duplicate_timestamps",
         "quality.disambiguate_duplicate_timestamps",
         "Order events logged at the same time",
-        "Decide the order of events logged at the same moment, using a fixed rule.",
+        "Order one phone's same-instant events by versioned event precedence, leaving timestamps as captured.",
         "standardize_timeline",
         StandardizeRepair,
         PolicyApplied,
-        [RewritesValues],
+        [Preserves],
         true
     ),
     operation!(
@@ -2501,7 +2501,7 @@ pub const WORKFLOW_QUERIES: &[WorkflowQueryDefinition] = &[
     WorkflowQueryDefinition {
         id: "coalesce_duplicate_event_keys",
         group: "dedup_and_order",
-        inputs: &["standardize_event_clock"],
+        inputs: &["standardize_event_clock", "remove_missing_timestamps"],
     },
     WorkflowQueryDefinition {
         id: "summarize_duplicate_groups",
@@ -2511,7 +2511,7 @@ pub const WORKFLOW_QUERIES: &[WorkflowQueryDefinition] = &[
     WorkflowQueryDefinition {
         id: "disambiguate_duplicate_timestamps",
         group: "dedup_and_order",
-        inputs: &["coalesce_duplicate_event_keys"],
+        inputs: &["coalesce_duplicate_event_keys", "remove_missing_timestamps"],
     },
     WorkflowQueryDefinition {
         id: "derive_time_gap_evidence",
@@ -3527,6 +3527,8 @@ const CLASSIFY_SCREEN_SESSION_READS: &[&str] = &[
     "derived.screen_state_timeline",
     "derived.keyguard_timestamps",
     "derived.b05_screen_intervals",
+    "random_device_id",
+    "timeline_device_id",
 ];
 
 /// Exact data fields and supplied source columns each step consumes.
@@ -3544,12 +3546,18 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "raw_chronicle_csv.event_timestamp",
             "raw_chronicle_csv.timezone",
             "raw_chronicle_csv.literature_source_data_row",
+            "raw_chronicle_csv.client_event_id",
+            "raw_chronicle_csv.random_device_id",
+            "raw_chronicle_csv.uncertain_reread",
+            "raw_chronicle_csv.activity_class",
+            "raw_chronicle_csv.event_type",
         ],
         "remove_missing_timestamps" => &["event_timestamp"],
         "attach_device_models" => &["app_package_name", "participant_id"],
         "canonicalize_source_rows" => &[
             "study_id",
             "participant_id",
+            "random_device_id",
             "username",
             "application_label",
             "interaction_type",
@@ -3567,6 +3575,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             // so the arriving app is seen before the departing one rather than
             // in whatever order the export happened to write them.
             "interaction_type",
+            "study_id",
+            "timeline_device_id",
         ],
         "collect_timezone_observations" => &["timezone"],
         "estimate_dominant_timezone" => &["timezone"],
@@ -3578,19 +3588,43 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "derived.selected_timezone",
         ],
         "coalesce_duplicate_event_keys" => &[
+            "study_id",
             "participant_id",
+            "random_device_id",
             "event_timestamp_ns",
             "interaction_type",
             "app_package_name",
+            "application_label",
+            "username",
+            "client_event_id",
+            "uncertain_reread",
+            "activity_class",
+            "captured",
         ],
-        "summarize_duplicate_groups" => &["event_timestamp_ns", "participant_id"],
-        "disambiguate_duplicate_timestamps" => {
-            &["event_timestamp_ns", "interaction_type", "participant_id"]
-        }
+        "summarize_duplicate_groups" => &[
+            "event_timestamp_ns",
+            "study_id",
+            "participant_id",
+            "timeline_device_id",
+        ],
+        "disambiguate_duplicate_timestamps" => &[
+            "event_timestamp_ns",
+            "interaction_type",
+            "study_id",
+            "participant_id",
+            "random_device_id",
+            "timeline_device_id",
+            "activity_class",
+            "captured",
+            "client_event_id",
+            "uncertain_reread",
+        ],
         "derive_time_gap_evidence" => &[
             "event_timestamp_ns",
             "data_time_gap_hours",
             "participant_id",
+            "study_id",
+            "timeline_device_id",
         ],
         "mark_app_policy_matches" => &[
             "app_package_name",
@@ -3607,7 +3641,7 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "filter_file.app_filter_category",
             "filter_file.filter_bool",
         ],
-        "index_keyguard_events" => &["event_timestamp_ns", "interaction_type", "participant_id"],
+        "index_keyguard_events" => &["event_timestamp_ns", "interaction_type", "participant_id", "study_id", "timeline_device_id"],
         "infer_screen_session_skeletons" => &[
             "event_timestamp_ns",
             "interaction_type",
@@ -3615,6 +3649,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "participant_id",
             "start_timestamp_ns",
             "timezone",
+            "study_id",
+            "timeline_device_id",
         ],
         "construct_screen_intervals" => &[
             "app_package_name",
@@ -3633,6 +3669,10 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "raw_chronicle_csv.app_package_name",
             "raw_chronicle_csv.timezone",
             "raw_chronicle_csv.literature_source_data_row",
+            "raw_chronicle_csv.client_event_id",
+            "raw_chronicle_csv.random_device_id",
+            "raw_chronicle_csv.uncertain_reread",
+            "raw_chronicle_csv.activity_class",
             "input_capability_evidence_file.schema_version",
             "input_capability_evidence_file.raw_input_sha256",
             "input_capability_evidence_file.participant_id",
@@ -3641,6 +3681,10 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "input_capability_evidence_file.evidence_basis",
             "input_capability_evidence_file.evidence_reference",
             "input_capability_evidence_file.evidence_sha256",
+            "raw_chronicle_csv.event_type",
+            "study_id",
+            "timeline_device_id",
+            "random_device_id",
         ],
         "classify_screen_sessions" => CLASSIFY_SCREEN_SESSION_READS,
         "resolve_excluded_packages" => &["app_package_name"],
@@ -3664,6 +3708,10 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "raw_chronicle_csv.app_package_name",
             "raw_chronicle_csv.timezone",
             "raw_chronicle_csv.literature_source_data_row",
+            "raw_chronicle_csv.client_event_id",
+            "raw_chronicle_csv.random_device_id",
+            "raw_chronicle_csv.uncertain_reread",
+            "raw_chronicle_csv.activity_class",
             "input_capability_evidence_file.schema_version",
             "input_capability_evidence_file.raw_input_sha256",
             "input_capability_evidence_file.participant_id",
@@ -3679,10 +3727,14 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "event_timestamp_ns",
             "interaction_type",
             // Every rule pairs a start with a later row; this is what keeps the
-            // later row from belonging to a different participant when one
-            // export carries several of them.
+            // later row from belonging to a different participant, or to the
+            // same participant's other phone, when one export carries several.
+            "study_id",
             "participant_id",
             "screen_interval_id",
+            "raw_chronicle_csv.event_type",
+            "timeline_device_id",
+            "random_device_id",
         ],
         "materialize_candidate_episodes" => &[
             "app_package_name",
@@ -3727,6 +3779,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "filter_file.known_application_labels",
             "filter_file.label_or_note",
             "filter_file.application_label",
+            "study_id",
+            "timeline_device_id",
         ],
         "order_app_episodes" => &["event_timestamp_ns"],
         "segment_concurrent_usage" => &[
@@ -3740,6 +3794,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "derived.junk_packages",
             "background_apps_file.package_name",
             "background_apps_file.app_package_name",
+            "study_id",
+            "timeline_device_id",
         ],
         "join_app_codebook" => CODEBOOK_JOIN_FIELD_READS,
         "derive_broad_category" => &[
@@ -3775,6 +3831,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "any_app_new_engage_custom",
             "any_app_switched_app",
             "any_app_usage_time_gap_hours",
+            "study_id",
+            "timeline_device_id",
         ],
         "apply_episode_flags" => &[
             "any_app_usage_flags",
@@ -3816,6 +3874,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "raw_episode_start_timestamp_ns",
             "raw_episode_stop_timestamp_ns",
             "maximum_duration_trimmed_ns",
+            "study_id",
+            "timeline_device_id",
         ],
         "remove_selected_interaction_types" => &["interaction_type", "data_time_gap_hours"],
         "remove_zero_duration_rows" => &[
@@ -3847,6 +3907,7 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             // Read before the lineage flag is appended — `push_row_flag`
             // rewrites the existing value rather than replacing it.
             "any_app_usage_flags",
+            "timeline_device_id",
         ],
         "identify_credit_eligible_sessions" => &[
             "interaction_type",
@@ -3854,18 +3915,22 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "minimum_duration_aggregate_eligible",
         ],
         "build_activity_witness_indexes" => {
-            &["participant_id", "interaction_type", "event_timestamp_ns"]
+            &["participant_id", "interaction_type", "event_timestamp_ns", "study_id", "timeline_device_id"]
         }
         "assess_screen_evidence_capability" => &[
             "participant_id",
             "derived.credit_partition",
             "derived.liveness_substrate",
+            "study_id",
+            "timeline_device_id",
         ],
         "summarize_daily_apps" => &[
             "participant_id",
             "date",
             "app_package_name",
             "derived.credit_partition",
+            "study_id",
+            "timeline_device_id",
         ],
         "derive_credited_intervals" => &[
             "participant_id",
@@ -3875,6 +3940,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "derived.credit_partition",
             "derived.liveness_substrate",
             "derived.day_app_counts",
+            "study_id",
+            "timeline_device_id",
         ],
         "select_notification_events" => &["participant_id", "interaction_type"],
         // The instant, and the identity the span index is keyed by.
@@ -3883,6 +3950,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "app_package_name",
             "start_timestamp_ns",
             "stop_timestamp_ns",
+            "study_id",
+            "timeline_device_id",
         ],
         "classify_notification_contacts" => &[
             "participant_id",
@@ -3890,6 +3959,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "event_timestamp_ns",
             "any_app_usage_flags",
             "derived.observed_usage_spans",
+            "study_id",
+            "timeline_device_id",
         ],
         "assemble_notification_contact_outputs" => NOTIFICATION_CONTACT_ASSEMBLY_FIELD_READS,
         // The sampler needs only the interval endpoints and the identity the
@@ -3910,6 +3981,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "derived.credit_partition",
             "derived.liveness_substrate",
             "derived.credit_decisions",
+            "study_id",
+            "timeline_device_id",
         ],
         "assemble_credit_outputs" => &[
             "duration_minutes",
@@ -3945,6 +4018,9 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "survey_attribution_file.participant_id",
             "survey_attribution_file.event_timestamp",
             "survey_attribution_file.users",
+            "survey_attribution_file.app_package_name",
+            "survey_attribution_file.survey_date",
+            "survey_attribution_file.timezone",
         ],
         "classify_person_attribution" => &[
             "participant_id",
@@ -3952,6 +4028,8 @@ pub fn query_field_reads(query_id: &str) -> &'static [&'static str] {
             "interaction_type",
             "app_package_name",
             "event_timestamp_ns",
+            "start_timestamp_ns",
+            "stop_timestamp_ns",
             "derived.sharing_status",
             "derived.survey_lookup",
         ],
@@ -4022,6 +4100,11 @@ pub fn query_field_writes(query_id: &str) -> &'static [&'static str] {
             "app_package_name",
             "event_timestamp",
             "timezone",
+            "client_event_id",
+            "random_device_id",
+            "uncertain_reread",
+            "activity_class",
+            "captured",
         ],
         "remove_missing_timestamps" => &["row.membership"],
         "attach_device_models" => &["derived.possible_device_model"],
@@ -4044,7 +4127,7 @@ pub fn query_field_writes(query_id: &str) -> &'static [&'static str] {
         "summarize_row_selection" => &["derived.summarize_row_selection"],
         "coalesce_duplicate_event_keys" => &["row.membership"],
         "summarize_duplicate_groups" => &["derived.duplicate_group_count"],
-        "disambiguate_duplicate_timestamps" => &["row.order", "event_timestamp_ns"],
+        "disambiguate_duplicate_timestamps" => &["row.order"],
         "derive_time_gap_evidence" => &["data_time_gap_hours"],
         "mark_app_policy_matches" => &["interaction_type", "derived.filtered_packages"],
         "index_keyguard_events" => &["derived.keyguard_timestamps"],
@@ -4281,6 +4364,8 @@ pub fn query_field_writes(query_id: &str) -> &'static [&'static str] {
 const CANONICAL_ROW_FIELDS: &[&str] = &[
     "study_id",
     "participant_id",
+    "random_device_id",
+    "timeline_device_id",
     "possible_device_model",
     "username",
     "application_label",
@@ -4410,6 +4495,8 @@ const CLASSIFY_SCREEN_SESSION_WRITES: &[&str] = &[
     "codebook_fields",
     "codebook_genre_fields_cleared",
     "usage_layer",
+    "random_device_id",
+    "timeline_device_id",
 ];
 
 const CODEBOOK_JOIN_FIELD_READS: &[&str] = &[
@@ -4516,6 +4603,12 @@ const ASSEMBLE_RESULT_FIELD_READS: &[&str] = &[
     "study_dates_file.exclusion_label",
     // The codebook output headers come from the injected schema.
     "app_codebook_schema_file.*",
+    "activity_class",
+    "captured",
+    "client_event_id",
+    "random_device_id",
+    "timeline_device_id",
+    "uncertain_reread",
 ];
 
 /// Steps whose produced fields are *not* each determined by every declared
@@ -4539,6 +4632,23 @@ fn query_field_edge_overrides(
             ("app_package_name", &["raw_chronicle_csv.app_package_name"]),
             ("event_timestamp", &["raw_chronicle_csv.event_timestamp"]),
             ("timezone", &["raw_chronicle_csv.timezone"]),
+            ("client_event_id", &["raw_chronicle_csv.client_event_id"]),
+            ("random_device_id", &["raw_chronicle_csv.random_device_id"]),
+            ("uncertain_reread", &["raw_chronicle_csv.uncertain_reread"]),
+            ("activity_class", &["raw_chronicle_csv.activity_class"]),
+            // The captured event's cells exactly as exported (`RawRow::captured`).
+            (
+                "captured",
+                &[
+                    "raw_chronicle_csv.event_type",
+                    "raw_chronicle_csv.timezone",
+                    "raw_chronicle_csv.interaction_type",
+                    "raw_chronicle_csv.app_package_name",
+                    "raw_chronicle_csv.application_label",
+                    "raw_chronicle_csv.username",
+                    "raw_chronicle_csv.activity_class",
+                ],
+            ),
         ],
         // `canonicalize_source_rows` constructs the carrier: most fields are
         // initialized from constants and gain content only downstream. The
@@ -4550,6 +4660,11 @@ fn query_field_edge_overrides(
         "canonicalize_source_rows" => &[
             ("study_id", &["study_id"]),
             ("participant_id", &["participant_id"]),
+            ("random_device_id", &["random_device_id"]),
+            // The row's own device, or its participant's only device in the
+            // study when it has none: every row of the study and participant
+            // decides it.
+            ("timeline_device_id", &["study_id", "participant_id", "random_device_id"]),
             ("possible_device_model", &["derived.possible_device_model"]),
             ("username", &["username"]),
             ("application_label", &["application_label"]),
@@ -4624,6 +4739,9 @@ fn query_field_edge_overrides(
             ("row.order", CLASSIFY_SCREEN_SESSION_READS),
             ("study_id", &["study_id"]),
             ("participant_id", &["participant_id"]),
+            // A session is its start row's phone.
+            ("random_device_id", &["random_device_id"]),
+            ("timeline_device_id", &["timeline_device_id"]),
             ("possible_device_model", CLASSIFY_SCREEN_SESSION_READS),
             ("username", CLASSIFY_SCREEN_SESSION_READS),
             ("application_label", CLASSIFY_SCREEN_SESSION_READS),

@@ -132,6 +132,8 @@ pub fn parse_integer_screen_state_csv(
 
         events.push(RawB05Event {
             participant_id: std::sync::Arc::new(device_id.to_owned()),
+            study_id: std::sync::Arc::default(),
+            timeline_device_id: std::sync::Arc::default(),
             timestamp_ns: Some(timestamp_ns),
             source_data_row,
             source_data_rows: vec![source_data_row],

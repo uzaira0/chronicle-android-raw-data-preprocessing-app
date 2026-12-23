@@ -52,8 +52,8 @@ Wave 2 ports all of them:
 |---------------|-----------------------------------------------------------|-----------------------------------------------|
 | parse         | `parseRawRows` + `createBaseRow`                          | `parse_raw_rows`                              |
 | timezone      | `applyTimezoneHandling`                                   | inline in `run_pipeline_v2` (caller resolves) |
-| dedupe        | `dedupeExactRows`                                         | `dedupe_exact_rows`                           |
-| unalign       | `unalignDuplicateTimestamps`                              | `unalign_duplicate_timestamps`                |
+| dedupe        | `dedupeExactRows`                                         | `deduplicate_exact_rows_with_report`          |
+| unalign       | `unalignDuplicateTimestamps`                              | `order_duplicate_timestamps`                  |
 | gaps          | `markDataTimeGaps`                                        | `mark_data_time_gaps`                         |
 | filter        | `buildFilterMap` + `labelFilteredApps`                    | `parse_filter_csv` + `label_filtered_apps`    |
 | matcher       | `runAppUsageAlgorithm` + `processUsageRows`               | `run_app_usage_algorithm` + `process_usage_rows` (path-dep on the existing `_rust_app_usage_matcher`) |
