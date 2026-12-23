@@ -106,7 +106,7 @@ describe("independent keyboard transactions and supplied typing-trial membership
       " for row in rows:", "  v.validate(row)", "  assert not v.is_valid(dict(row,invented_source_serializer=True))", "print('shape-ok')",
     ].join("\n")], { input: JSON.stringify({ schema, actions: parsed.keyboard_transactions, trials: parsed.typing_trials }), encoding: "utf8", timeout: 30_000 });
     expect(checked.trim()).toBe("shape-ok");
-  });
+  }, 35_000); // Allow the schema validator above to report its own 30s timeout.
 
   it("rejects incompatible definitions, foreign links and known trial-boundary contradictions", () => {
     const mutations: Array<(x: typeof input) => void> = [
